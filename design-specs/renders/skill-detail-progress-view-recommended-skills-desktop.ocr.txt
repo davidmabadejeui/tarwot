@@ -1,0 +1,53 @@
+﻿
+### skill-detail-progress-view-recommended-skills-desktop (1728x1117)
+825,20 77x14  a figma.com
+832,78 164x15  Library Practice
+60,77 76x14  TARWOT
+149,167 172x25  Track Progress
+176,252 156x17  UI/UX Design Track
+168,281 190x15  Level 2: Intermediate
+189,387 52x17  600/0
+167,414 95x13  COMPLETED
+115,503 200x14  14 of 24 Lessons Done
+627,78 44x12  Home
+696,75 17x17  O
+724,78 55x15  Explore
+1022,76 91x15  D Portfolio
+876,244 213x16  14 of 18 Lessons competed
+646,243 190x17  Apprentice Practitioner
+639,277 260x19  Career Syllabus Progression
+639,306 290x16  8 of 12 Core competencies unlocked
+1146,240 227x15  Level 3 Advanced Unlock
+1146,263 178x17  Next stage graduation
+1146,298 204x14  Reauirement Comoletion
+1581,173 43x13  Export
+1433,242 188x11  +500 XP Milestone Bonus
+1592,299 38x13  700/0
+398,343 104x17  Consistency
+369,343 10x12  b
+358,380 67x18  14 Days
+358,406 105x14  Streak active
+367,463 113x14  e Milestone
+359,499 127x19  UX Pro Target
+358,526 94x18  Stage 2 of 3
+638,339 96x17  Completed:
+639,426 133x19  Study Velocity
+638,451 228x17  Weekly operational sessions
+1051,340 38x13  600/0
+1030,429 60x13  14.2 hrs
+959,451 131x14  TOTAL LOGGED (7D)
+1146,343 395x17  Finish 1 challenge evaluation to trigger promotion.
+1320,404 135x16  Continue Learning
+647,529 29x12  2.2h
+647,632 37x12  MON
+716,550 26x12  1.5h
+721,633 29x12  TUE
+784,502 25x12  3.1h
+787,633 34x12  WED
+849,571 30x12  O.8h
+857,633 31x12  THU
+917,523 29x11  2.4 h
+926,633 21x12  FRI
+984,511 29x12  2.8h
+985,632 29x12  SAT
+1050,633 31x12  SUN

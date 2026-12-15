@@ -1,0 +1,59 @@
+﻿
+### skill-detail-learning-path-level-overview-desktop (1728x1117)
+825,20 77x14  a figma.com
+832,78 164x15  Library Practice
+60,77 76x14  TARWOT
+140,158 88x14  Track Path
+142,178 248x20  Level 2: Intermediate
+99,239 86x14  Level 2 of 4
+99,267 217x21  Level Progress 60%
+97,298 332x16  14 of 24 lessons completed across 6 units
+99,359 182x14  e 10 lessons remainina
+119,445 282x18  Core Curriculum Modules
+128,494 82x13  MODULE 01
+128,515 218x19  Visual Design & Layouts
+137,550 109x17  e Completed
+273,550 92x17  4/4 lessons
+128,613 86x13  MODULE 02
+128,634 269x19  Advanced Layout Techniques
+137,669 109x17  e Completed
+273,669 92x17  4/4 lessons
+128,732 87x13  MODULE 03
+128,753 194x19  Visual Layout & Grids
+137,788 109x17  e Completed
+273,788 92x17  4/4 lessons
+129,852 87x13  MODULE 04
+128,873 327x19  Typography Hierarchy & Readability
+138,908 226x18  e In Progress 4/4 lessons
+130,943 71x14  Proaress
+132,1015 86x13  MODULE 05
+133,1034 229x19  Design Systems & Comp
+141,1069 56x14  Locked
+627,78 44x12  Home
+696,75 82x18  O Explore
+1022,76 91x15  D Portfolio
+687,449 147x15  3 Active & Upcoming
+786,944 38x13  500/0
+891,446 162x17  Module Details
+903,494 87x13  MODULE 04
+902,518 327x19  Typography Hierarchy & Readability
+904,557 71x14  Proaress
+951,631 306x19  Lesson 4.1: Font Pairing Principles
+950,658 169x14  Score: 98% 25 mins
+951,723 347x19  Lesson 4.2: Vertical Rhythm & Leading
+950,750 169x14  Score: 92% 30 mins
+948,812 89x14  In Proaress
+1045,818 74x8  ΓÇó 45 mins
+948,836 392x19  Lesson 4.3: Micro-copy & Text Scale Ratios
+1366,518 108x18  e In Progress
+948,861 442x17  Interactive playground: Adjust contrast & optical scales
+1240,910 52x11  Resume
+949,985 399x19  Lesson 4.4: Responsive Display Typography
+949,1012 162x17  Upcoming ΓÇó 35 mins
+903,1081 110x12  Level Milestone
+1495,252 72x14  See Report
+1499,358 131x14  XP Earned: 1,840
+1500,518 92x17  4/4 lessons
+1562,558 38x13  500/0
+1538,999 43x10  Queued
+1543,1082 50x10  +450 XP

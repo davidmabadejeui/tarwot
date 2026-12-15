@@ -1,0 +1,199 @@
+﻿{
+    "image":  "C:\\Users\\PROBOOK\\Documents\\Default Project\\tarwot\\design-specs\\renders\\onboarding-complete-desktop.png",
+    "width":  3456,
+    "height":  2234,
+    "lines":  [
+                  {
+                      "text":  "a figma.com",
+                      "x":  1650,
+                      "y":  40,
+                      "x2":  1804,
+                      "y2":  67,
+                      "words":  [
+                                    {
+                                        "text":  "a",
+                                        "x":  1650,
+                                        "y":  40,
+                                        "w":  16,
+                                        "h":  24
+                                    },
+                                    {
+                                        "text":  "figma.com",
+                                        "x":  1678,
+                                        "y":  42,
+                                        "w":  126,
+                                        "h":  25
+                                    }
+                                ]
+                  },
+                  {
+                      "text":  "You\u0027re all set!",
+                      "x":  2307,
+                      "y":  1060,
+                      "x2":  2733,
+                      "y2":  1116,
+                      "words":  [
+                                    {
+                                        "text":  "You\u0027re",
+                                        "x":  2307,
+                                        "y":  1060,
+                                        "w":  200,
+                                        "h":  56
+                                    },
+                                    {
+                                        "text":  "all",
+                                        "x":  2531,
+                                        "y":  1063,
+                                        "w":  67,
+                                        "h":  53
+                                    },
+                                    {
+                                        "text":  "set!",
+                                        "x":  2623,
+                                        "y":  1064,
+                                        "w":  110,
+                                        "h":  52
+                                    }
+                                ]
+                  },
+                  {
+                      "text":  "Your learning journey starts now.",
+                      "x":  2232,
+                      "y":  1160,
+                      "x2":  2810,
+                      "y2":  1198,
+                      "words":  [
+                                    {
+                                        "text":  "Your",
+                                        "x":  2232,
+                                        "y":  1160,
+                                        "w":  80,
+                                        "h":  30
+                                    },
+                                    {
+                                        "text":  "learning",
+                                        "x":  2323,
+                                        "y":  1160,
+                                        "w":  138,
+                                        "h":  38
+                                    },
+                                    {
+                                        "text":  "journey",
+                                        "x":  2469,
+                                        "y":  1161,
+                                        "w":  135,
+                                        "h":  36
+                                    },
+                                    {
+                                        "text":  "starts",
+                                        "x":  2614,
+                                        "y":  1161,
+                                        "w":  105,
+                                        "h":  29
+                                    },
+                                    {
+                                        "text":  "now.",
+                                        "x":  2732,
+                                        "y":  1167,
+                                        "w":  78,
+                                        "h":  23
+                                    }
+                                ]
+                  },
+                  {
+                      "text":  "Start Learning",
+                      "x":  2385,
+                      "y":  1367,
+                      "x2":  2594,
+                      "y2":  1397,
+                      "words":  [
+                                    {
+                                        "text":  "Start",
+                                        "x":  2385,
+                                        "y":  1367,
+                                        "w":  75,
+                                        "h":  24
+                                    },
+                                    {
+                                        "text":  "Learning",
+                                        "x":  2470,
+                                        "y":  1367,
+                                        "w":  124,
+                                        "h":  30
+                                    }
+                                ]
+                  },
+                  {
+                      "text":  "You can fine-tune learnina aoals anvtime in Profile settinas",
+                      "x":  2104,
+                      "y":  1452,
+                      "x2":  2939,
+                      "y2":  1475,
+                      "words":  [
+                                    {
+                                        "text":  "You",
+                                        "x":  2104,
+                                        "y":  1452,
+                                        "w":  50,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "can",
+                                        "x":  2164,
+                                        "y":  1457,
+                                        "w":  50,
+                                        "h":  18
+                                    },
+                                    {
+                                        "text":  "fine-tune",
+                                        "x":  2222,
+                                        "y":  1452,
+                                        "w":  132,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "learnina",
+                                        "x":  2363,
+                                        "y":  1452,
+                                        "w":  111,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "aoals",
+                                        "x":  2484,
+                                        "y":  1452,
+                                        "w":  75,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "anvtime",
+                                        "x":  2568,
+                                        "y":  1452,
+                                        "w":  115,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "in",
+                                        "x":  2692,
+                                        "y":  1452,
+                                        "w":  22,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "Profile",
+                                        "x":  2725,
+                                        "y":  1452,
+                                        "w":  88,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "settinas",
+                                        "x":  2822,
+                                        "y":  1452,
+                                        "w":  117,
+                                        "h":  23
+                                    }
+                                ]
+                  }
+              ]
+}

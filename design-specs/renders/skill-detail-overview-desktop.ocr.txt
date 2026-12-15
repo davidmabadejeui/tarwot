@@ -1,0 +1,56 @@
+﻿
+### skill-detail-overview-desktop (1728x1117)
+825,20 77x14  a figma.com
+832,78 164x15  Library Practice
+60,77 76x14  TARWOT
+134,163 161x26  UI/UX Design
+132,239 97x12  Verified Track
+99,277 310x22  UI/UX Professional Systems
+99,334 342x14  g 32 Lessons ΓÇó @ 16 Hours ΓÇó @ 8.4k Learners
+98,375 266x15  Current: Design System Architecture
+627,78 44x12  Home
+696,75 17x17  O
+724,78 55x15  Explore
+1022,76 91x15  D Portfolio
+98,305 709x15  Master end-to-end digital interface architecture, design systems, and wire-to-prototype workflows.
+452,340 136x11  ΓÇó 00/0 Complete
+348,442 207x15  Continue Learning Module4
+97,536 154x22  Your Progress
+223,600 145x12  Level 1: Foundations
+223,630 121x15  Level 2: Systems
+110,743 190x12  Current Lesson: Module 4
+110,767 221x17  4.2 Responsive Auto Layout
+98,900 165x17  About this Skill
+803,375 34x12  600/0
+754,538 83x15  See Report
+739,600 83x15  Completed
+739,630 82x15  In Progress
+746,756 79x15  14/24 Done
+892,235 178x18  Curriculum Path
+918,294 139x15  e 100% Completed
+910,326 285x19  Level 1: Beginner Fundamentals
+909,353 437x17  Core principles, heuristical patterns, and Figma basics
+909,401 184x16  4 Completed Modules
+934,438 304x17  Module 1: Design Thinking & Discovery
+934,466 348x17  Module 2: User Persona & Journey Mapping
+934,494 282x17  Module 3: Low-Fidelity Wireframing
+934,522 272x17  Module 4: Usability Testing Basics
+1204,576 116x12  Review Content
+917,669 170x15  In Progress ΓÇó 60% Done
+910,701 434x15  Level 2: Intermediate Architecture & Interaction
+910,728 483x17  Interaction systems, typography scales & token architecture
+910,763 155x14  Milestone Proaress
+938,823 129x15  Current Objective
+923,851 421x19  Module 4: Typography Hierarchy & Readability
+923,882 647x17  Mastering font scaling, baseline rhythms, accessibility standards, and line length
+1575,764 38x13  600/0
+97,938 651x17  This syllabus bridges aesthetic design sensibility with production-ready software
+98,960 646x17  specifications. You will learn to construct rigorous component systems, conduct
+98,983 726x17  quantitative usability diagnostics, and produce dynamic interactive prototypes engineered
+97,1004 436x17  for modern desktop and mobile development handoff.
+98,1048 187x17  What You'll Learn
+922,904 42x14  rules.
+922,931 233x15  0 35 min left g 1 Lab Project
+977,995 207x15  Continue Learning Module 4
+937,1088 52x12  Locked
+1384,995 116x12  Review Content

@@ -1,0 +1,72 @@
+{
+    "image":  "C:\\Users\\PROBOOK\\AppData\\Local\\Temp\\design-specs\\nav-4x.png",
+    "width":  2400,
+    "height":  224,
+    "lines":  [
+                  {
+                      "text":  "A Home @ Explore Library Practice D Portfolio",
+                      "x":  155,
+                      "y":  59,
+                      "x2":  2210,
+                      "y2":  130,
+                      "words":  [
+                                    {
+                                        "text":  "A",
+                                        "x":  155,
+                                        "y":  59,
+                                        "w":  67,
+                                        "h":  64
+                                    },
+                                    {
+                                        "text":  "Home",
+                                        "x":  264,
+                                        "y":  69,
+                                        "w":  175,
+                                        "h":  50
+                                    },
+                                    {
+                                        "text":  "@",
+                                        "x":  539,
+                                        "y":  53,
+                                        "w":  75,
+                                        "h":  75
+                                    },
+                                    {
+                                        "text":  "Explore",
+                                        "x":  653,
+                                        "y":  70,
+                                        "w":  218,
+                                        "h":  59
+                                    },
+                                    {
+                                        "text":  "Library",
+                                        "x":  1086,
+                                        "y":  70,
+                                        "w":  201,
+                                        "h":  60
+                                    },
+                                    {
+                                        "text":  "Practice",
+                                        "x":  1501,
+                                        "y":  70,
+                                        "w":  241,
+                                        "h":  49
+                                    },
+                                    {
+                                        "text":  "D",
+                                        "x":  1846,
+                                        "y":  60,
+                                        "w":  69,
+                                        "h":  61
+                                    },
+                                    {
+                                        "text":  "Portfolio",
+                                        "x":  1958,
+                                        "y":  69,
+                                        "w":  252,
+                                        "h":  50
+                                    }
+                                ]
+                  }
+              ]
+}

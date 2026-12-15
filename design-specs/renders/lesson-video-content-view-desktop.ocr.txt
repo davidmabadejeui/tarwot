@@ -1,0 +1,48 @@
+﻿
+### lesson-video-content-view-desktop (1728x1117)
+825,20 77x14  a figma.com
+805,76 191x18  III Library Practice
+60,77 76x14  TARWOT
+99,177 162x17  Module Details
+99,213 87x13  MODULE 04
+98,242 327x19  Typography Hierarchy & Readability
+108,277 226x18  e In Progress 4/4 lessons
+100,319 71x17  Progress
+146,423 169x14  Score: 98% 25 mins
+627,78 44x12  Home
+696,74 83x19  @ Explore
+1022,76 91x15  D Portfolio
+563,320 38x13  500/0
+147,396 306x19  Lesson 4.1: Font Pairing Principles
+526,409 55x14  Review.'
+147,488 347x19  Lesson 4.2: Vertical Rhythm & Leading
+146,515 169x14  Score: 92% 30 mins
+144,577 89x14  In Proaress
+241,583 74x8  ΓÇó 45 mins
+144,601 392x19  Lesson 4.3: Micro-copy & Text Scale Ratios
+144,626 442x17  Interactive playground: Adjust contrast & optical scales
+339,675 52x11  Resume
+111,746 318x22  @ Lesson 4.4: Responsive Display
+143,774 110x19  Typography
+145,801 162x17  Upcoming ΓÇó 35 mins
+131,856 44x12  Notes
+116,908 147x15  Write something.......
+539,776 43x10  Queued
+659,180 480x22  MODULE 04 ΓÇó UI/UX DESIGN ARCHITECTURE
+657,207 117x10  ΓÇó 3 of 8 sections
+927,304 40x13  Scale
+703,344 148x12  // Mathematical Formula
+704,360 64x12  Scale Step
+772,363 91x9  = Base x (1.250)
+723,792 60x12  display-lg:
+690,807 88x15  04:18 /12:45
+676,895 258x12  IJI & DESIGN TOKENS ΓÇó LESSON 4.2
+1195,792 17x10  h2:
+1182,809 43x12  24.41px
+667,923 700x25  Implementing Modular Typographic Scale in Figma Tokens
+731,977 146x17  Elena Rostova
+730,1003 287x15  Principal Type Architect & Systems Lead
+659,1066 235x15  Lesson Resources & Drills
+1492,191 63x12  Previous
+1546,299 98x13  Ratio: 1.250 Majo
+1547,989 46x12  Follow

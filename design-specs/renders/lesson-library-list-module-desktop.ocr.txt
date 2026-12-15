@@ -1,0 +1,64 @@
+﻿
+### lesson-library-list-module-desktop (1728x1117)
+60,77 76x14  TARWOT
+82,156 81x23  Library
+81,188 500x18  Choose a skill to start learning and build your verified portfolio.
+627,78 44x12  Home
+724,78 55x15  Explore
+825,20 77x14  a figma.com
+805,76 191x18  III Library Practice
+876,320 114x14  TARWOT Learning
+1022,76 91x15  D Portfolio
+1238,170 277x16  Q Search skills, lessons, projects, or tags...
+93,240 17x12  All
+173,240 67x15  Design 1
+285,240 52x12  Tech I
+102,321 200x22  Continue Learning
+116,378 147x21  UI/UX Design
+115,405 168x11  PRODUCT DESIGN TRACK
+116,448 651x17  Learn to harness viral distribution techniques, craft compelling brand stories, and
+115,473 482x14  manage real-time ad attribution in this UI/UX design course.
+115,504 374x15  E 32 Lessons ΓÇó 016 Hours ΓÇó @ 60% Complete
+115,533 266x14  Current: Design System Architecture
+103,709 148x17  Lesson Notes
+109,754 83x12  All Modules
+426,596 59x11  Continue
+485,753 89x16  Sort by Date
+763,534 34x12  600/0
+749,712 60x12  14 Notes
+719,834 59x16  cPZ<
+719,999 59x16  cPZ<
+878,340 255x21  Module 04: Typography
+898,403 327x15  Available Offline ΓÇó UI/UX Track Module 04
+890,436 391x21  Typography Hierarchy & Readability
+890,466 230x12  Level 2: Intermediate 4 Lessons
+890,510 294x15  Progress: 2 of 4 lessons complete (50%)
+881,583 196x19  Curriculum Roadmap
+1025,639 81x15  Completed
+938,640 70x12  Lesson 4.1
+938,666 163x15  Font Pairing Principles
+938,687 160x13  Score: 98% 25 mins
+1029,743 81x15  Completed
+938,743 75x12  Lesson 4.2
+937,767 193x15  Vertical Rhythm & Leading
+938,789 160x13  Score: 92% 30 mins
+938,847 239x15  Lesson 4.3 In Progress 45 mins
+938,875 228x15  Micro-copy & Text Scale Ratios
+947,907 169x15  Interactive playground:
+947,926 226x15  Adjust contrast & optical scales
+1226,975 101x10  Resume Lesson
+938,1045 149x15  Lesson 4.4 Queued
+938,1069 233x15  Responsive Display Typography
+938,1090 141x13  Upcoming 35 mins
+1492,585 130x12  Estimated: lh 40m
+1559,662 40x10  Review
+1559,767 40x10  Review
+120,806 305x15  Lesson 4.3: Micro-copy & Text Scale Ratios
+112,835 154x17  @ Added 2 hours ago
+148,880 103x12  Personal Note
+148,906 448x15  Check handoff tokens in Figma with Alex before sprint handoff
+120,970 237x15  Lesson 4.1: Font Pairing Principles
+112,999 184x17  @ Added Yesterday, 16:42
+148,1044 103x12  Personal Note
+155,1075 148x12  #6B7280 #4B5563
+148,1098 407x15  Update default gray from to for accessibility compliance

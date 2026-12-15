@@ -1,0 +1,65 @@
+﻿
+### lesson-list-content-view-desktop (1728x1117)
+825,20 77x14  a figma.com
+805,76 191x18  III Library Practice
+60,77 76x14  TARWOT
+99,177 162x17  Module Details
+99,213 87x13  MODULE 04
+98,242 327x19  Typography Hierarchy & Readability
+108,277 226x18  e In Progress 4/4 lessons
+100,319 71x17  Progress
+147,396 306x19  Lesson 4.1: Font Pairing Principles
+146,423 169x14  Score: 98% 25 mins
+147,488 347x19  Lesson 4.2: Vertical Rhythm & Leading
+146,515 169x14  Score: 92% 30 mins
+144,577 89x14  In Proaress
+241,583 74x8  ΓÇó 45 mins
+627,78 44x12  Home
+696,74 83x19  @ Explore
+1022,76 91x15  D Portfolio
+659,173 451x21  Lesson 4.3: Micro-copy & Text Scale Ratios
+657,207 117x10  ΓÇó 3 of 8 sections
+655,259 584x28  Harmonizing Font Scales & Optical Hierarchy
+655,293 439x17  Updated for Enterprise Multi-Platform Design Systems
+1402,187 63x12  Previous
+1555,187 34x12  Next
+563,320 38x13  500/0
+526,409 55x14  Review.'
+654,339 917x17  A modular typographic scale creates visual cadence through predictable mathematical multiplication. Rather than
+654,361 961x17  arbitrary font sizes, every heading, lead paragraph, and micro-label is determined by a harmonic multiplier anchored to a
+654,384 119x13  strict root unit.
+654,418 156x16  Perfect Fourth (1.333)
+655,446 947x17  In rigorous technical product interfaces, the scale maintains the golden ratio of contrast without pushing screen titles
+654,468 963x17  beyond comfortable mobile viewport boundaries. Anchored on a foundational base unit of , each vertical tier progresses
+654,490 407x17  predictably to establish unyielding cognitive clarity.
+661,523 73x12  16px (1.0rem)
+144,601 392x19  Lesson 4.3: Micro-copy & Text Scale Ratios
+144,626 442x17  Interactive playground: Adjust contrast & optical scales
+339,675 52x11  Resume
+856,571 9x10  T
+697,1055 195x18  8px Baseline Overlay:
+1092,572 113x10  TTGecgn0tl$S10JlnmmUifiO v
+1051,615 112x7  Oomnn Up-oxet ΓÇö OOIUCG
+1064,680 122x19  HI Header
+1088,759 75x6  cetaro: onre or ORMR
+1102,828 113x6  cog, o
+1064,838 94x6  F tccr
+1503,624 6x8  T
+1538,624 7x8  A
+111,746 318x22  @ Lesson 4.4: Responsive Display
+143,774 110x19  Typography
+145,801 162x17  Upcoming ΓÇó 35 mins
+131,856 44x12  Notes
+116,908 147x15  Write something.......
+539,776 43x10  Queued
+1028,767 15x8  8110
+1003,829 22x7  mihDI
+1273,681 64x10  Heulan St.├ƒt,r
+1259,692 49x10  Lom HJ5'Jg1tN
+1259,731 72x10  45pg cpAtnt
+1259,831 51x10  LPte f-lrngntt
+1450,679 15x6  Payc
+1450,698 17x6  liΓÇóncv
+1450,733 17x7  zaag
+1449,818 30x8  spe OM
+697,1084 906x15  Rhythmic alignment between modular scale multipliers (16px, 21.3px, 28.4px) snapping cleanly to half-block vertical increments.

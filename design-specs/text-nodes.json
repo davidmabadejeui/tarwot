@@ -1,0 +1,570 @@
+[
+ {
+  "id": "Welcome back, Hakim",
+  "x": 80.5,
+  "y": 156.3,
+  "w": 265.5,
+  "h": 22.7,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Pick up where you left off or tackle today's sprint challenge.",
+  "x": 81.3,
+  "y": 187.4,
+  "w": 422.2,
+  "h": 14.9,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Search skills, lessons, projects, or tags...",
+  "x": 1262.7,
+  "y": 172.3,
+  "w": 251.8,
+  "h": 13,
+  "fill": "rgb(138, 140, 144)"
+ },
+ {
+  "id": "Continue Learning",
+  "x": 93.6,
+  "y": 239.8,
+  "w": 151.3,
+  "h": 16.9,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Typography Hierarchy & Readability",
+  "x": 93.3,
+  "y": 278,
+  "w": 294,
+  "h": 16.6,
+  "fill": "rgb(0, 123, 167)"
+ },
+ {
+  "id": "Master scale ratio systems, vertical grid cadence, and dynamic line-length controls across multi-platform layouts.",
+  "x": 93.6,
+  "y": 306.9,
+  "w": 308.6,
+  "h": 46.8,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Label",
+  "x": 511.1,
+  "y": 329.9,
+  "w": 51.4,
+  "h": 10.2,
+  "fill": "rgb(255, 255, 255)"
+ },
+ {
+  "id": "Courses",
+  "x": 621.6,
+  "y": 239.8,
+  "w": 69.6,
+  "h": 13.5,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Courses Completed",
+  "x": 965.6,
+  "y": 289.7,
+  "w": 126.9,
+  "h": 13,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Last updated: 4 hours ago",
+  "x": 622.1,
+  "y": 344.9,
+  "w": 161.2,
+  "h": 12.9,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Portfolio",
+  "x": 1150.4,
+  "y": 240.9,
+  "w": 70.6,
+  "h": 13.3,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Label_2",
+  "x": 1589.6,
+  "y": 245.3,
+  "w": 36.9,
+  "h": 10.3,
+  "fill": "rgb(255, 255, 255)"
+ },
+ {
+  "id": "tarwot.dev/p/amara-okafor",
+  "x": 1161.9,
+  "y": 297.8,
+  "w": 172.6,
+  "h": 12.9,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "0 views",
+  "x": 1575.7,
+  "y": 298.2,
+  "w": 44.9,
+  "h": 10,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Last updated: 4 hours ago_2",
+  "x": 1150.1,
+  "y": 352.9,
+  "w": 161.3,
+  "h": 12.9,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Manage Public View",
+  "x": 1490.2,
+  "y": 352.9,
+  "w": 124.6,
+  "h": 12.9,
+  "fill": "rgb(0, 123, 167)"
+ },
+ {
+  "id": "Achievements & Milestones",
+  "x": 93.4,
+  "y": 419,
+  "w": 230.2,
+  "h": 13.2,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "8 Unlocked",
+  "x": 504.6,
+  "y": 421.7,
+  "w": 65.4,
+  "h": 9.5,
+  "fill": "rgb(235, 78, 20)"
+ },
+ {
+  "id": "7-Day Streak",
+  "x": 171.8,
+  "y": 518.8,
+  "w": 81.7,
+  "h": 12.9,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Unlocked Oct 12",
+  "x": 163.3,
+  "y": 539.7,
+  "w": 98.7,
+  "h": 10.5,
+  "fill": "rgb(107, 114, 128)"
+ },
+ {
+  "id": "First Project",
+  "x": 421.1,
+  "y": 518.9,
+  "w": 77.4,
+  "h": 12.9,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Unlocked Sep 28",
+  "x": 407.9,
+  "y": 539.8,
+  "w": 103.5,
+  "h": 12.9,
+  "fill": "rgb(107, 114, 128)"
+ },
+ {
+  "id": "Next Unlock: \"Code Artisan II\"",
+  "x": 107.1,
+  "y": 594.7,
+  "w": 185,
+  "h": 10.5,
+  "fill": "rgb(55, 65, 81)"
+ },
+ {
+  "id": "3/5 tasks",
+  "x": 507.8,
+  "y": 594.9,
+  "w": 57.2,
+  "h": 12.8,
+  "fill": "rgb(107, 114, 128)"
+ },
+ {
+  "id": "View Trophy Hall",
+  "x": 286.2,
+  "y": 690.6,
+  "w": 98.3,
+  "h": 11.9,
+  "fill": "rgb(0, 52, 70)"
+ },
+ {
+  "id": "Study Velocity",
+  "x": 621.8,
+  "y": 418.9,
+  "w": 119.2,
+  "h": 16.6,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Weekly operational sessions",
+  "x": 621.4,
+  "y": 455.9,
+  "w": 176.7,
+  "h": 12.8,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "This week",
+  "x": 1044.8,
+  "y": 455.9,
+  "w": 62.1,
+  "h": 10.2,
+  "fill": "rgb(0, 123, 167)"
+ },
+ {
+  "id": "MON",
+  "x": 630.2,
+  "y": 689.7,
+  "w": 31.7,
+  "h": 10.5,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "TUE",
+  "x": 709.3,
+  "y": 689.9,
+  "w": 24.8,
+  "h": 10.3,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "WED",
+  "x": 781.6,
+  "y": 689.9,
+  "w": 29.5,
+  "h": 10.1,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "THU",
+  "x": 858.3,
+  "y": 689.9,
+  "w": 26.6,
+  "h": 10.3,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "FRI",
+  "x": 933.4,
+  "y": 689.9,
+  "w": 17.3,
+  "h": 10.1,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "SAT",
+  "x": 998.8,
+  "y": 689.8,
+  "w": 24.8,
+  "h": 10.3,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "SUN",
+  "x": 1070.8,
+  "y": 689.8,
+  "w": 26.9,
+  "h": 10.4,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Progress",
+  "x": 1150.4,
+  "y": 419.1,
+  "w": 72.9,
+  "h": 16.6,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Label_3",
+  "x": 1552.1,
+  "y": 419.9,
+  "w": 82,
+  "h": 14.7,
+  "fill": "rgb(0, 123, 167)"
+ },
+ {
+  "id": "UI/UX Design Track",
+  "x": 1167.1,
+  "y": 468.9,
+  "w": 125.9,
+  "h": 12.9,
+  "fill": "rgb(0, 107, 107)"
+ },
+ {
+  "id": "Level 2: Intermediate",
+  "x": 1492.1,
+  "y": 468.9,
+  "w": 132.5,
+  "h": 10.2,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "COMPLETED",
+  "x": 1224.6,
+  "y": 597.2,
+  "w": 82.9,
+  "h": 10.5,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "14 of 24 Lessons Done",
+  "x": 1166.3,
+  "y": 684.5,
+  "w": 200.1,
+  "h": 14.7,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Consistency",
+  "x": 1449.5,
+  "y": 521.7,
+  "w": 80.9,
+  "h": 13,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "14 Days",
+  "x": 1409.4,
+  "y": 556.1,
+  "w": 66.2,
+  "h": 18.2,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Streak active",
+  "x": 1409.7,
+  "y": 582.3,
+  "w": 81.1,
+  "h": 10.3,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Milestone",
+  "x": 1450.1,
+  "y": 625.9,
+  "w": 62.8,
+  "h": 10.2,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "UX Pro Target",
+  "x": 1410.5,
+  "y": 660.1,
+  "w": 126.1,
+  "h": 18.4,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Stage 2 of 3",
+  "x": 1409.7,
+  "y": 686.3,
+  "w": 72.8,
+  "h": 13,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Recommended Learning",
+  "x": 94.4,
+  "y": 754,
+  "w": 200.5,
+  "h": 16.6,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Hand-curated next steps based on your UI/UX apprenticeship progression.",
+  "x": 94.1,
+  "y": 776.9,
+  "w": 467.2,
+  "h": 12.9,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Browse Catalog",
+  "x": 1543.1,
+  "y": 765,
+  "w": 90.8,
+  "h": 12.2,
+  "fill": "rgb(0, 107, 107)"
+ },
+ {
+  "id": "UI/UX Design",
+  "x": 110.9,
+  "y": 824.1,
+  "w": 64.9,
+  "h": 10.1,
+  "fill": "rgb(0, 107, 107)"
+ },
+ {
+  "id": "Design Tokens & Component Architecture",
+  "x": 107.6,
+  "y": 849.3,
+  "w": 387.5,
+  "h": 18.7,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Synchronize design systems between Figma variants and programmatic CSS theme variables.",
+  "x": 106.6,
+  "y": 879.8,
+  "w": 451.2,
+  "h": 27.4,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "6 Lessons Â· Intermediate",
+  "x": 106.5,
+  "y": 962.2,
+  "w": 141.7,
+  "h": 9.5,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Label_4",
+  "x": 526.1,
+  "y": 961.8,
+  "w": 32.7,
+  "h": 10.3,
+  "fill": "rgb(255, 255, 255)"
+ },
+ {
+  "id": "Coding",
+  "x": 629.8,
+  "y": 823.9,
+  "w": 35.1,
+  "h": 10.3,
+  "fill": "rgb(75, 181, 67)"
+ },
+ {
+  "id": "Expansive Interactive Canvas Featuring CSS Grids",
+  "x": 626.9,
+  "y": 849.3,
+  "w": 461.1,
+  "h": 18.7,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Learn advanced CSS subgrid mechanics and dynamic responsive layout breakpoints without shift.",
+  "x": 626.4,
+  "y": 879.7,
+  "w": 448.7,
+  "h": 30,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "8 Lessons Â· Advanced",
+  "x": 626.1,
+  "y": 938.2,
+  "w": 124.8,
+  "h": 9.5,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Label_5",
+  "x": 1045.4,
+  "y": 937.8,
+  "w": 32.7,
+  "h": 10.3,
+  "fill": "rgb(255, 255, 255)"
+ },
+ {
+  "id": "Graphic Design",
+  "x": 1149.1,
+  "y": 823.9,
+  "w": 75.1,
+  "h": 10.3,
+  "fill": "rgb(0, 52, 70)"
+ },
+ {
+  "id": "Enhanced Vector Precision: Mastering Beziers and Curves",
+  "x": 1145.4,
+  "y": 849.6,
+  "w": 459.5,
+  "h": 38.7,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Master pen-tool node placement, vector network topology, and crisp SVG export optimization.",
+  "x": 1145.2,
+  "y": 903.7,
+  "w": 460,
+  "h": 30,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "4 Lessons Â· Beginner",
+  "x": 1145,
+  "y": 962.2,
+  "w": 119.2,
+  "h": 12,
+  "fill": "rgb(51, 54, 61)"
+ },
+ {
+  "id": "Label_6",
+  "x": 1564.8,
+  "y": 961.8,
+  "w": 32.7,
+  "h": 10.3,
+  "fill": "rgb(255, 255, 255)"
+ },
+ {
+  "id": "TARWOT",
+  "x": 60.3,
+  "y": 76.8,
+  "w": 75.3,
+  "h": 13.5,
+  "fill": "rgb(0, 4, 13)"
+ },
+ {
+  "id": "Label_7",
+  "x": 626.8,
+  "y": 78,
+  "w": 43.1,
+  "h": 11.6,
+  "fill": "rgb(0, 107, 107)"
+ },
+ {
+  "id": "Label_8",
+  "x": 723.8,
+  "y": 78,
+  "w": 54.1,
+  "h": 14.6,
+  "fill": "rgb(138, 140, 144)"
+ },
+ {
+  "id": "Label_9",
+  "x": 832.1,
+  "y": 78,
+  "w": 50.1,
+  "h": 14.6,
+  "fill": "rgb(138, 140, 144)"
+ },
+ {
+  "id": "Label_10",
+  "x": 935.9,
+  "y": 78,
+  "w": 59.9,
+  "h": 11.7,
+  "fill": "rgb(138, 140, 144)"
+ },
+ {
+  "id": "Label_11",
+  "x": 1050,
+  "y": 77.9,
+  "w": 62.7,
+  "h": 11.8,
+  "fill": "rgb(138, 140, 144)"
+ }
+]

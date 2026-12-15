@@ -1,0 +1,56 @@
+﻿
+### lesson-audio-content-view-desktop (1728x1117)
+825,20 77x14  a figma.com
+805,76 191x18  III Library Practice
+60,77 76x14  TARWOT
+99,177 162x17  Module Details
+99,213 87x13  MODULE 04
+98,242 327x19  Typography Hierarchy & Readability
+108,277 226x18  e In Progress 4/4 lessons
+100,319 71x17  Progress
+146,423 169x14  Score: 98% 25 mins
+627,78 44x12  Home
+696,74 83x19  @ Explore
+1022,76 91x15  D Portfolio
+1402,190 63x12  Previous
+1535,190 72x15  Take Quiz
+563,320 38x13  500/0
+659,179 480x22  MODULE 04 ΓÇó IJI/UX DESIGN ARCHITECTURE
+657,206 117x10  ΓÇó 3 of 8 sections
+667,411 220x15  Module 04 Audio Companion
+668,438 447x22  Episode 04: The Psychology of Micro-copy
+667,466 165x21  & Optical Sizing
+675,514 137x14  HD Audio ΓÇó u MB
+1193,294 108x15  Live Transcript
+1173,345 132x11  DR. A. VANCE ΓÇó 07:02
+1173,366 390x15  When designing responsive type systems, the physical
+1173,387 422x13  canvas dimension strictly shifts how our foveal vision reads
+147,396 306x19  Lesson 4.1: Font Pairing Principles
+526,409 55x14  Review.'
+147,488 347x19  Lesson 4.2: Vertical Rhythm & Leading
+146,515 169x14  Score: 92% 30 mins
+144,577 89x14  In Proaress
+241,583 74x8  ΓÇó 45 mins
+144,601 392x19  Lesson 4.3: Micro-copy & Text Scale Ratios
+144,626 442x17  Interactive playground: Adjust contrast & optical scales
+339,675 52x11  Resume
+1173,404 99x12  micro-details.
+1173,457 175x11  CURRENT SPEAKER ΓÇó 07:24
+1569,458 40x10  Active
+1071,660 53x13  -08:36
+1174,478 414x16  "Optical sizing adjusts letterforms so small captions don't
+1173,498 427x15  lose internal counters, preventing glyph collapse at sub-12pt
+1173,517 55x12  scales."
+1173,571 34x11  07:48
+1173,592 402x15  Notice how modern sans-serif grotesques handle stroke
+1173,611 396x15  contrast shifts when interpolated directly into wearable
+1173,630 70x15  displays...
+1300,677 181x13  Expand Full Lesson Notes v
+669,660 43x13  07:24
+677,733 39x13  1.25x
+111,746 318x22  @ Lesson 4.4: Responsive Display
+143,774 110x19  Typography
+145,801 162x17  Upcoming ΓÇó 35 mins
+131,856 44x12  Notes
+116,908 147x15  Write something.......
+539,776 43x10  Queued

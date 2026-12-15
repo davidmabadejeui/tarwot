@@ -1,0 +1,393 @@
+/* Home (Dashboard) Desktop — TARWOT V1 Browser Only
+   Geometry sourced from Figma frame 239:6114 (1728x1117).
+   Shared atoms (buttons, cards, badges, nav, charts…) live in
+   ./components/components.css — this file is page layout only. */
+
+.hdd {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  background: var(--tarwot-surface-light, #fafafa);
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  color: var(--tarwot-text-body, #33363d);
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.hdd * { box-sizing: border-box; }
+.hdd img, .hdd svg { display: block; }
+.hdd p, .hdd h1, .hdd h2, .hdd h3, .hdd h4 { margin: 0; }
+
+/* --- Main / header --------------------------------------- */
+.hdd-main {
+  padding: 40px clamp(20px, 4.2vw, 80px) 40px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.hdd-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+  min-height: 49px;
+  flex-wrap: wrap;
+}
+.hdd-greeting h1 {
+  margin: 0;
+  font-family: var(--tarwot-font-heading, 'Asta Sans', sans-serif);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: var(--tarwot-font-weight-semibold, 600);
+  color: var(--tarwot-text-heading, #00040d);
+}
+.hdd-greeting p {
+  margin: 8px 0 0;
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--tarwot-text-body, #33363d);
+}
+
+/* --- Rows ------------------------------------------------ */
+.hdd-row { display: flex; gap: 17px; align-items: stretch; }
+.hdd-row + .hdd-row { margin-top: 21px; }
+
+/* --- Top row: Continue Learning / Courses / Portfolio ---- */
+.hdd-top-card { min-height: 158px; display: flex; flex-direction: column; }
+/* 38px header (13 + 22px line + 3) matches the Figma divider at 260/441. */
+.hdd-top-card-head,
+.hdd-mid-head {
+  height: 38px;
+  padding: 13px 12px 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+.hdd-continue-body {
+  padding: 16px 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 1;
+}
+.hdd-course-title {
+  font-family: var(--tarwot-font-heading, 'Asta Sans', sans-serif);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: var(--tarwot-font-weight-semibold, 600);
+  color: var(--tarwot-color-accent-500, #007ba7);
+  margin: 0 0 10px;
+}
+.hdd-course-desc {
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
+  color: var(--tarwot-text-body, #33363d);
+  margin: 0;
+  max-width: 309px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.hdd-continue-cta { padding-top: 37px; flex: 0 0 auto; }
+.hdd-inset-box--portfolio { margin-top: 12px; }
+.hdd-big-zero {
+  font-family: var(--tarwot-font-heading, 'Asta Sans', sans-serif);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: var(--tarwot-font-weight-semibold, 600);
+  color: var(--tarwot-text-heading, #00040d);
+}
+.hdd-card-footer {
+  margin-top: auto;
+  padding: 14px 12px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hdd-portfolio-link {
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--tarwot-text-body, #33363d);
+}
+.hdd-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--tarwot-text-body, #33363d);
+}
+
+/* --- Middle row: Achievements / Study Velocity / Progress */
+.hdd-mid-card { min-height: 314px; display: flex; flex-direction: column; }
+
+.hdd-ach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  padding: 13px 12px 0;
+}
+.hdd-next-unlock {
+  margin: 13px 12px 0;
+  border: 1px solid var(--tarwot-border-card-light, #e8e8e8);
+  border-radius: 6px;
+  min-height: 58px;
+  padding: 14px 13px 12px;
+}
+.hdd-next-unlock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.hdd-next-unlock-title {
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: var(--tarwot-font-weight-medium, 500);
+  color: #374151;
+}
+.hdd-next-unlock-count {
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 400;
+  color: #6b7280;
+}
+.hdd-view-trophy {
+  margin-top: auto;
+  padding: 14px 12px 13px;
+  text-align: center;
+  border-top: 1px solid var(--tarwot-border-card-light, #e8e8e8);
+}
+.hdd-view-trophy a {
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: var(--tarwot-font-weight-medium, 500);
+  color: var(--tarwot-color-accent-900, #003446);
+  text-decoration: none;
+}
+
+/* Study velocity */
+.hdd-velocity-sub {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 0;
+  min-height: 37px;
+}
+.hdd-this-week {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: var(--tarwot-font-weight-medium, 500);
+  color: var(--tarwot-color-accent-500, #007ba7);
+  white-space: nowrap;
+}
+.hdd-bars-area { padding: 68px 12px 0; flex: 1; }
+
+/* Progress card */
+.hdd-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px 0;
+  margin-bottom: 10px;
+}
+.hdd-progress-level {
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: var(--tarwot-font-weight-medium, 500);
+  color: var(--tarwot-text-heading, #00040d);
+}
+.hdd-progress-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+  padding: 10px 12px 20px 20px;
+  flex: 1;
+}
+.hdd-progress-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding-top: 5px;
+  min-width: 0;
+}
+
+/* --- Recommended Learning -------------------------------- */
+.hdd-reco { margin-top: 21px; min-height: 271px; padding: 18px 0 0; }
+.hdd-reco-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 13px 16px;
+}
+.hdd-reco-head h2 {
+  font-family: var(--tarwot-font-heading, 'Asta Sans', sans-serif);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: var(--tarwot-font-weight-semibold, 600);
+  color: var(--tarwot-text-heading, #00040d);
+  margin: 0 0 6px;
+}
+.hdd-reco-head p {
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--tarwot-text-body, #33363d);
+  margin: 0;
+}
+.hdd-reco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  padding: 0 13px 13px;
+}
+.hdd-reco-card {
+  border: 1px solid var(--tarwot-border-card-light, #e8e8e8);
+  border-radius: 6px;
+  min-height: 188px;
+  padding: 12px 12px 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--tarwot-surface-card, #ffffff);
+}
+.hdd-reco-card:nth-child(2) { min-height: 164px; align-self: start; }
+.hdd-reco-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+.hdd-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 400;
+  color: var(--tarwot-text-body, #33363d);
+  white-space: nowrap;
+}
+.hdd-reco-title {
+  font-family: var(--tarwot-font-heading, 'Asta Sans', sans-serif);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: var(--tarwot-font-weight-semibold, 600);
+  color: var(--tarwot-text-heading, #00040d);
+  margin: 0 0 10px;
+  max-width: 470px;
+}
+.hdd-reco-desc {
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--tarwot-text-body, #33363d);
+  margin: 0;
+  max-width: 452px;
+}
+.hdd-reco-foot {
+  margin-top: auto;
+  padding: 14px 0 12px;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hdd-reco-meta {
+  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--tarwot-text-body, #33363d);
+}
+
+/* --- Responsive (desktop-first, fills any desktop width) --- */
+@media (max-width: 1500px) {
+  .hdd-progress-body { gap: 16px; padding-left: 12px; }
+}
+@media (max-width: 1360px) {
+  .hdd-main { padding-left: 32px; padding-right: 32px; }
+  .hdd-row { gap: 14px; }
+}
+@media (max-width: 1280px) {
+  .hdd-main { padding-left: 24px; padding-right: 24px; }
+  .hdd-row { gap: 12px; }
+  .hdd-progress-body { flex-direction: column; align-items: center; gap: 12px; }
+  .hdd-progress-side {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+  .hdd-continue-body { flex-direction: column; align-items: flex-start; padding: 14px 10px; }
+  .hdd-continue-cta { padding-top: 4px; }
+  .hdd-course-desc { max-width: none; }
+  .hdd-top-card-head,
+  .hdd-mid-head { padding: 13px 10px 3px; }
+  .hdd-progress-meta { flex-wrap: wrap; }
+  .hdd-velocity-sub { flex-wrap: wrap; }
+}
+@media (max-width: 1200px) {
+  .hdd-main { padding-left: 20px; padding-right: 20px; }
+  .hdd-row { gap: 10px; }
+  .hdd-card-footer { flex-wrap: wrap; }
+}
+@media (max-width: 1100px) {
+  .hdd-main { padding-left: 16px; padding-right: 16px; }
+  .hdd-top-card,
+  .hdd-mid-card { min-height: 0; height: auto; }
+  .hdd-next-unlock-title { font-size: 13px; }
+}
+@media (max-width: 980px) {
+  /* keep the two main rows as 3-across on desktop; stack only below */
+  .hdd-row { flex-wrap: wrap; }
+  .hdd-row > .tw-card { flex: 1 1 100%; }
+  .hdd-reco-grid { grid-template-columns: 1fr; }
+  /* stacked cards are wide again, so keep progress side-by-side */
+  .hdd-progress-body { flex-direction: row; align-items: flex-start; }
+  .hdd-progress-side { display: flex; flex-direction: column; width: auto; }
+}
+@media (max-width: 900px) {
+  .hdd-main { padding: 24px 16px 32px; }
+  .hdd-header { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 640px) {
+  .hdd-greeting h1 { font-size: 22px; line-height: 28px; }
+  .hdd-greeting p { font-size: 14px; }
+  .hdd-ach-grid { grid-template-columns: 1fr; }
+  .hdd-course-desc { max-width: none; }
+  .hdd-reco-head { flex-direction: column; align-items: flex-start; }
+}

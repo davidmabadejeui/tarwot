@@ -1,0 +1,379 @@
+            #ô¸ :: path (26.1,17.5 1558.8x1562.4) fill=#737373
+          #Core / Safari (Big Sur) / Toolbar / Toolbar Item :: g (26.1,17.5 1558.8x1562.4)
+            #ô :: path (16,21.3 1608.8x1603.5) fill=#737373
+          #Core / Safari (Big Sur) / Toolbar / Toolbar Item_2 :: g (16,21.3 1608.8x1603.5)
+            #ô¼ :: path (25.3,19 1640.1x1645.6) fill=#737373
+          #Core / Safari (Big Sur) / Toolbar / Toolbar Item_3 :: g (25.3,19 1640.1x1645.6)
+            #ô :: path (17.3,17.3 1691x1691) fill=#737373
+          #Core / Safari (Big Sur) / Toolbar / Toolbar Item_4 :: g (17.3,17.3 1691x1691)
+        #Toolbar Group :: g (16,17.3 1692.3x1691)
+            #ô :: path (146.4,18.8 8.1x14.4) fill=#737373
+          #Core / Safari (Big Sur) / Toolbar / Toolbar Item_5 :: g (146.4,18.8 8.1x14.4)
+            #ô :: path (179.4,18.8 8.1x14.4) fill=#BFBFBF
+          #Core / Safari (Big Sur) / Toolbar / Toolbar Item_6 :: g (179.4,18.8 8.1x14.4)
+        #Toolbar Group_2 :: g (146.4,18.8 41.1x14.4)
+          #ô :: path (18.4,18.4 99.9x99.9) fill=#737373
+        #Core / Safari (Big Sur) / Toolbar / Toolbar Item_7 :: g (18.4,18.4 99.9x99.9)
+          #close :: g (21,20 12x12)
+          #minimize :: g (41,20 12x12)
+          #fullscreen :: g (61,20 12x12)
+        #Core / Traffic Lights (Big Sur) :: g (21,20 52x12)
+            #ô¨ :: path (17.8,19.2 464.6x463.2) fill=#737373
+          #Core / Safari (Big Sur) / Toolbar / Toolbar Item_8 :: g (17.8,19.2 464.6x463.2)
+                #Lock :: path (20.3,25 812.6x807.9) fill=#9E9E9E
+                #Text :: path (21.4,21.3 879.3x880.4) fill=#4C4C4C
+            #Frame 8 :: g (20.3,21.3 880.3x880.4)
+            #Lock_2 :: path (1210.3,19.8 10.4x12.6) fill=#797979
+          #Core / Safari (Big Sur) / Search Bar (Default) :: g (20.3,12 1206.7x889.7)
+        #Frame 10 :: g (17.8,12 1209.2x889.7)
+      #Core / Safari (Big Sur) / Toolbar / Light :: g (0,0 1718x1728)
+              #Welcome back, Hakim :: path (80.5,85.6 262.6x260.3) fill=#00040D
+              #Pick up where you left off or tackle today's sprint challenge. :: path (81.3,82.5 418.9x421) fill=#33363D
+            #div_2 :: g (80.5,82.5 419.7x421)
+                #icon :: path (1237.5,169.5 15.1x15.1) fill=#8A8C90
+              #icon / search :: g (1237.5,169.5 15.1x15.1)
+                #Search skills, lessons, projects, or tags... :: path (172.3,172.4 1331.6x1342.1) fill=#8A8C90
+              #input :: g (172.3,172.4 1331.6x1342.1)
+            #div_3 :: g (153.5,153.5 1494x1494)
+          #section :: g (80.5,82.5 1567x1565)
+                  #path-35-inside-1_239_6114 :: mask (93,235 486x26) fill=white
+                      #Continue Learning :: path (93.6,95.7 163x161) fill=#00040D
+                    #div_7 :: g (93.6,95.7 163x161)
+                  #div_6 :: g (93.6,95.7 163x161)
+              #div_5 :: g (93,93 486x169)
+                  #Typography Hierarchy & Readability :: path (93.3,103.7 294x278.3) fill=#007BA7
+                  #Master scale ratio systems, vertical grid cadence, and dynamic line-length controls across multi-platform layouts. :: path (93.6,93.9 308.6x308.4) fill=#33363D
+                #Frame 25 :: g (93.3,93.9 308.9x308.4)
+                      #Label :: path (329.9,329.9 232.5x232.8) fill=white
+                    #Container :: g (329.9,329.9 232.5x232.8)
+                  #Button / primary :: g (315,315 247.5x264)
+                #div_9 :: g (315,315 247.5x264)
+              #div_8 :: g (93.3,93.9 469.1x485.1)
+            #div_4 :: g (80.5,80.5 511x511)
+                    #path-43-inside-2_239_6114 :: mask (621,235 486x26) fill=white
+                        #Courses :: path (241.6,239.8 449.5x451.4) fill=#00040D
+                      #div_13 :: g (241.6,239.8 449.5x451.4)
+                    #div_12 :: g (241.6,239.8 449.5x451.4)
+                #div_11 :: g (241.6,235 865.4x456.2)
+                    #0 :: path (634.7,290.4 6.7x9.7) fill=#33363D
+                      #Courses Completed :: path (289.7,289.7 802.8x801.8) fill=#33363D
+                    #span :: g (289.7,289.7 802.8x801.8)
+                  #div_15 :: g (289.7,289.7 802.8x801.8)
+                #div_14 :: g (273.5,273.5 833x833)
+              #Frame 180 :: g (241.6,235 865.4x871.5)
+                  #path-49-inside-3_239_6114 :: mask (621,328 486x30) fill=white
+                  #Last updated: 4 hours ago :: path (344.9,344.9 428.9x438.4) fill=#33363D
+              #div_16 :: g (328,327 779x780)
+            #div_10 :: g (222.5,222.5 897x897)
+                    #path-53-inside-4_239_6114 :: mask (1149,235 486x34) fill=white
+                        #Portfolio :: path (241.1,240.9 979.9x950.4) fill=#00040D
+                      #div_20 :: g (241.1,240.9 979.9x950.4)
+                        #icon_2 :: path (1566.7,242.5 15x15) fill=white
+                        #button-icon :: g (1566.7,242.5 15x15)
+                        #Label_2 :: path (245.3,246.5 1381.4x1379.9) fill=white
+                        #Container_2 :: g (245.3,242.5 1381.4x1384)
+                      #Button / primary_2 :: g (236,236 1390.7x1399)
+                    #Frame 182 :: g (236,236 1390.7x1399)
+                #div_19 :: g (236,235 1399x1400)
+                    #tarwot.dev/p/amara-okafor :: path (297.8,297.9 1036.7x1035) fill=#33363D
+                        #icon_3 :: g (1557.9,298.1 12.2x7.3)
+                      #icon / eye :: g (1557.9,298.1 12.2x7.3)
+                      #0 views :: path (298.2,298.4 1322.3x1322.2) fill=#33363D
+                    #span_2 :: g (298.2,298.1 1322.3x1322.5)
+                  #div_22 :: g (297.8,297.9 1322.7x1322.7)
+                #div_21 :: g (281.5,281.5 1353x1353)
+              #div_18 :: g (236,235 1399x1400)
+                  #path-63-inside-5_239_6114 :: mask (1149,336 486x30) fill=white
+                  #Last updated: 4 hours ago_2 :: path (352.9,352.9 948.9x958.4) fill=#33363D
+                    #Manage Public View :: path (352.9,352.9 1259.6x1261.8) fill=#007BA7
+                      #icon_4 :: path (1620.3,354.1 13.4x6.8) fill=#007BA7
+                    #icon / arrow-right :: g (1620.3,354.1 13.4x6.8)
+                  #button :: g (352.9,352.9 1280.8x1261.8)
+              #div_23 :: g (336,335 1299x1300)
+            #div_17 :: g (222.5,222.5 1425x1425)
+          #section_2 :: g (80.5,80.5 1567x1567)
+                  #path-69-inside-6_239_6114 :: mask (93,414 486x28) fill=white
+                  #Achievements & Milestones :: path (96.5,93.4 335.7x338.8) fill=#00040D
+                      #icon_5 :: g (420.4,418.7 78.9x80)
+                    #icon / target :: g (420.4,418.7 78.9x80)
+                    #8 Unlocked :: path (421.7,421.7 147.1x148.4) fill=#EB4E14
+                  #span_3 :: g (414,414 154.7x165)
+                #div_26 :: g (93,93 486x486)
+                        #icon_6 :: path (204.2,204.2 289.5x289.5) fill=#EB4E14
+                      #icon / chart-up :: g (204.2,204.2 289.5x289.5)
+                    #div_29 :: g (192.5,204.2 301.2x302.8)
+                      #7-Day Streak :: path (173,171.8 358.7x357.4) fill=#00040D
+                      #Unlocked Oct 12 :: path (164.4,163.3 385.8x386.8) fill=#6B7280
+                    #Frame 78 :: g (164.4,163.3 385.8x386.8)
+                  #div_28 :: g (93.5,93.5 472x472)
+                        #icon_7 :: path (451.2,478.5 16.6x17) fill=#007BA7
+                      #icon / verified :: g (451.2,478.5 16.6x17)
+                    #div_31 :: g (439.5,467 40x40)
+                      #First Project :: path (421.1,432 110.7x98.5) fill=#00040D
+                      #Unlocked Sep 28 :: path (409,407.9 143.7x142.2) fill=#6B7280
+                    #Frame 79 :: g (409,407.9 143.7x142.2)
+                  #div_30 :: g (340.5,340.5 238x238)
+                #div_27 :: g (93.5,93.5 485x485)
+                    #Next Unlock: "Code Artisan II" :: path (108.1,107.1 497x498.1) fill=#374151
+                    #3/5 tasks :: path (507.8,508.1 99.9x97.1) fill=#6B7280
+                  #div_33 :: g (108.1,107.1 499.6x498.1)
+                    #div_35 :: g (106,111 518x513)
+                  #div_34 :: g (106,111 518x513)
+                #div_32 :: g (93.5,93.5 543x543)
+              #div_25 :: g (93,93 543.5x543.5)
+                #path-90-inside-7_239_6114 :: mask (93,674 486x29) fill=white
+                #View Trophy Hall :: path (289.6,286.2 410.5x416.3) fill=#003446
+              #div_36 :: g (93,286.2 607.1x416.8)
+            #div_24 :: g (80.5,80.5 635x635)
+                  #path-94-inside-8_239_6114 :: mask (621,414 486x26) fill=white
+                      #Study Velocity :: path (418.9,419 322x316.5) fill=#00040D
+                    #div_40 :: g (418.9,419 322x316.5)
+                  #div_39 :: g (418.9,419 322x316.5)
+              #div_38 :: g (418.9,414 688.1x321.5)
+                #Weekly operational sessions :: path (455.9,455.9 342.2x342.1) fill=#33363D
+                    #icon_8 :: g (1023.3,454.5 9.5x12.7)
+                  #icon / chevron-v :: g (1023.3,454.5 9.5x12.7)
+                  #This week :: path (455.9,455.9 651x650.7) fill=#007BA7
+                #Frame 183 :: g (455.9,454.5 651x652.2)
+              #Frame 181 :: g (455.9,454.5 651x652.2)
+                    #2.2h :: path (581.9,582.4 66x66.5) fill=#33363D
+                    #div_44 :: g (621,601 32x66)
+                  #div_43 :: g (581.9,582.4 71.1x84.6)
+                    #1.5h :: path (602.9,603.5 119x119.4) fill=#33363D
+                    #div_46 :: g (696.7,622 32x45)
+                  #div_45 :: g (602.9,603.5 125.7x119.4)
+                    #3.1h :: path (555.4,554.9 243.1x242.6) fill=#33363D
+                    #div_48 :: g (772.3,574 32x93)
+                  #div_47 :: g (555.4,554.9 248.9x242.6)
+                    #0.8h :: path (623.9,624.4 251.5x252) fill=#33363D
+                    #div_50 :: g (848,643 32x24)
+                  #div_49 :: g (623.9,624.4 256.1x252)
+                    #2.4h :: path (576.5,575.9 375.1x374.7) fill=#33363D
+                    #div_52 :: g (923.7,595 32x72)
+                  #div_51 :: g (576.5,575.9 379.1x374.7)
+                    #2.8h :: path (564.4,563.9 463.2x462.7) fill=#33363D
+                    #div_54 :: g (999.3,583 32x84)
+                  #div_53 :: g (564.4,563.9 466.9x462.7)
+                    #1.4h :: path (605.9,606.5 494.6x495) fill=#33363D
+                    #div_56 :: g (1075,625 32x42)
+                  #div_55 :: g (605.9,606.5 501.1x495)
+                #div_42 :: g (555.4,554.9 551.6x546.6)
+                  #path-107-inside-9_239_6114 :: mask (621,677 486x26) fill=white
+                  #MON :: path (631.1,630.2 69.1x69.8) fill=#33363D
+                  #TUE :: path (689.9,689.9 44.2x44.2) fill=#33363D
+                  #WED :: path (689.9,689.9 121.2x116.2) fill=#33363D
+                  #THU :: path (689.9,689.9 194.9x194.9) fill=#33363D
+                  #FRI :: path (689.9,689.9 256.7x260.7) fill=#33363D
+                  #SAT :: path (689.8,689.9 325.2x333.7) fill=#33363D
+                  #SUN :: path (689.8,689.9 407x407.8) fill=#33363D
+                #div_57 :: g (621,630.2 486x476.8)
+              #div_41 :: g (555.4,554.9 551.6x552.1)
+            #div_37 :: g (401.5,401.5 718x718)
+                  #path-117-inside-10_239_6114 :: mask (1149,414 486x26) fill=white
+                      #Progress :: path (419.1,419.1 804.3x804.1) fill=#00040D
+                    #div_61 :: g (419.1,419.1 804.3x804.1)
+                        #Label_3 :: path (419.9,420 1213.7x1214.1) fill=#007BA7
+                        #Container_3 :: g (419.9,420 1213.7x1214.1)
+                    #Button / texts :: g (419.9,420 1213.7x1214.1)
+                  #div_60 :: g (419.1,419.1 1214.5x1215)
+              #div_59 :: g (419.1,414 1215.9x1220.1)
+                    #UI/UX Design Track :: path (468.9,468.9 823.7x824) fill=#006B6B
+                  #span_4 :: g (461,461 831.6x840)
+                  #Level 2: Intermediate :: path (468.9,468.9 1155.9x1155.6) fill=#00040D
+                #div_63 :: g (461,461 1163.8x1163.6)
+              #div_62 :: g (452.5,452.5 1182x1182)
+                      #60% :: path (570.7,571 714.9x721.4) fill=#00040D
+                      #COMPLETED :: path (597.4,597.2 710.1x705.3) fill=#00040D
+                    #Frame 53 :: g (570.7,571 736.8x731.5)
+                      #Ellipse 1 :: path (1186.5,506.6 160x160) fill=#E8E8E8
+                      #Ellipse 2 :: path (521.8,505.6 824.7x832.9) fill=#4BB543
+                    #Group 1216401110 :: g (521.8,505.6 824.7x832.9)
+                  #div_65 :: g (521.8,505.6 824.7x832.9)
+                    #14 of 24 Lessons Done :: path (684.6,684.5 682.1x681.9) fill=#00040D
+                  #div_66 :: g (684.6,684.5 682.1x681.9)
+                #div_64 :: g (521.8,505.6 844.9x860.7)
+                        #local_fire_department :: path (1420.3,520.4 9.4x12) fill=#EB4E14
+                      #span_5 :: g (1409,510.5 32x32)
+                      #Consistency :: path (523.1,521.7 1003.1x1008.7) fill=#33363D
+                    #div_68 :: g (523.1,510.5 1003.1x1019.9)
+                        #14 Days :: path (556.1,556.1 919.3x919.4) fill=#00040D
+                        #Streak active :: path (582.3,582.7 908.5x908.2) fill=#33363D
+                      #div_70 :: g (556.1,556.1 934.7x934.8)
+                    #div_69 :: g (556.1,556.1 934.7x934.8)
+                  #div_67 :: g (507.5,507.5 1127x1127)
+                        #verified :: path (1418.6,624.4 12.9x12.3) fill=#007BA7
+                      #span_6 :: g (1409,614.5 32x32)
+                      #Milestone :: path (625.9,625.9 887.2x886.9) fill=#33363D
+                    #div_72 :: g (625.9,614.5 887.2x898.3)
+                        #UX Pro Target :: path (660.1,660.1 876.5x875.8) fill=#00040D
+                        #Stage 2 of 3 :: path (686.3,686.9 796.2x794.2) fill=#33363D
+                      #div_74 :: g (660.1,660.1 876.5x875.8)
+                    #div_73 :: g (660.1,660.1 876.5x875.8)
+                  #div_71 :: g (611.5,611.5 1023x1023)
+                #section_3 :: g (507.5,507.5 1127x1127)
+              #Frame 144 :: g (507.5,505.6 1127x1128.9)
+            #div_58 :: g (401.5,401.5 1246x1246)
+          #Frame 178 :: g (80.5,80.5 1567x1567)
+                #Recommended Learning :: path (94.4,99.1 676.3x671.6) fill=#00040D
+                #Hand-curated next steps based on your UI/UX apprenticeship progression. :: path (94.1,103.7 695.7x686.2) fill=#33363D
+              #div_76 :: g (94.1,99.1 695.7x690.8)
+              #Browse Catalog :: path (765,765.2 868.9x867.8) fill=#006B6B
+            #div_75 :: g (94.1,99.1 1539.7x1533.9)
+                      #UI/UX Design :: path (111.7,110.9 722.6x723.4) fill=#006B6B
+                    #span_7 :: g (106,106 730x730)
+                        #icon_9 :: path (538.8,543.3 290.7x290.5) fill=#33363D
+                      #icon / stopwatch :: g (538.8,543.3 290.7x290.5)
+                      #45m :: path (556.7,564.4 275.8x268.3) fill=#33363D
+                    #span_8 :: g (538.8,543.3 293.7x290.5)
+                  #div_80 :: g (106,106 730x730)
+                  #Design Tokens & Component Architecture :: path (107.6,109.8 760.5x758.3) fill=#00040D
+                  #Synchronize design systems between Figma variants and programmatic CSS theme variables. :: path (106.7,106.6 800.5x800.6) fill=#33363D
+                #div_79 :: g (106,106 801.2x801.1)
+                    #path-154-inside-11_239_6114 :: mask (106,942 477.3x40) fill=white
+                    #6 Lessons Â· Intermediate :: path (106.5,107.4 865.1x864.2) fill=#33363D
+                        #Label_4 :: path (526.1,526.4 446.1x445.7) fill=white
+                      #Container_4 :: g (526.1,526.4 446.1x445.7)
+                    #Button / primary_3 :: g (501.3,516.8 480.7x465.2)
+                #div_81 :: g (106,107.4 876x874.6)
+              #div_78 :: g (93.5,93.5 901x901)
+                      #Coding :: path (629.8,630.6 204.5x203.6) fill=#4BB543
+                    #span_9 :: g (625.3,625.3 210.7x210.7)
+                        #icon_10 :: path (821.5,820.2 233.7x231.8) fill=#33363D
+                      #icon / stopwatch_2 :: g (821.5,820.2 233.7x231.8)
+                      #1h 20m :: path (823.2,823.6 276.8x277.2) fill=#33363D
+                    #span_10 :: g (821.5,820.2 278.4x280.7)
+                  #div_84 :: g (625.3,625.3 474.6x475.5)
+                  #Expansive Interactive Canvas Featuring CSS Grids :: path (636,626.9 452x460.9) fill=#00040D
+                  #Learn advanced CSS subgrid mechanics and dynamic responsive layout breakpoints without shift. :: path (626.4,627.3 448.3x447.8) fill=#33363D
+                #div_83 :: g (625.3,625.3 474.6x475.5)
+                    #path-166-inside-12_239_6114 :: mask (625.3,918 477.3x40) fill=white
+                    #8 Lessons Â· Advanced :: path (626.1,643.8 321.5x303.9) fill=#33363D
+                        #Label_5 :: path (937.8,938.4 140.3x139.2) fill=white
+                      #Container_5 :: g (937.8,938.4 140.3x139.2)
+                    #Button / primary_4 :: g (927,927 160.2x175.7)
+                #div_85 :: g (625.3,643.8 477.3x458.9)
+              #div_82 :: g (612.8,612.8 502.3x502.3)
+                      #Graphic Design :: path (824.1,823.9 400.1x399.5) fill=#003446
+                    #span_11 :: g (819,819 410.7x410.7)
+                        #icon_11 :: path (821.5,820.2 767x765.2) fill=#33363D
+                      #icon / stopwatch_3 :: g (821.5,820.2 767x765.2)
+                      #30m :: path (823.6,824.3 796.4x796.6) fill=#33363D
+                    #span_12 :: g (821.5,820.2 798.5x800.7)
+                  #div_88 :: g (819,819 801x801.9)
+                  #Enhanced Vector Precision: Mastering Beziers and Curves :: path (849.6,849.6 755.3x753.3) fill=#00040D
+                  #Master pen-tool node placement, vector network topology, and crisp SVG export optimization. :: path (903.7,903.9 701.5x701.2) fill=#33363D
+                #div_87 :: g (819,819 801x801.9)
+                  #path-178-inside-13_239_6114 :: mask (1144.7,942 477.3x40) fill=white
+                  #4 Lessons Â· Beginner :: path (962.2,962.2 302x300.6) fill=#33363D
+                      #Label_6 :: path (961.8,962.4 635.7x634.6) fill=white
+                    #Container_6 :: g (961.8,962.4 635.7x634.6)
+                  #Button / primary_5 :: g (951,951 655.5x671)
+                #div_89 :: g (942,941 680x681)
+              #div_86 :: g (806.5,806.5 828x828)
+            #div_77 :: g (93.5,93.5 1541x1541)
+          #section_4 :: g (80.5,80.5 1567x1567)
+        #div :: g (80.5,80.5 1567x1567)
+      #main :: g (80.5,80.5 1567x1567)
+            #Rectangle 4611 :: path (24,24 75x75) fill=#007BA7
+              #Vector :: g (37.2,33 50.5x54.1)
+            #Logo :: g (30.4,33 57.2x60)
+          #Group 1216401109 :: g (24,24 75x75)
+          #TARWOT :: path (60.3,70.3 47.3x65.4) fill=#00040D
+        #Frame 74 :: g (24,24 83.7x111.7)
+                #icon_12 :: path (86.3,75.1 529.5x534.1) fill=#007BA7
+              #button-icon_2 :: g (86.3,75.1 529.5x534.1)
+              #Label_7 :: path (80.9,78 589x592.1) fill=#006B6B
+            #Container_7 :: g (80.9,75.1 589x595.1)
+          #Button / primary_6 :: g (80.9,75.1 589x595.1)
+                #icon_13 :: g (695.3,73.8 18.3x18.3)
+              #button-icon_3 :: g (695.3,73.8 18.3x18.3)
+              #Label_8 :: path (78,80.9 699.9x697.3) fill=#8A8C90
+            #Container_8 :: g (78,73.8 699.9x704.3)
+          #Button / primary_7 :: g (78,73.8 699.9x704.3)
+                #icon_14 :: path (74.7,74.5 746.2x746.3) fill=#8A8C90
+              #button-icon_4 :: g (74.7,74.5 746.2x746.3)
+              #Label_9 :: path (78,78 799.4x804.2) fill=#8A8C90
+            #Container_9 :: g (74.7,74.5 802.7x807.7)
+          #Button / primary_8 :: g (74.7,74.5 802.7x807.7)
+                #icon_15 :: g (75.5,77.5 849.3x847.4)
+              #button-icon_5 :: g (75.5,77.5 849.3x847.4)
+              #Label_10 :: path (78,78 918x917.8) fill=#8A8C90
+            #Container_10 :: g (75.5,77.5 920.5x918.3)
+          #Button / primary_9 :: g (75.5,77.5 920.5x918.3)
+                #icon_16 :: path (77.2,75.5 961.7x963.3) fill=#8A8C90
+              #button-icon_6 :: g (77.2,75.5 961.7x963.3)
+              #Label_11 :: path (78,77.9 1034.7x1008.5) fill=#8A8C90
+            #Container_11 :: g (77.2,75.5 1035.6x1010.9)
+          #Button / primary_10 :: g (77.2,75.5 1035.6x1010.9)
+        #Frame 71 :: g (74.7,73.8 1038.1x1012.5)
+              #icon_17 :: path (76.3,75.5 1527x1528.8) fill=#000205
+            #icon / bell :: g (76.3,75.5 1527x1528.8)
+            #span_13 :: g (1600,76 4x4)
+          #button_2 :: g (76.3,59 1545.8x1545.3)
+            #button_3 :: g (1632,59 48x48)
+              #icon_18 :: path (1691.4,80 11.2x5.8) fill=#000205
+            #icon / chevron-down :: g (1691.4,80 11.2x5.8)
+          #Frame 164 :: g (1632,59 70.6x48)
+        #Frame 29 :: g (76.3,59 1626.4x1545.3)
+      #Side Nav :: g (0,24 1728x1580.3)
+    #Home Dashboard Desktop :: g (0,0 1728x1728)
+      #pattern0_239_6114 :: pattern (0,0 0x0)
+      #clip0_239_6114 :: clippath (1560,12 156x28)
+      #clip1_239_6114 :: clippath (134,12 66x28)
+      #clip2_239_6114 :: clippath (825.1,18 77.8x16)
+      #clip3_239_6114 :: clippath (80,153 1568x855)
+      #clip4_239_6114 :: clippath (80,153 1568x855)
+      #clip5_239_6114 :: clippath (80,153 1568x49)
+      #clip6_239_6114 :: clippath (80,153 1127x49)
+      #clip7_239_6114 :: clippath (1262,168.5 254x17)
+      #clip8_239_6114 :: clippath (80,222 1568x159)
+      #clip9_239_6114 :: clippath (93,235 486x26)
+      #clip10_239_6114 :: clippath (93,235 486x22)
+      #clip11_239_6114 :: clippath (93,273 486x81)
+      #clip12_239_6114 :: clippath (494,315 85x39)
+      #clip13_239_6114 :: clippath (621,235 486x26)
+      #clip14_239_6114 :: clippath (621,235 486x22)
+      #clip15_239_6114 :: clippath (965,286 129x17)
+      #clip16_239_6114 :: clippath (621,328 486x30)
+      #clip17_239_6114 :: clippath (1149,235 486x89)
+      #clip18_239_6114 :: clippath (1149,235 486x34)
+      #clip19_239_6114 :: clippath (1557,294 65x17)
+      #clip20_239_6114 :: clippath (1557,295.5 14x14)
+      #clip21_239_6114 :: clippath (1149,336 486x30)
+      #clip22_239_6114 :: clippath (1489,349 146x17)
+      #clip23_239_6114 :: clippath (93,414 486x223)
+      #clip24_239_6114 :: clippath (93,454 486x112)
+      #clip25_239_6114 :: clippath (621,414 486x26)
+      #clip26_239_6114 :: clippath (621,414 486x22)
+      #clip27_239_6114 :: clippath (621,481 486x222)
+      #clip28_239_6114 :: clippath (621,578 32x89)
+      #clip29_239_6114 :: clippath (696.7,599 32x68)
+      #clip30_239_6114 :: clippath (772.3,551 32x116)
+      #clip31_239_6114 :: clippath (848,620 32x47)
+      #clip32_239_6114 :: clippath (923.7,572 32x95)
+      #clip33_239_6114 :: clippath (999.3,560 32x107)
+      #clip34_239_6114 :: clippath (1075,602 32x65)
+      #clip35_239_6114 :: clippath (1149,414 486x26)
+      #clip36_239_6114 :: clippath (1149,414 486x22)
+      #clip37_239_6114 :: clippath (415.5,415.5 1210x1219.5)
+      #clip38_239_6114 :: clippath (1158,461 468x25)
+      #clip39_239_6114 :: clippath (1186.5,507 160x160)
+      #clip40_239_6114 :: clippath (1165.5,679 202x24)
+      #clip41_239_6114 :: clippath (1400,507 235x196)
+      #clip42_239_6114 :: clippath (1409,510.5 122x32)
+      #clip43_239_6114 :: clippath (1409,550.5 217x45)
+      #clip44_239_6114 :: clippath (1409,614.5 105x32)
+      #clip45_239_6114 :: clippath (1409,654.5 217x45)
+      #clip46_239_6114 :: clippath (1409,654.5 217x45)
+      #clip47_239_6114 :: clippath (93,749 1542x41)
+      #clip48_239_6114 :: clippath (93,749 1429x41)
+      #clip49_239_6114 :: clippath (93,806 1542x189)
+      #clip50_239_6114 :: clippath (106,819 477.3x91)
+      #clip51_239_6114 :: clippath (536.3,819.5 47x16)
+      #clip52_239_6114 :: clippath (106,942 477.3x40)
+      #clip53_239_6114 :: clippath (625.3,819 477.3x91)
+      #clip54_239_6114 :: clippath (1041.7,819.5 61x16)
+      #clip55_239_6114 :: clippath (625.3,918 477.3x40)
+      #clip56_239_6114 :: clippath (1144.7,819 477.3x115)
+      #clip57_239_6114 :: clippath (1575,819.5 47x16)
+      #image0_239_6114 :: image (0,0 1024x1024)

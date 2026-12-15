@@ -1,0 +1,171 @@
+﻿{
+    "image":  "C:\\Users\\PROBOOK\\Documents\\Default Project\\tarwot\\design-specs\\renders\\portfolio-add-link-desktop.png",
+    "width":  3456,
+    "height":  2234,
+    "lines":  [
+                  {
+                      "text":  "a figma.com",
+                      "x":  1650,
+                      "y":  40,
+                      "x2":  1804,
+                      "y2":  67,
+                      "words":  [
+                                    {
+                                        "text":  "a",
+                                        "x":  1650,
+                                        "y":  40,
+                                        "w":  16,
+                                        "h":  24
+                                    },
+                                    {
+                                        "text":  "figma.com",
+                                        "x":  1678,
+                                        "y":  42,
+                                        "w":  126,
+                                        "h":  25
+                                    }
+                                ]
+                  },
+                  {
+                      "text":  "Add Link",
+                      "x":  1633,
+                      "y":  980,
+                      "x2":  1823,
+                      "y2":  1014,
+                      "words":  [
+                                    {
+                                        "text":  "Add",
+                                        "x":  1633,
+                                        "y":  980,
+                                        "w":  86,
+                                        "h":  34
+                                    },
+                                    {
+                                        "text":  "Link",
+                                        "x":  1734,
+                                        "y":  978,
+                                        "w":  89,
+                                        "h":  35
+                                    }
+                                ]
+                  },
+                  {
+                      "text":  "Paste your link below (website, portfolio, contact form etc)",
+                      "x":  1162,
+                      "y":  1084,
+                      "x2":  1991,
+                      "y2":  1113,
+                      "words":  [
+                                    {
+                                        "text":  "Paste",
+                                        "x":  1162,
+                                        "y":  1084,
+                                        "w":  79,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "your",
+                                        "x":  1249,
+                                        "y":  1090,
+                                        "w":  62,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "link",
+                                        "x":  1320,
+                                        "y":  1084,
+                                        "w":  46,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "below",
+                                        "x":  1375,
+                                        "y":  1084,
+                                        "w":  84,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "(website,",
+                                        "x":  1468,
+                                        "y":  1084,
+                                        "w":  127,
+                                        "h":  29
+                                    },
+                                    {
+                                        "text":  "portfolio,",
+                                        "x":  1606,
+                                        "y":  1084,
+                                        "w":  127,
+                                        "h":  29
+                                    },
+                                    {
+                                        "text":  "contact",
+                                        "x":  1743,
+                                        "y":  1085,
+                                        "w":  111,
+                                        "h":  22
+                                    },
+                                    {
+                                        "text":  "form",
+                                        "x":  1861,
+                                        "y":  1084,
+                                        "w":  67,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "etc)",
+                                        "x":  1938,
+                                        "y":  1084,
+                                        "w":  53,
+                                        "h":  29
+                                    }
+                                ]
+                  },
+                  {
+                      "text":  "www.website.com",
+                      "x":  1192,
+                      "y":  1163,
+                      "x2":  1452,
+                      "y2":  1186,
+                      "words":  [
+                                    {
+                                        "text":  "www.website.com",
+                                        "x":  1192,
+                                        "y":  1163,
+                                        "w":  260,
+                                        "h":  23
+                                    }
+                                ]
+                  },
+                  {
+                      "text":  "(-2 Add Link",
+                      "x":  1636,
+                      "y":  1310,
+                      "x2":  1824,
+                      "y2":  1348,
+                      "words":  [
+                                    {
+                                        "text":  "(-2",
+                                        "x":  1636,
+                                        "y":  1310,
+                                        "w":  38,
+                                        "h":  38
+                                    },
+                                    {
+                                        "text":  "Add",
+                                        "x":  1696,
+                                        "y":  1319,
+                                        "w":  59,
+                                        "h":  23
+                                    },
+                                    {
+                                        "text":  "Link",
+                                        "x":  1765,
+                                        "y":  1319,
+                                        "w":  59,
+                                        "h":  23
+                                    }
+                                ]
+                  }
+              ]
+}

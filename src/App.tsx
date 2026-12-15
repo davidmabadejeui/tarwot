@@ -1,0 +1,132 @@
+import { useEffect } from 'react';
+import type { ReactElement } from 'react';
+import { Brand, Button, EmptyState, Page, TopNav } from './components';
+import type { NavItem } from './components';
+import {
+  IconArrowRight,
+  IconBook,
+  IconExplore,
+  IconHome,
+  IconLibrary,
+  IconPortfolio,
+} from './components/icons';
+import { ToastHost } from './app/toast';
+import { href, navigate, useRoute, useScrollTop } from './app/router';
+import type { Route } from './app/router';
+import HomeScreen from './screens/HomeScreen';
+import ExploreScreen from './screens/ExploreScreen';
+import CourseScreen from './screens/CourseScreen';
+import LessonScreen from './screens/LessonScreen';
+import LibraryScreen from './screens/LibraryScreen';
+import PortfolioScreen from './screens/PortfolioScreen';
+import AchievementsScreen from './screens/AchievementsScreen';
+import ReportScreen from './screens/ReportScreen';
+
+const TITLES: Record<string, string> = {
+  '': 'Dashboard',
+  explore: 'Explore',
+  library: 'Library',
+  portfolio: 'Portfolio',
+  achievements: 'Achievements',
+  report: 'Progress report',
+  course: 'Course',
+  lesson: 'Lesson',
+};
+
+function navItems(section: string, isRoot: boolean): NavItem[] {
+  const active = (target: string) =>
+    target === 'home' ? isRoot : section === target || (target === 'explore' && section === 'course');
+
+  return [
+    { label: 'Home', icon: <IconHome active={active('home')} />, active: active('home'), href: href('/') },
+    { label: 'Explore', icon: <IconExplore active={active('explore')} />, active: active('explore'), href: href('/explore') },
+    {
+      label: 'Library',
+      icon: <IconLibrary active={active('library')} />,
+      active: active('library') || section === 'lesson',
+      href: href('/library'),
+    },
+    {
+      label: 'Portfolio',
+      icon: <IconPortfolio active={active('portfolio')} />,
+      active: active('portfolio'),
+      href: href('/portfolio'),
+    },
+  ];
+}
+
+function NotFound({ route }: { route: Route }): ReactElement {
+  return (
+    <Page title="Page not found" subtitle={`Nothing lives at ${route.path} yet.`}>
+      <EmptyState
+        icon={<IconBook />}
+        title="That screen does not exist"
+        body="It may be part of a later release. Everything in V1 is reachable from the navigation above."
+        action={
+          <Button icon={<IconArrowRight color="#FFFFFF" />} onClick={() => navigate('/')}>
+            Back to the dashboard
+          </Button>
+        }
+      />
+    </Page>
+  );
+}
+
+function renderRoute(route: Route): ReactElement {
+  const [section] = route.segments;
+  switch (section) {
+    case undefined:
+      return <HomeScreen />;
+    case 'explore':
+      return <ExploreScreen />;
+    case 'course':
+      return <CourseScreen />;
+    case 'lesson':
+      return <LessonScreen />;
+    case 'library':
+      return <LibraryScreen />;
+    case 'portfolio':
+      return <PortfolioScreen />;
+    case 'achievements':
+      return <AchievementsScreen />;
+    case 'report':
+      return <ReportScreen />;
+    default:
+      return <NotFound route={route} />;
+  }
+}
+
+export default function App(): ReactElement {
+  const route = useRoute();
+  const section = route.segments[0] ?? '';
+  const root = route.path === '/';
+
+  useScrollTop(route.path);
+
+  useEffect(() => {
+    const label = TITLES[section] ?? 'Not found';
+    document.title = `TARWOT — ${label}`;
+  }, [section]);
+
+  return (
+    <div className="app">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <TopNav
+        brand={
+          <a className="tw-topnav__home" href={href('/')} aria-label="TARWOT home">
+            <Brand />
+          </a>
+        }
+        items={navItems(section, root)}
+        avatarSrc="/frame-image-0.jpg"
+        avatarAlt="Hakim"
+      />
+      <div className="app-view" id="main-content" tabIndex={-1} key={route.path}>
+        {renderRoute(route)}
+      </div>
+      <ToastHost />
+    </div>
+  );
+}

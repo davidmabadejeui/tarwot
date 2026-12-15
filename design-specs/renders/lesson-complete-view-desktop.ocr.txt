@@ -1,0 +1,28 @@
+﻿
+### lesson-complete-view-desktop (1728x1117)
+825,20 77x14  a figma.com
+741,147 247x15  Module 04: Typography Hierarchy
+826,165 77x13  UI/UX Design
+779,326 171x13  LESSON COMPLETE e
+723,351 284x27  Lesson 4.3 Complete!
+668,384 391x15  You mastered Micro-copy & Modular Text Scale Ratios.
+1121,153 14x14  x
+590,440 187x13  LESSON PERFORMANCE
+604,492 107x18  @ Time Spent
+603,519 79x16  14 mins
+626,578 49x12  Streak
+603,602 79x20  14 Days
+594,683 110x12  Level Milestone
+1007,440 131x15  a Top 100/0 Speed
+905,495 69x15  Accuracy
+882,519 51x17  920/0
+886,576 69x15  + Earned
+883,602 76x17  +85 XP
+1077,684 50x9  +450 XP
+594,707 258x19  Architect Apprentice Badge
+594,735 454x17  Awarded upon finishing Module 04 & Practical Challenge
+594,803 226x12  20 mins ΓÇó 4 interactive sections
+595,824 497x19  Next Up: Lesson 4.4 ΓÇö Responsive Display Typography
+594,849 322x15  Fluid clamp formulas and breakpoint anchors
+780,945 169x13  Continue to Lesson 4.4
+783,1004 163x11  Back to Module Overview

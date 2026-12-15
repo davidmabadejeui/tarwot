@@ -1,0 +1,20 @@
+﻿
+### lesson-quiz-complete-desktop (1728x1117)
+825,20 77x14  a figma.com
+741,235 247x15  Module 04: Typography Hierarchy
+826,253 77x13  UI/UX Design
+804,303 119x17  You Scored
+633,506 462x19  You have earned your Architect Apprentice Badge.
+674,556 384x16  + +60 XP e 4 Correct P Passing score 70%
+699,598 138x13  A 1 Review Needed
+874,598 156x16  O Time spent 3m 42s
+585,655 192x19  Question Breakdown
+585,678 515x15  Review your responses against token architecture standards and WCAG
+1121,241 14x14  x
+585,697 76x15  guidelines.
+592,740 208x13  QUESTION 01 ΓÇó DESIGN TOKENS
+1095,741 42x10  +15 xp
+592,767 506x17  What is the base root unit (rem) in modern standard interface
+591,789 131x17  token systems?
+848,857 34x12  Next
+831,916 67x13  Retry Quiz
