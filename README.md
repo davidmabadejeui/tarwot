@@ -112,7 +112,8 @@ Wired flows:
 - Library **Continue** resumes the next unfinished lesson; lesson completion updates the dashboard donut/caption.
 - Progress state is shared through `src/app/progress.ts`, so every screen reflects the same completion data.
 - Breadcrumbs on every screen link back through Home / Library / course; the current page is plain text.
-- Top nav search and bell icons open `#/search` and `#/notifications`; dashboard search submits to `#/search/results?q=…`.
+- Top nav search and bell icons open `#/search` and `#/notifications`; selecting the dashboard search bar
+  opens the same `#/search` screen. Submitting a query on the search screen opens `#/search/results?q=…`.
 - Search filters/sort update the match count, and recent searches can be reused or removed.
 - Profile fields are read-only until **Edit Profile** is selected. The action changes to **Editing** while
   unchanged, then **Save Changes** once a field changes. Validation errors appear inline and in a banner.

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { ReactElement } from 'react';
 import {
   AchievementTile,
@@ -52,7 +51,6 @@ const VELOCITY: BarDatum[] = [
 const RECOMMENDED = ['design-tokens', 'css-grids', 'vector-precision'];
 
 export default function HomeScreen(): ReactElement {
-  const [query, setQuery] = useState('');
   const typography = courseBySlug(CONTINUE_COURSE_SLUG)!;
   const progress = useCourseProgress(CONTINUE_COURSE_SLUG);
   const totals = useTotals();
@@ -73,15 +71,9 @@ export default function HomeScreen(): ReactElement {
           </div>
           <SearchField
             placeholder="Search skills, lessons, projects, or tags..."
-            aria-label="Search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') {
-                event.preventDefault();
-                navigate(`/search/results?q=${encodeURIComponent(query.trim())}`);
-              }
-            }}
+            aria-label="Open search"
+            readOnly
+            onFocus={() => navigate('/search')}
           />
         </header>
 
