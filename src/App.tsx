@@ -19,6 +19,13 @@ import CourseScreen from './screens/CourseScreen';
 import LessonScreen from './screens/LessonScreen';
 import LibraryScreen from './screens/LibraryScreen';
 import PortfolioScreen from './screens/PortfolioScreen';
+import PortfolioProjectScreen from './screens/PortfolioProjectScreen';
+import PortfolioAddScreen from './screens/PortfolioAddScreen';
+import PortfolioEditScreen from './screens/PortfolioEditScreen';
+import ProfileScreen from './screens/ProfileScreen';
+import SearchScreen from './screens/SearchScreen';
+import SearchResultsScreen from './screens/SearchResultsScreen';
+import NotificationsScreen from './screens/NotificationsScreen';
 import AchievementsScreen from './screens/AchievementsScreen';
 import ReportScreen from './screens/ReportScreen';
 
@@ -27,6 +34,9 @@ const TITLES: Record<string, string> = {
   explore: 'Explore',
   library: 'Library',
   portfolio: 'Portfolio',
+  profile: 'Profile',
+  search: 'Search',
+  notifications: 'Notifications',
   achievements: 'Achievements',
   report: 'Progress report',
   course: 'Course',
@@ -73,7 +83,7 @@ function NotFound({ route }: { route: Route }): ReactElement {
 }
 
 function renderRoute(route: Route): ReactElement {
-  const [section] = route.segments;
+  const [section, action] = route.segments;
   switch (section) {
     case undefined:
       return <HomeScreen />;
@@ -86,7 +96,17 @@ function renderRoute(route: Route): ReactElement {
     case 'library':
       return <LibraryScreen />;
     case 'portfolio':
-      return <PortfolioScreen />;
+      if (!action) return <PortfolioScreen />;
+      if (action === 'project') return <PortfolioProjectScreen />;
+      if (action === 'add') return <PortfolioAddScreen />;
+      if (action === 'edit') return <PortfolioEditScreen />;
+      return <NotFound route={route} />;
+    case 'profile':
+      return <ProfileScreen />;
+    case 'search':
+      return action === 'results' ? <SearchResultsScreen /> : <SearchScreen />;
+    case 'notifications':
+      return <NotificationsScreen />;
     case 'achievements':
       return <AchievementsScreen />;
     case 'report':
@@ -122,6 +142,9 @@ export default function App(): ReactElement {
         items={navItems(section, root)}
         avatarSrc="/frame-image-0.jpg"
         avatarAlt="Hakim"
+        profileHref={href('/profile')}
+        searchHref={href('/search')}
+        notificationsHref={href('/notifications')}
       />
       <div className="app-view" id="main-content" tabIndex={-1} key={route.path}>
         {renderRoute(route)}

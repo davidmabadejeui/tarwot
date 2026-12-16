@@ -1,0 +1,149 @@
+import { useState } from 'react';
+import type { ReactElement } from 'react';
+import { Badge, Breadcrumbs, Button, Card, Tabs } from '../components';
+import DiscoverArt from '../components/DiscoverArt';
+import { IconFire, IconSparkle, IconTrophy } from '../components/icons';
+import { showToast } from '../app/toast';
+import { navigate } from '../app/router';
+
+type Category = 'learning' | 'achievements';
+
+type Notice = {
+  id: string;
+  category: Category;
+  title: string;
+  time: string;
+  body: string;
+  tag: string;
+  action: string;
+  href: string;
+  icon: ReactElement;
+};
+
+const NOTICES: Notice[] = [
+  {
+    id: 'streak',
+    category: 'learning',
+    title: 'Daily Streak Reminder',
+    time: '20m ago',
+    body: 'Spend 10 minutes on UI/UX Design to maintain your 14-day streak!',
+    tag: '14 Days',
+    action: 'Continue Lesson',
+    href: '/lesson/typography-hierarchy-1',
+    icon: <IconFire />,
+  },
+  {
+    id: 'badge',
+    category: 'achievements',
+    title: 'Badge Unlocked: Quick Learner',
+    time: '2h ago',
+    body: 'You completed 3 lessons in a single session.',
+    tag: '+150 xp',
+    action: 'View Badge',
+    href: '/achievements',
+    icon: <IconTrophy />,
+  },
+  {
+    id: 'track',
+    category: 'achievements',
+    title: 'New Studio Track Available',
+    time: '2d ago',
+    body: 'Explore Videography fundamentals and cinematic composition.',
+    tag: 'Elective Track',
+    action: 'Inspect Curriculum',
+    href: '/library',
+    icon: <IconSparkle />,
+  },
+];
+
+const TAB_ITEMS = [
+  { id: 'all', label: 'All', count: 4 },
+  { id: 'learning', label: 'Learning', count: 1 },
+  { id: 'achievements', label: 'Achievements', count: 2 },
+];
+
+export default function NotificationsScreen(): ReactElement {
+  const [tab, setTab] = useState('all');
+  const [read, setRead] = useState<string[]>([]);
+  const [counts, setCounts] = useState({ all: 4, learning: 1, achievements: 2 });
+
+  const visible = tab === 'all' ? NOTICES : NOTICES.filter((item) => item.category === tab);
+
+  const markRead = (id: string) => {
+    if (read.includes(id)) return;
+    setRead((current) => [...current, id]);
+  };
+
+  const markAllRead = () => {
+    setRead(NOTICES.map((item) => item.id));
+    setCounts({ all: 0, learning: 0, achievements: 0 });
+    showToast('All notifications marked as read.');
+  };
+
+  return (
+    <main className="tw-page ntf-page">
+      <div className="ntf-page__crumbs">
+        <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Notifications' }]} />
+      </div>
+      <h1 className="sr-only">Notifications</h1>
+
+      <div className="ntf-layout">
+        <DiscoverArt className="ntf-layout__art" />
+
+        <Card className="ntf-panel">
+          <header className="ntf-panel__head">
+            <h2>Notifications</h2>
+            <button type="button" className="ntf-mark-all" onClick={markAllRead}>
+              Mark all read
+            </button>
+          </header>
+
+          <Tabs
+            items={TAB_ITEMS.map((item) => ({ ...item, count: counts[item.id as keyof typeof counts] }))}
+            value={tab}
+            onChange={setTab}
+            ariaLabel="Notification categories"
+            className="ntf-tabs"
+          />
+
+          <div className="ntf-list">
+            {visible.map((notice) => {
+              const unread = !read.includes(notice.id);
+              return (
+                <article
+                  className={`ntf-card${unread ? ' is-unread' : ''}`}
+                  key={notice.id}
+                  onClick={() => markRead(notice.id)}
+                >
+                  <div className="ntf-card__head">
+                    <div className="ntf-card__title">
+                      <span className="ntf-card__icon">{notice.icon}</span>
+                      <h3>{notice.title}</h3>
+                    </div>
+                    <span className="ntf-card__time">{notice.time}</span>
+                  </div>
+                  <p className="ntf-card__body">{notice.body}</p>
+                  <div className="ntf-card__foot">
+                    <Badge tone={notice.category === 'achievements' ? 'unlocked' : 'progress'}>
+                      {notice.tag}
+                    </Badge>
+                    <Button
+                      size="sm"
+                      className="tw-btn--ghost"
+                      onClick={() => {
+                        markRead(notice.id);
+                        navigate(notice.href);
+                      }}
+                    >
+                      {notice.action}
+                    </Button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </Card>
+      </div>
+    </main>
+  );
+}

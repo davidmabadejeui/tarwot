@@ -251,6 +251,68 @@ export const IconLayers = ({ className }: IconProps) => (
   </svg>
 );
 
+export const IconUser = ({ className }: IconProps) => (
+  <svg className={className} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <circle cx="8" cy="5.2" r="2.7" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M3 13.2C3 10.9 5.24 9.2 8 9.2C10.76 9.2 13 10.9 13 13.2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+  </svg>
+);
+
+export const IconLink = ({ className }: IconProps) => (
+  <svg className={className} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M6.8 9.2L9.2 6.8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    <path d="M7.6 4.8L8.8 3.6C9.8 2.6 11.4 2.6 12.4 3.6C13.4 4.6 13.4 6.2 12.4 7.2L11.2 8.4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    <path d="M8.4 11.2L7.2 12.4C6.2 13.4 4.6 13.4 3.6 12.4C2.6 11.4 2.6 9.8 3.6 8.8L4.8 7.6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+  </svg>
+);
+
+export const IconHelp = ({ className }: IconProps) => (
+  <svg className={className} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <circle cx="8" cy="8" r="6.2" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M6.6 6.2C6.6 5.3 7.2 4.8 8.1 4.8C9 4.8 9.6 5.3 9.6 6.1C9.6 6.9 9 7.2 8.3 7.5C7.8 7.7 7.6 8 7.6 8.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    <circle cx="7.7" cy="10.5" r="0.7" fill="currentColor" />
+  </svg>
+);
+
+export const IconShield = ({ className }: IconProps) => (
+  <svg className={className} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M8 2L13 4V7.5C13 10.3 11 12.5 8 13.6C5 12.5 3 10.3 3 7.5V4L8 2Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+    <path d="M6 8L7.4 9.4L10.2 6.6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const IconTrash = ({ className }: IconProps) => (
+  <svg className={className} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M3.5 5H12.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    <path d="M6 5V3.8C6 3.35 6.35 3 6.8 3H9.2C9.65 3 10 3.35 10 3.8V5" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M4.8 5L5.3 12.2C5.34 12.65 5.7 13 6.15 13H9.85C10.3 13 10.66 12.65 10.7 12.2L11.2 5" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+    <path d="M7 7.5V11M9 7.5V11" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+  </svg>
+);
+
+export const IconAlert = ({ className }: IconProps) => (
+  <svg className={className} width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M8 1.8 15 14H1L8 1.8Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+    <path d="M8 6.2V9.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    <circle cx="8" cy="11.6" r="0.75" fill="currentColor" />
+  </svg>
+);
+
+export const IconAlertCircle = ({ className }: IconProps) => (
+  <svg className={className} width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <circle cx="7" cy="7" r="5.8" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M7 4V7.6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    <circle cx="7" cy="9.9" r="0.7" fill="currentColor" />
+  </svg>
+);
+
+export const IconPencil = ({ className }: IconProps) => (
+  <svg className={className} width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <path d="M9.6 2.2 11.8 4.4 4.9 11.3 2.2 11.8 2.7 9.1 9.6 2.2Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+    <path d="M8.5 3.3 10.7 5.5" stroke="currentColor" strokeWidth="1.2" />
+  </svg>
+);
+
 export const BrandMark = ({ className }: IconProps) => (
   <svg className={className} width="19" height="20" viewBox="0 0 19 20" fill="none" aria-hidden="true">
     <path

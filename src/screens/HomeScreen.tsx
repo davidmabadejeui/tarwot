@@ -79,7 +79,7 @@ export default function HomeScreen(): ReactElement {
             onKeyDown={(event) => {
               if (event.key === 'Enter') {
                 event.preventDefault();
-                navigate(`/explore?q=${encodeURIComponent(query.trim())}`);
+                navigate(`/search/results?q=${encodeURIComponent(query.trim())}`);
               }
             }}
           />

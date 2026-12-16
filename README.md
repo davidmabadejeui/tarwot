@@ -34,6 +34,8 @@ src/
     toast.tsx                 toast store + `ToastHost`
   data/
     catalog.ts                courses, lessons, achievements, challenges, portfolio projects
+    portfolio.ts              portfolio content + profile data
+    search.ts                 recent searches + search result records
   screens/
     HomeScreen.tsx            dashboard (Figma frame 239:6114)
     ExploreScreen.tsx         catalog with search + discipline filters
@@ -41,9 +43,18 @@ src/
     LessonScreen.tsx          lesson content view with module sidebar + completion flow
     LibraryScreen.tsx         continue-learning, notes and curriculum roadmap
     PortfolioScreen.tsx       public URL, profile, featured projects
+    PortfolioAddScreen.tsx    add project flow with insert/text/link blocks
+    PortfolioEditScreen.tsx   edit portfolio + Add Link modal
+    PortfolioProjectScreen.tsx project detail view
+    ProfileScreen.tsx         editable profile & settings with validation
+    SearchScreen.tsx          empty search / quick tips / recent searches
+    SearchResultsScreen.tsx   results, filters, sort and match count
+    NotificationsScreen.tsx   notification tabs, cards and mark-all-read
     AchievementsScreen.tsx    unlocked + locked badges with progress
     ReportScreen.tsx          KPIs, donut, study-hours chart, recent completions
+  components/DiscoverArt.tsx  shared decorative collage for search/notifications
   home-dashboard-desktop.css  dashboard layout only (fluid, 3-up desktop rows)
+  search-notifications.css    search, results and notification panel styles
   base.css                    document reset
   components/                 reusable UI pieces (see components/README.md)
     components.css            all .tw-* styles + interaction/motion styles
@@ -81,6 +92,13 @@ Hash routing keeps the build dependency-free and works on any static host.
 | `#/lesson/:slug` | Lesson reader |
 | `#/library` | Library (in progress / saved / completed) |
 | `#/portfolio` | Portfolio |
+| `#/portfolio/project/:id` | Portfolio project detail |
+| `#/portfolio/add` | Add project |
+| `#/portfolio/edit` | Edit portfolio |
+| `#/profile` | Profile & settings |
+| `#/search` | Search |
+| `#/search/results?q=…` | Search results |
+| `#/notifications` | Notifications |
 | `#/achievements` | Achievements |
 | `#/report` | Progress report |
 
@@ -94,6 +112,13 @@ Wired flows:
 - Library **Continue** resumes the next unfinished lesson; lesson completion updates the dashboard donut/caption.
 - Progress state is shared through `src/app/progress.ts`, so every screen reflects the same completion data.
 - Breadcrumbs on every screen link back through Home / Library / course; the current page is plain text.
+- Top nav search and bell icons open `#/search` and `#/notifications`; dashboard search submits to `#/search/results?q=…`.
+- Search filters/sort update the match count, and recent searches can be reused or removed.
+- Profile fields are read-only until **Edit Profile** is selected. The action changes to **Editing** while
+  unchanged, then **Save Changes** once a field changes. Validation errors appear inline and in a banner.
+- The public `tarwot.dev/p/…` link is derived from the full name and updates as it is edited.
+- Delete Account shows a permanent-action warning and validates the confirmation email; invalid/mismatched
+  emails show field and form-level errors.
 
 ## Figma V1 inventory
 

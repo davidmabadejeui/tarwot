@@ -15,7 +15,7 @@ export default function Page({ title, subtitle, eyebrow, actions, className, chi
     <main className={['tw-page', className ?? ''].filter(Boolean).join(' ')}>
       <header className="tw-page__head">
         <div className="tw-page__intro">
-          {eyebrow ? <p className="tw-page__eyebrow">{eyebrow}</p> : null}
+          {eyebrow ? <div className="tw-page__eyebrow">{eyebrow}</div> : null}
           <h1 className="tw-page__title">{title}</h1>
           {subtitle ? <p className="tw-page__sub">{subtitle}</p> : null}
         </div>

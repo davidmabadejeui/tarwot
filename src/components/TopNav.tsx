@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import Avatar from './Avatar';
 import IconButton from './IconButton';
-import { IconBell, IconChevronDown } from './icons';
+import { IconBell, IconChevronDown, IconSearch } from './icons';
 
 export type NavItem = {
   label: string;
@@ -15,6 +15,9 @@ type Props = {
   brand?: ReactNode;
   avatarSrc?: string;
   avatarAlt?: string;
+  profileHref?: string;
+  searchHref?: string;
+  notificationsHref?: string;
   notifications?: boolean;
   onNavigate?: (label: string) => void;
   className?: string;
@@ -26,6 +29,9 @@ export default function TopNav({
   brand,
   avatarSrc,
   avatarAlt = '',
+  profileHref,
+  searchHref,
+  notificationsHref,
   notifications = true,
   onNavigate,
   className,
@@ -54,15 +60,34 @@ export default function TopNav({
       </div>
 
       <div className="tw-topnav__actions">
-        {notifications ? (
-          <IconButton aria-label="Notifications" dot>
-            <IconBell />
-          </IconButton>
+        {searchHref ? (
+          <a className="tw-icon-btn" href={searchHref} aria-label="Search">
+            <IconSearch />
+          </a>
         ) : null}
-        <button className="tw-topnav__profile" type="button" aria-label="Profile menu">
-          <Avatar src={avatarSrc} alt={avatarAlt} size={48} />
-          <IconChevronDown />
-        </button>
+        {notifications ? (
+          notificationsHref ? (
+            <a className="tw-icon-btn" href={notificationsHref} aria-label="Notifications">
+              <IconBell />
+              <span className="tw-icon-btn__dot" />
+            </a>
+          ) : (
+            <IconButton aria-label="Notifications" dot>
+              <IconBell />
+            </IconButton>
+          )
+        ) : null}
+        {profileHref ? (
+          <a className="tw-topnav__profile" href={profileHref} aria-label="Open profile">
+            <Avatar src={avatarSrc} alt={avatarAlt} size={48} />
+            <IconChevronDown />
+          </a>
+        ) : (
+          <button className="tw-topnav__profile" type="button" aria-label="Profile menu">
+            <Avatar src={avatarSrc} alt={avatarAlt} size={48} />
+            <IconChevronDown />
+          </button>
+        )}
       </div>
     </nav>
   );
