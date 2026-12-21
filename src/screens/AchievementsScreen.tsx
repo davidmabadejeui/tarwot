@@ -1,5 +1,5 @@
 import type { ReactElement, ReactNode } from 'react';
-import { AchievementTile, Badge, Breadcrumbs, Button, Card, Page, ProgressBar, Text } from '../components';
+import { AchievementTile, Badge, Breadcrumbs, Button, Card, EmptyState, Page, ProgressBar, Text } from '../components';
 import { IconFire, IconLock, IconTarget, IconTrend, IconTrophy, IconVerified } from '../components/icons';
 import { ACHIEVEMENTS, LOCKED_ACHIEVEMENTS } from '../data/catalog';
 import type { Achievement } from '../data/catalog';
@@ -18,7 +18,7 @@ const NEXT = LOCKED_ACHIEVEMENTS[0];
 export default function AchievementsScreen(): ReactElement {
   return (
     <Page
-      eyebrow={<Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Achievements' }]} />}
+      eyebrow={<Breadcrumbs items={[{ label: 'Achievements' }]} />}
       title="Achievements"
       subtitle="Every badge you have earned, and the ones closest to unlocking."
       actions={<Badge tone="unlocked" icon={<IconTrophy />}>{ACHIEVEMENTS.length} of {TOTAL} unlocked</Badge>}
@@ -52,6 +52,14 @@ export default function AchievementsScreen(): ReactElement {
         <Text variant="sm">Newest first</Text>
       </div>
       <div className="ach-grid">
+        {ACHIEVEMENTS.length === 0 ? (
+          <EmptyState
+            icon={<IconTrophy />}
+            title="No badges unlocked yet"
+            body="Complete lessons and keep your streak going to earn your first achievement."
+            action={<Button size="sm" onClick={() => navigate('/library')}>Start learning</Button>}
+          />
+        ) : null}
         {ACHIEVEMENTS.map((achievement) => (
           <AchievementTile
             key={achievement.id}
@@ -68,6 +76,13 @@ export default function AchievementsScreen(): ReactElement {
         <Text variant="sm">{LOCKED_ACHIEVEMENTS.length} remaining</Text>
       </div>
       <div className="ach-grid ach-grid--locked">
+        {LOCKED_ACHIEVEMENTS.length === 0 ? (
+          <EmptyState
+            icon={<IconVerified />}
+            title="No badges in progress"
+            body="As new goals become available, they’ll show up here with clear progress."
+          />
+        ) : null}
         {LOCKED_ACHIEVEMENTS.map((achievement) => (
           <div className="ach-locked" key={achievement.id}>
             <AchievementTile

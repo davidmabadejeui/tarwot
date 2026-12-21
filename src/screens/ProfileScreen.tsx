@@ -153,13 +153,16 @@ export default function ProfileScreen(): ReactElement {
   return (
     <Page
       className="pf-profile-page"
-      eyebrow={<Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Profile & Settings' }]} />}
+      eyebrow={<Breadcrumbs items={[{ label: 'Profile & Settings' }]} />}
       title="Profile & Settings"
       actions={
         <>
           <Button
             className="tw-btn--ghost"
-            onClick={() => showToast('You have been logged out in this demo.', 'info')}
+            onClick={() => {
+              showToast('You have been logged out in this demo.', 'info');
+              navigate('/welcome');
+            }}
           >
             Logout
           </Button>

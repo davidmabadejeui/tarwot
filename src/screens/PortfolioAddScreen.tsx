@@ -35,7 +35,6 @@ export default function PortfolioAddScreen(): ReactElement {
       eyebrow={
         <Breadcrumbs
           items={[
-            { label: 'Home', to: '/' },
             { label: 'Portfolio', to: '/portfolio' },
             { label: 'Add project' },
           ]}

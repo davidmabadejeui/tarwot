@@ -27,7 +27,6 @@ export default function PortfolioProjectScreen(): ReactElement {
         eyebrow={
           <Breadcrumbs
             items={[
-              { label: 'Home', to: '/' },
               { label: 'Portfolio', to: '/portfolio' },
               { label: 'Project not found' },
             ]}
@@ -94,6 +93,9 @@ export default function PortfolioProjectScreen(): ReactElement {
               <span>{project.year}</span>
             </div>
             <div className="pf-details__blocks">
+              {project.blocks.length === 0 ? (
+                <p className="pf-detail-block__empty">No project details added yet.</p>
+              ) : null}
               {project.blocks.map((block) => (
                 <div key={block.title} className="pf-detail-block">
                   <span className="pf-detail-block__type">{block.type}</span>

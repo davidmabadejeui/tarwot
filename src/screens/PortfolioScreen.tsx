@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { Badge, Breadcrumbs, Button, Card, Page } from '../components';
+import { Badge, Breadcrumbs, Button, Card, EmptyState, Page } from '../components';
 import {
   IconArrowRight,
   IconCopy,
@@ -57,7 +57,7 @@ export default function PortfolioScreen(): ReactElement {
   return (
     <Page
       className="pf-page"
-      eyebrow={<Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Portfolio' }]} />}
+      eyebrow={<Breadcrumbs items={[{ label: 'Portfolio' }]} />}
       title="Portfolio"
     >
       <div className="pf-overview">
@@ -96,43 +96,54 @@ export default function PortfolioScreen(): ReactElement {
               <h2>Projects</h2>
             </div>
 
-            <InternalLink to={`/portfolio/project/${featured.id}`} className="pf-feature">
-              <span className="pf-feature__art" aria-hidden="true">
-                <span className="pf-feature__tile pf-feature__tile--a">Aa</span>
-                <span className="pf-feature__tile pf-feature__tile--b">01</span>
-                <span className="pf-feature__tile pf-feature__tile--c">00</span>
-                <span className="pf-feature__tile pf-feature__tile--d">AA</span>
-              </span>
-              <span className="pf-feature__body">
-                <span className="pf-feature__top">
-                  <Badge tone="ui">{featured.tags[0]}</Badge>
-                  <span className="pf-feature__year">{featured.year}</span>
+            {featured ? (
+              <InternalLink to={`/portfolio/project/${featured.id}`} className="pf-feature">
+                <span className="pf-feature__art" aria-hidden="true">
+                  <span className="pf-feature__tile pf-feature__tile--a">Aa</span>
+                  <span className="pf-feature__tile pf-feature__tile--b">01</span>
+                  <span className="pf-feature__tile pf-feature__tile--c">00</span>
+                  <span className="pf-feature__tile pf-feature__tile--d">AA</span>
                 </span>
-                <strong>{featured.title}</strong>
-                <span className="pf-feature__summary">{featured.summary}</span>
-                <span className="pf-feature__cta">
-                  View Project <IconArrowRight />
+                <span className="pf-feature__body">
+                  <span className="pf-feature__top">
+                    <Badge tone="ui">{featured.tags[0]}</Badge>
+                    <span className="pf-feature__year">{featured.year}</span>
+                  </span>
+                  <strong>{featured.title}</strong>
+                  <span className="pf-feature__summary">{featured.summary}</span>
+                  <span className="pf-feature__cta">
+                    View Project <IconArrowRight />
+                  </span>
                 </span>
-              </span>
-            </InternalLink>
+              </InternalLink>
+            ) : (
+              <EmptyState
+                icon={<IconPortfolio />}
+                title="No projects yet"
+                body="Add your first project to start building a public portfolio."
+                action={<Button size="sm" onClick={() => navigate('/portfolio/add')}>Add project</Button>}
+              />
+            )}
 
-            <div className="pf-mini-grid">
-              {PROJECTS.slice(1).map((project) => (
-                <InternalLink
-                  key={project.id}
-                  to={`/portfolio/project/${project.id}`}
-                  className="pf-mini"
-                >
-                  <span className={`pf-mini__art pf-mini__art--${project.tone}`} aria-hidden="true">
-                    {project.title.slice(0, 1)}
-                  </span>
-                  <span className="pf-mini__body">
-                    <strong>{project.title}</strong>
-                    <small>{project.description}</small>
-                  </span>
-                </InternalLink>
-              ))}
-            </div>
+            {PROJECTS.length > 1 ? (
+              <div className="pf-mini-grid">
+                {PROJECTS.slice(1).map((project) => (
+                  <InternalLink
+                    key={project.id}
+                    to={`/portfolio/project/${project.id}`}
+                    className="pf-mini"
+                  >
+                    <span className={`pf-mini__art pf-mini__art--${project.tone}`} aria-hidden="true">
+                      {project.title.slice(0, 1)}
+                    </span>
+                    <span className="pf-mini__body">
+                      <strong>{project.title}</strong>
+                      <small>{project.description}</small>
+                    </span>
+                  </InternalLink>
+                ))}
+              </div>
+            ) : null}
           </section>
 
           <aside className="pf-certificates">

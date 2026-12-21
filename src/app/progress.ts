@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react';
-import { COURSES, CONTINUE_COURSE_SLUG, CONTINUE_DONE, TYPOGRAPHY_LESSONS } from '../data/catalog';
+import { CONTINUE_COURSE_SLUG, CONTINUE_DONE, TYPOGRAPHY_LESSONS } from '../data/catalog';
+import { allCourses } from '../data/courseImport';
+import { useCourses } from './courses';
 
 const STORAGE_KEY = 'tarwot.progress.v1';
 
@@ -7,7 +9,7 @@ function defaults(): string[] {
   const typography = TYPOGRAPHY_LESSONS.slice(0, CONTINUE_DONE).map(
     (lesson) => `${CONTINUE_COURSE_SLUG}/${lesson.slug}`,
   );
-  const tokens = COURSES.find((course) => course.slug === 'design-tokens');
+  const tokens = allCourses().find((course) => course.slug === 'design-tokens');
   const tokensDone = tokens
     ? tokens.lessons.slice(0, 2).map((lesson) => `design-tokens/${lesson.slug}`)
     : [];
@@ -94,7 +96,8 @@ export function useCourseProgress(courseSlug: string): {
   nextLesson?: string;
 } {
   const list = useCompleted();
-  const course = COURSES.find((entry) => entry.slug === courseSlug);
+  const courses = useCourses();
+  const course = courses.find((entry) => entry.slug === courseSlug);
   if (!course) return { done: 0, total: 0, percent: 0 };
 
   const doneSlugs = new Set(
@@ -115,14 +118,15 @@ export function useCourseProgress(courseSlug: string): {
 /** Total lessons completed across every course. */
 export function useTotals(): { lessons: number; courses: number } {
   const list = useCompleted();
+  const courses = useCourses();
   const byCourse = new Map<string, number>();
   for (const key of list) {
     const [slug] = key.split('/');
     byCourse.set(slug, (byCourse.get(slug) ?? 0) + 1);
   }
-  let courses = 0;
-  for (const course of COURSES) {
-    if ((byCourse.get(course.slug) ?? 0) === course.lessons.length) courses += 1;
+  let complete = 0;
+  for (const course of courses) {
+    if ((byCourse.get(course.slug) ?? 0) === course.lessons.length) complete += 1;
   }
-  return { lessons: list.length, courses };
+  return { lessons: list.length, courses: complete };
 }

@@ -3,13 +3,14 @@ import { Breadcrumbs, Button, EmptyState, Page, ProgressBar } from '../component
 import { IconCheck, IconClock, IconPlay } from '../components/icons';
 import { completeLesson, uncompleteLesson, useCompleted } from '../app/progress';
 import { showToast } from '../app/toast';
+import { useCourses } from '../app/courses';
 import { navigate, useRoute } from '../app/router';
-import { COURSES } from '../data/catalog';
+import { allCourses } from '../data/courseImport';
 import type { Course, LessonMeta } from '../data/catalog';
 
 function findLesson(slug: string | undefined): { course: Course; lesson: LessonMeta } | undefined {
   if (!slug) return undefined;
-  for (const course of COURSES) {
+  for (const course of allCourses()) {
     const lesson = course.lessons.find((entry) => entry.slug === slug);
     if (lesson) return { course, lesson };
   }
@@ -18,6 +19,7 @@ function findLesson(slug: string | undefined): { course: Course; lesson: LessonM
 
 export default function LessonScreen(): ReactElement {
   const route = useRoute();
+  useCourses();
   const match = findLesson(route.segments[1]);
   const completed = useCompleted();
 
@@ -26,7 +28,7 @@ export default function LessonScreen(): ReactElement {
       <Page
         eyebrow={
           <Breadcrumbs
-            items={[{ label: 'Home', to: '/' }, { label: 'Library', to: '/library' }, { label: 'Lesson not found' }]}
+            items={[{ label: 'Library', to: '/library' }, { label: 'Lesson not found' }]}
           />
         }
         title="Lesson not found"
@@ -69,7 +71,6 @@ export default function LessonScreen(): ReactElement {
       <Breadcrumbs
         className="lesson-figma__breadcrumbs"
         items={[
-          { label: 'Home', to: '/' },
           { label: 'Library', to: '/library' },
           { label: course.title, to: `/course/${course.slug}` },
           { label: title },
@@ -102,7 +103,7 @@ export default function LessonScreen(): ReactElement {
                   </div>
                   <p className="lesson-list-card__title">{itemTitle}</p>
                   <p className="lesson-list-card__meta">{done ? `Score: ${i === 0 ? '98%' : '92%'}` : current ? 'Interactive playground: Adjust contrast & optical scales' : 'Upcoming'}</p>
-                  {current ? <span className="lesson-list-card__resume">Resume</span> : null}
+                  {current && !done ? <span className="lesson-list-card__resume">Resume</span> : null}
                   {status === 'queued' ? <span className="lesson-list-card__queued">Queued</span> : null}
                   {done ? <span className="lesson-list-card__review">Review</span> : null}
                 </button>
@@ -117,6 +118,7 @@ export default function LessonScreen(): ReactElement {
         </aside>
 
         <section className="lesson-figma__content">
+          <div className="lesson-figma__content-inner">
           <div className="lesson-figma__content-head">
             <div>
               <p className="lesson-figma__crumb">{course.title === 'Typography Hierarchy & Readability' ? 'Lesson 4.3: Micro-copy & Text Scale Ratios' : title}</p>
@@ -162,10 +164,14 @@ export default function LessonScreen(): ReactElement {
               </div>
             </div>
 
+          </div>
+
+          <div className="lesson-figma__content-foot">
             <div className="lesson-figma__complete-row">
               <Button onClick={finish} icon={isDone ? <IconCheck /> : undefined}>{isDone ? 'Completed' : 'Mark complete & continue'}</Button>
               <Button className="tw-btn--ghost" size="sm" onClick={() => navigate(`/course/${course.slug}`)}>Back to course</Button>
             </div>
+          </div>
           </div>
         </section>
       </div>

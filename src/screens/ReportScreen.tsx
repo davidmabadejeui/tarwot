@@ -5,7 +5,9 @@ import { IconBook, IconClock, IconFire, IconTarget, IconTrend } from '../compone
 import { useCompleted, useCourseProgress, useTotals } from '../app/progress';
 import { showToast } from '../app/toast';
 import { navigate } from '../app/router';
-import { CONTINUE_COURSE_SLUG, COURSES } from '../data/catalog';
+import { useCourses } from '../app/courses';
+import { CONTINUE_COURSE_SLUG } from '../data/catalog';
+import type { Course, LessonMeta } from '../data/catalog';
 
 const HOURS: BarDatum[] = [
   { label: 'W1', value: '4.2h', height: 62 },
@@ -27,19 +29,20 @@ const RECENT_DATES = ['Today', 'Yesterday', '2 days ago', '3 days ago', 'Last we
 export default function ReportScreen(): ReactElement {
   const completed = useCompleted();
   const totals = useTotals();
+  const courses = useCourses();
   const typography = useCourseProgress(CONTINUE_COURSE_SLUG);
 
   const minutes = completed.reduce((sum, key) => {
     const [courseSlug, lessonSlug] = key.split('/');
-    const course = COURSES.find((entry) => entry.slug === courseSlug);
+    const course = courses.find((entry) => entry.slug === courseSlug);
     const lesson = course?.lessons.find((entry) => entry.slug === lessonSlug);
     return sum + (lesson?.minutes ?? 0);
   }, 0);
 
-  const recent: { course: (typeof COURSES)[number]; lesson: (typeof COURSES)[number]['lessons'][number] }[] = [];
+  const recent: { course: Course; lesson: LessonMeta }[] = [];
   for (const key of [...completed].reverse()) {
     const [courseSlug, lessonSlug] = key.split('/');
-    const course = COURSES.find((entry) => entry.slug === courseSlug);
+    const course = courses.find((entry) => entry.slug === courseSlug);
     const lesson = course?.lessons.find((entry) => entry.slug === lessonSlug);
     if (course && lesson) recent.push({ course, lesson });
     if (recent.length === 5) break;
@@ -47,7 +50,7 @@ export default function ReportScreen(): ReactElement {
 
   return (
     <Page
-      eyebrow={<Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Progress report' }]} />}
+      eyebrow={<Breadcrumbs items={[{ label: 'Progress report' }]} />}
       title="Progress report"
       subtitle="A snapshot of the work behind the numbers — updated as you complete lessons."
       actions={

@@ -1,28 +1,91 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ReactElement } from 'react';
-import {
-  Badge,
-  Button,
-  Breadcrumbs,
-  CourseCard,
-  EmptyState,
-  Page,
-  SearchField,
-  Tabs,
-} from '../components';
-import { IconBook, IconGrid } from '../components/icons';
-import { useCompleted } from '../app/progress';
+import { Breadcrumbs, Button, Card, EmptyState, ProgressBar, SearchField } from '../components';
+import { IconBook, IconClock, IconGrid, IconPeople } from '../components/icons';
+import { useCourseProgress } from '../app/progress';
 import { navigate, useRoute } from '../app/router';
-import { COURSES, tagLabel } from '../data/catalog';
-import type { CourseTag } from '../data/catalog';
+import { CONTINUE_COURSE_SLUG } from '../data/catalog';
 
-type Filter = 'all' | CourseTag;
+type Filter = 'all' | 'design' | 'tech' | 'marketing' | 'video';
 
-const FILTERS: { id: Filter; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'ui', label: 'UI/UX Design' },
-  { id: 'coding', label: 'Coding' },
-  { id: 'graphic', label: 'Graphic Design' },
+type Track = {
+  id: string;
+  category: string;
+  track: string;
+  description: string;
+  meta: string;
+  filter: Filter;
+  href: string;
+};
+
+const TRACKS: Track[] = [
+  {
+    id: 'product-bundle',
+    category: 'Curated Career Path',
+    track: 'Full Product Designer Bundle: UI/UX + Graphic Design + Coding',
+    description: 'Accelerate your market readiness with the end-to-end design engineering curriculum.',
+    meta: '3 Certifications • 42h Total',
+    filter: 'design',
+    href: '/course/typography-hierarchy',
+  },
+  {
+    id: 'visual-identity',
+    category: 'Graphic Design',
+    track: 'VISUAL IDENTITY TRACK',
+    description:
+      'Learn to master viral marketing techniques, craft compelling brand stories, and effectively track ad performance in real-time.',
+    meta: '32 Lessons • 16 Hours • 30% Complete',
+    filter: 'design',
+    href: '/course/design-tokens',
+  },
+  {
+    id: 'full-stack',
+    category: 'Coding',
+    track: 'FULL-STACK ESSENTIALS',
+    description:
+      'Learn to master viral distribution techniques, craft compelling brand stories, and implement real-time ad attribution strategies.',
+    meta: '32 Lessons • 16 Hours • 30% Complete',
+    filter: 'tech',
+    href: '/course/css-grids',
+  },
+  {
+    id: 'growth-analytics',
+    category: 'Social Media Marketing',
+    track: 'GROWTH & ANALYTICS',
+    description:
+      'Master algorithmic viral distribution, brand storytelling, and real-time ad attribution campaigns.',
+    meta: '32 Lessons • 16 Hours • 30% Complete',
+    filter: 'marketing',
+    href: '/course/react-patterns',
+  },
+  {
+    id: 'post-production',
+    category: 'Video Editing',
+    track: 'POST-PRODUCTION SUITE',
+    description:
+      'Learn to master viral distribution techniques, craft compelling brand stories, and implement real-time ad attribution strategies.',
+    meta: '32 Lessons • 16 Hours • 30% Complete',
+    filter: 'video',
+    href: '/course/motion-systems',
+  },
+  {
+    id: 'cinematography',
+    category: 'Videography',
+    track: 'CINEMATOGRAPHY & LIGHTING',
+    description:
+      'Master algorithmic viral distribution, brand storytelling, and real-time ad attribution campaigns.',
+    meta: '32 Lessons • 16 Hours • 30% Complete',
+    filter: 'video',
+    href: '/course/color-systems',
+  },
+];
+
+const FILTERS: { id: Filter; label: string; count: number }[] = [
+  { id: 'all', label: 'All', count: 6 },
+  { id: 'design', label: 'Design', count: 2 },
+  { id: 'tech', label: 'Tech', count: 1 },
+  { id: 'marketing', label: 'Marketing', count: 1 },
+  { id: 'video', label: 'Video', count: 2 },
 ];
 
 export default function ExploreScreen(): ReactElement {
@@ -30,47 +93,46 @@ export default function ExploreScreen(): ReactElement {
   const initialQuery = route.query.get('q') ?? '';
   const [query, setQuery] = useState(initialQuery);
   const [filter, setFilter] = useState<Filter>('all');
-  const completed = useCompleted();
+  const continueProgress = useCourseProgress(CONTINUE_COURSE_SLUG);
+  const continuePercent = Math.round((continueProgress.done / 24) * 100) || 60;
 
-  // Keep the field in sync when the URL query changes (e.g. the dashboard search).
   useEffect(() => {
     setQuery(initialQuery);
   }, [initialQuery]);
 
   const results = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return COURSES.filter((course) => {
-      if (filter !== 'all' && course.tag !== filter) return false;
+    return TRACKS.filter((track) => {
+      if (filter !== 'all' && track.filter !== filter) return false;
       if (!needle) return true;
-      const haystack = [
-        course.title,
-        course.description,
-        course.level,
-        tagLabel(course.tag),
-        ...course.lessons.map((lesson) => lesson.title),
-      ]
+      return [track.category, track.track, track.description, track.meta]
         .join(' ')
-        .toLowerCase();
-      return haystack.includes(needle);
+        .toLowerCase()
+        .includes(needle);
     });
   }, [filter, query]);
 
-  const clear = () => {
-    setQuery('');
-    setFilter('all');
-  };
+  const continueVisible = useMemo(() => {
+    if (filter !== 'all' && filter !== 'design') return false;
+    const needle = query.trim().toLowerCase();
+    if (!needle) return true;
+    return ['ui/ux design', 'product design track', 'design system architecture', 'continue learning']
+      .join(' ')
+      .includes(needle);
+  }, [filter, query]);
 
   return (
-    <Page
-      eyebrow={<Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Explore' }]} />}
-      title="Explore"
-      subtitle="Every course in the TARWOT curriculum — filter by discipline or search for a specific skill."
-      actions={<Badge tone="neutral">{results.length} of {COURSES.length} courses</Badge>}
-    >
-      <div className="catalog-toolbar">
+    <main className="tw-page explore-page">
+      <div className="explore-head">
+        <div className="explore-head__intro">
+          <Breadcrumbs items={[{ label: 'Explore' }]} />
+          <h1 className="tw-page__title">Explore Skills</h1>
+          <p className="tw-page__sub">Choose a skill to start learning and build your verified portfolio.</p>
+        </div>
         <SearchField
-          placeholder="Search courses, lessons, or skills..."
-          aria-label="Search the catalog"
+          className="explore-search"
+          placeholder="Search skills, lessons, projects, or tags..."
+          aria-label="Search skills, lessons, projects, or tags"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={(event) => {
@@ -80,57 +142,92 @@ export default function ExploreScreen(): ReactElement {
             navigate(trimmed ? `/explore?q=${encodeURIComponent(trimmed)}` : '/explore', { replace: true });
           }}
         />
-        <Tabs
-          items={FILTERS}
-          value={filter}
-          onChange={(value) => setFilter(value as Filter)}
-          ariaLabel="Filter by discipline"
-        />
       </div>
 
-      {results.length === 0 ? (
+      <div className="explore-filters" aria-label="Explore filters">
+        {FILTERS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={['explore-filter', filter === item.id ? 'is-active' : ''].filter(Boolean).join(' ')}
+            aria-pressed={filter === item.id}
+            onClick={() => setFilter(item.id)}
+          >
+            <span>{item.label}</span>
+            <span className="explore-filter__count">{item.count}</span>
+          </button>
+        ))}
+      </div>
+
+      {!continueVisible && results.length === 0 ? (
         <EmptyState
           icon={<IconGrid />}
-          title="No courses match that search"
-          body="Try a broader term, or clear the filters to see the full catalog."
-          action={<Button onClick={clear}>Clear filters</Button>}
+          title="No tracks match that search"
+          body="Try a broader term or clear the filters to see all tracks."
+          action={<Button onClick={() => { setQuery(''); setFilter('all'); navigate('/explore', { replace: true }); }}>Clear filters</Button>}
         />
       ) : (
-        <div className="catalog-grid">
-          {results.map((course) => {
-            const done = course.lessons.filter((lesson) =>
-              completed.includes(`${course.slug}/${lesson.slug}`),
-            ).length;
-            const percent = course.lessons.length ? (done / course.lessons.length) * 100 : 0;
+        <div className={['explore-layout', !continueVisible ? 'is-single' : ''].filter(Boolean).join(' ')}>
+          {continueVisible ? (
+            <section className="explore-continue" aria-labelledby="explore-continue-title">
+              <h2 id="explore-continue-title" className="explore-section-title">Continue Learning</h2>
+              <Card className="explore-continue-card">
+                <div className="explore-continue-card__badge">
+                  <span className="explore-continue-card__badge-icon" aria-hidden="true">
+                    <IconBook />
+                  </span>
+                  <span>
+                    <span className="explore-continue-card__badge-label">UI/UX Design</span>
+                    <span className="explore-continue-card__badge-track">PRODUCT DESIGN TRACK</span>
+                  </span>
+                </div>
 
-            return (
-              <CourseCard
-                key={course.slug}
-                tag={course.tag}
-                tagLabel={tagLabel(course.tag)}
-                duration={course.duration}
-                title={course.title}
-                description={course.description}
-                meta={`${course.lessons.length} Lessons · ${course.level}`}
-                progress={done > 0 ? percent : undefined}
-                cta={done > 0 ? 'Continue' : 'Start'}
-                href={`#/course/${course.slug}`}
-                onOpen={() => navigate(`/course/${course.slug}`)}
-              />
-            );
-          })}
+                <p className="explore-continue-card__desc">
+                  Learn to harness viral distribution techniques, craft compelling brand stories, and manage real-time ad attribution in this UI/UX design course.
+                </p>
+
+                <div className="explore-continue-card__meta">
+                  <span><IconBook /> 32 Lessons</span>
+                  <span className="explore-continue-card__dot" aria-hidden="true">•</span>
+                  <span><IconClock /> 16 Hours</span>
+                  <span className="explore-continue-card__dot" aria-hidden="true">•</span>
+                  <span><IconPeople /> 60% Complete</span>
+                </div>
+
+                <p className="explore-continue-card__current">Current: Design System Architecture</p>
+                <div className="explore-continue-card__progress">
+                  <ProgressBar percent={continuePercent} label="Course progress" />
+                  <span>{continuePercent}%</span>
+                </div>
+
+                <div className="explore-continue-card__actions">
+                  <Button size="sm" onClick={() => navigate(`/lesson/${continueProgress.nextLesson ?? 'typography-hierarchy-4'}`)}>Continue</Button>
+                </div>
+              </Card>
+            </section>
+          ) : null}
+
+          <section className="explore-recommended" aria-labelledby="explore-recommended-title">
+            <h2 id="explore-recommended-title" className="explore-section-title">Recommended Tracks</h2>
+            <div className="explore-track-grid">
+              {results.map((track) => (
+                <Card key={track.id} className="explore-track-card">
+                  <div className="explore-track-card__top">
+                    <p className="explore-track-card__category">{track.category}</p>
+                    {track.id !== 'product-bundle' ? <span className="explore-track-card__status">Not started</span> : <span aria-hidden="true" />}
+                  </div>
+                  <p className="explore-track-card__track">{track.track}</p>
+                  <p className="explore-track-card__desc">{track.description}</p>
+                  <p className="explore-track-card__meta">{track.meta}</p>
+                  <div className="explore-track-card__foot">
+                    <Button size="sm" className="tw-btn--ghost" onClick={() => navigate(track.href)}>Explore Track</Button>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </section>
         </div>
       )}
-
-      <div className="catalog-note">
-        <span className="catalog-note__icon">
-          <IconBook />
-        </span>
-        <p>
-          Courses unlock in order as you finish the previous track. New cohorts are added every
-          second Monday — complete a course to raise your level.
-        </p>
-      </div>
-    </Page>
+    </main>
   );
 }

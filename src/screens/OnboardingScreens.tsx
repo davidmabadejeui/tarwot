@@ -1,0 +1,513 @@
+import { useRef, useState } from 'react';
+import type { ChangeEvent, ReactElement, ReactNode } from 'react';
+import { Breadcrumbs, Brand } from '../components';
+import { IconArrowRight, IconBell, IconBook, IconCheck, IconFire, IconSearch, IconTarget } from '../components/icons';
+import { showToast } from '../app/toast';
+import { navigate } from '../app/router';
+import { updateOnboarding, useOnboarding } from '../app/onboarding';
+
+const SKILLS = [
+  'Graphic Design',
+  'PHP',
+  'Javascript',
+  'NodeJS',
+  'Social Media Marketing',
+  'Video Editing',
+  'Ruby on Rails',
+  'Film Making',
+  'Others',
+];
+
+type FrameProps = {
+  step: number;
+  crumb: string;
+  title: string;
+  helper: string;
+  children: ReactNode;
+  footer: ReactNode;
+};
+
+function OnboardingFrame({ step, crumb, title, helper, children, footer }: FrameProps): ReactElement {
+  return (
+    <main className="ob-page">
+      <section className="ob-card" aria-labelledby="ob-title">
+        <div className="ob-breadcrumb">
+          <Breadcrumbs items={[{ label: 'Onboarding', to: '/onboarding/skills' }, { label: crumb }]} />
+        </div>
+        <div className="ob-progress-row">
+          <span className="ob-step-label">Step {step} of 5</span>
+          <div className="ob-steps" aria-label={`Step ${step} of 5`}>
+            {[1, 2, 3, 4, 5].map((value) => (
+              <span
+                key={value}
+                className={[
+                  'ob-step',
+                  value <= step ? 'is-filled' : '',
+                  value <= step && step <= 2 ? 'is-dark' : '',
+                ].filter(Boolean).join(' ')}
+              />
+            ))}
+          </div>
+        </div>
+        <h1 className="ob-title" id="ob-title">{title}</h1>
+        <p className="ob-helper">{helper}</p>
+        {children}
+        <div className="ob-actions">{footer}</div>
+      </section>
+    </main>
+  );
+}
+
+export function OnboardingSkillsScreen(): ReactElement {
+  const onboarding = useOnboarding();
+  const [query, setQuery] = useState('');
+  const visible = SKILLS.filter((skill) => skill.toLowerCase().includes(query.trim().toLowerCase()));
+
+  function toggle(skill: string): void {
+    const skills = onboarding.skills.includes(skill)
+      ? onboarding.skills.filter((entry) => entry !== skill)
+      : [...onboarding.skills, skill];
+    updateOnboarding({ skills });
+  }
+
+  return (
+    <OnboardingFrame
+      step={1}
+      crumb="Skills"
+      title="What do you want to learn?"
+      helper="Select one or more skills. You can change this later."
+      footer={
+        <>
+          <button type="button" className="ob-primary" onClick={() => navigate('/onboarding/experience')}>
+            Continue
+          </button>
+          <button type="button" className="ob-secondary" onClick={() => navigate('/onboarding/experience')}>
+            Skip for now
+          </button>
+        </>
+      }
+    >
+      <div className="ob-chips">
+        {visible.map((skill) => {
+          const selected = onboarding.skills.includes(skill);
+          return (
+            <button
+              key={skill}
+              type="button"
+              className={['ob-chip', selected ? 'is-selected' : ''].filter(Boolean).join(' ')}
+              onClick={() => toggle(skill)}
+              aria-pressed={selected}
+            >
+              <span>{skill}</span>
+              <span className="ob-chip__mark" aria-hidden="true">{selected ? '✓' : '+'}</span>
+            </button>
+          );
+        })}
+        {visible.length === 0 ? <p className="ob-inline-empty">No skills match “{query}”.</p> : null}
+      </div>
+      <label className="ob-search">
+        <IconSearch />
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search for a skill..."
+          aria-label="Search for a skill"
+        />
+      </label>
+    </OnboardingFrame>
+  );
+}
+
+export function OnboardingExperienceScreen(): ReactElement {
+  const onboarding = useOnboarding();
+
+  return (
+    <OnboardingFrame
+      step={2}
+      crumb="Experience"
+      title="What's your experience level?"
+      helper="This helps us recommend a starting point."
+      footer={
+        <>
+          <button
+            type="button"
+            className="ob-primary"
+            onClick={() => {
+              updateOnboarding({ experience: 'Beginner' });
+              navigate('/onboarding/account');
+            }}
+          >
+            Continue
+          </button>
+          <button type="button" className="ob-secondary" onClick={() => navigate('/onboarding/account')}>Skip</button>
+        </>
+      }
+    >
+      <button
+        type="button"
+        className={['ob-option', onboarding.experience === 'Beginner' ? 'is-selected' : ''].filter(Boolean).join(' ')}
+        onClick={() => updateOnboarding({ experience: 'Beginner' })}
+        aria-pressed={onboarding.experience === 'Beginner'}
+      >
+        <span className="ob-radio" aria-hidden="true">{onboarding.experience === 'Beginner' ? <IconCheck /> : null}</span>
+        <span>Beginner</span>
+      </button>
+    </OnboardingFrame>
+  );
+}
+
+export function OnboardingAccountScreen(): ReactElement {
+  const onboarding = useOnboarding();
+  const [email, setEmail] = useState(onboarding.email);
+  const [error, setError] = useState('');
+
+  function continueWith(provider: 'google' | 'apple'): void {
+    updateOnboarding({ provider });
+    showToast(`Continuing with ${provider === 'google' ? 'Google' : 'Apple'} (demo).`, 'info');
+    navigate('/onboarding/profile');
+  }
+
+  function signUp(): void {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('Enter a valid email address to create your account.');
+      return;
+    }
+    updateOnboarding({ email: email.trim(), provider: 'email' });
+    navigate('/onboarding/profile');
+  }
+
+  return (
+    <OnboardingFrame
+      step={3}
+      crumb="Account"
+      title="Create your account"
+      helper="You are almost there. Create an account to save your progress across devices."
+      footer={
+        <button type="button" className="ob-primary" onClick={signUp}>Sign Up</button>
+      }
+    >
+      <div className="ob-social">
+        <button type="button" className="ob-social-btn" onClick={() => continueWith('google')}>Continue with Google</button>
+        <button type="button" className="ob-social-btn" onClick={() => continueWith('apple')}>Continue with Apple</button>
+      </div>
+      <div className="ob-divider" aria-hidden="true" />
+      <label className="ob-field">
+        <span className="ob-field__label">Email</span>
+        <input
+          className="ob-input"
+          type="email"
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value);
+            setError('');
+          }}
+          placeholder="example@gmail.com"
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? 'ob-email-error' : undefined}
+        />
+        {error ? <span className="ob-error" id="ob-email-error">{error}</span> : null}
+      </label>
+      <p className="ob-legal">
+        <span className="ob-checkbox" aria-hidden="true" />
+        <span>
+          By continuing, you agree to our{' '}
+          <button type="button" className="ob-inline-link" onClick={() => showToast('Terms copy is available in the V1 design only.', 'info')}>Terms</button>
+          {' & '}
+          <button type="button" className="ob-inline-link" onClick={() => showToast('Privacy Policy copy is available in the V1 design only.', 'info')}>Privacy Policy</button>.
+        </span>
+      </p>
+    </OnboardingFrame>
+  );
+}
+
+export function OnboardingProfileScreen(): ReactElement {
+  const onboarding = useOnboarding();
+  const fileInput = useRef<HTMLInputElement>(null);
+  const handle = onboarding.username.replace(/^@/, '').toLowerCase();
+
+  function upload(event: ChangeEvent<HTMLInputElement>): void {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => updateOnboarding({ avatar: String(reader.result ?? '') });
+    reader.readAsDataURL(file);
+  }
+
+  return (
+    <OnboardingFrame
+      step={4}
+      crumb="Profile"
+      title="Set up your profile"
+      helper="This will appear on your public portfolio and certificate showcase."
+      footer={
+        <button type="button" className="ob-primary" onClick={() => navigate('/onboarding/notifications')}>Continue</button>
+      }
+    >
+      <div className="ob-avatar-row">
+        <span className="ob-avatar">
+          {onboarding.avatar ? <img src={onboarding.avatar} alt="Profile preview" /> : null}
+        </span>
+        <button type="button" className="ob-upload" onClick={() => fileInput.current?.click()}>Upload Photo</button>
+        <input ref={fileInput} className="ob-file-input" type="file" accept="image/*" onChange={upload} aria-label="Upload profile photo" />
+      </div>
+      <label className="ob-field">
+        <span className="ob-field__label">Full Name</span>
+        <input
+          className="ob-input"
+          value={onboarding.fullName}
+          onChange={(event) => updateOnboarding({ fullName: event.target.value })}
+          placeholder="John Hakim"
+        />
+      </label>
+      <label className="ob-field">
+        <span className="ob-field__label">Username</span>
+        <input
+          className="ob-input"
+          value={onboarding.username}
+          onChange={(event) => updateOnboarding({ username: event.target.value })}
+          placeholder="@Hakim63548"
+        />
+        <span className="ob-url">tarwot.com/{handle}</span>
+      </label>
+      <label className="ob-field">
+        <span className="ob-field__label">Bio</span>
+        <textarea
+          className="ob-textarea"
+          value={onboarding.bio}
+          maxLength={160}
+          onChange={(event) => updateOnboarding({ bio: event.target.value })}
+          placeholder="Tell the community about your goals and interests..."
+        />
+        <span className="ob-counter">{onboarding.bio.length}/160</span>
+      </label>
+    </OnboardingFrame>
+  );
+}
+
+const PREFERENCES = [
+  {
+    key: 'reminders' as const,
+    title: 'Learning Reminders',
+    body: 'Daily nudges to protect your streak and complete bite-sized sessions.',
+    icon: <IconBell />,
+    color: 'var(--tarwot-color-accent-500, #007ba7)',
+  },
+  {
+    key: 'achievements' as const,
+    title: 'Achievements',
+    body: 'Alerts when you earn badges, rank up, or unlock new projects.',
+    icon: <IconFire />,
+    color: 'var(--tarwot-color-warning-500, #eb4e14)',
+  },
+  {
+    key: 'feedback' as const,
+    title: 'Feedback',
+    body: 'Instant notice when your project or coding challenge is evaluated.',
+    icon: <IconTarget />,
+    color: 'var(--tarwot-color-brand-900, #003446)',
+  },
+  {
+    key: 'updates' as const,
+    title: 'Product Updates',
+    body: 'New studio tracks, and ecosystem news.',
+    icon: <IconBook />,
+    color: 'var(--tarwot-color-warning-700, #625901)',
+  },
+];
+
+export function OnboardingNotificationsScreen(): ReactElement {
+  const onboarding = useOnboarding();
+
+  function finish(): void {
+    updateOnboarding({ complete: true });
+    navigate('/onboarding/complete');
+  }
+
+  return (
+    <OnboardingFrame
+      step={5}
+      crumb="Notifications"
+      title="Stay on track"
+      helper="Choose how you want to be notified. You can change this anytime in the settings."
+      footer={
+        <>
+          <button type="button" className="ob-primary" onClick={finish}>Finish Setup</button>
+          <button type="button" className="ob-secondary" onClick={finish}>Skip</button>
+        </>
+      }
+    >
+      <div className="ob-preferences">
+        {PREFERENCES.map((preference) => {
+          const checked = onboarding.notifications[preference.key];
+          return (
+            <div className="ob-preference" key={preference.key}>
+              <span className="ob-preference__icon" style={{ color: preference.color }}>{preference.icon}</span>
+              <div className="ob-preference__copy">
+                <p className="ob-preference__title">{preference.title}</p>
+                <p className="ob-preference__body">{preference.body}</p>
+              </div>
+              <button
+                type="button"
+                className={['ob-toggle', checked ? 'is-on' : ''].filter(Boolean).join(' ')}
+                role="switch"
+                aria-checked={checked}
+                aria-label={`${preference.title} notifications`}
+                onClick={() => updateOnboarding({
+                  notifications: { ...onboarding.notifications, [preference.key]: !checked },
+                })}
+              >
+                <span />
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </OnboardingFrame>
+  );
+}
+
+export function OnboardingCompleteScreen(): ReactElement {
+  return (
+    <main className="ob-page">
+      <section className="ob-card ob-card--complete" aria-labelledby="ob-complete-title">
+        <div className="ob-breadcrumb">
+          <Breadcrumbs items={[{ label: 'Onboarding', to: '/onboarding/skills' }, { label: 'Complete' }]} />
+        </div>
+        <div className="ob-success" aria-hidden="true"><IconCheck /></div>
+        <h1 className="ob-title" id="ob-complete-title">You're all set!</h1>
+        <p className="ob-helper">Your learning journey starts now.</p>
+        <button type="button" className="ob-primary" onClick={() => navigate('/')}>
+          Start Learning <IconArrowRight color="#FFFFFF" />
+        </button>
+        <p className="ob-footnote">You can fine-tune learning goals anytime in Profile settings</p>
+      </section>
+    </main>
+  );
+}
+
+type AuthFrameProps = {
+  crumb: string;
+  title: string;
+  helper: string;
+  children: ReactNode;
+};
+
+function AuthFrame({ crumb, title, helper, children }: AuthFrameProps): ReactElement {
+  return (
+    <main className="ob-page">
+      <section className="ob-card ob-card--auth" aria-labelledby="auth-title">
+        <div className="ob-breadcrumb">
+          <Breadcrumbs items={[{ label: crumb }]} />
+        </div>
+        <div className="ob-brand"><Brand /></div>
+        <h1 className="ob-title" id="auth-title">{title}</h1>
+        <p className="ob-helper">{helper}</p>
+        {children}
+      </section>
+    </main>
+  );
+}
+
+export function WelcomeScreen(): ReactElement {
+  return (
+    <AuthFrame
+      crumb="Welcome"
+      title="Learn practical digital skills."
+      helper="Practice what you learn. Build your portfolio."
+    >
+      <button type="button" className="ob-primary" onClick={() => navigate('/onboarding/skills')}>Get Started</button>
+      <button type="button" className="ob-secondary" onClick={() => navigate('/login')}>I already have an account</button>
+    </AuthFrame>
+  );
+}
+
+export function LoginScreen(): ReactElement {
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
+
+  function login(): void {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('Enter a valid email address to sign in.');
+      return;
+    }
+    updateOnboarding({ email: email.trim() });
+    navigate('/');
+  }
+
+  return (
+    <AuthFrame
+      crumb="Login"
+      title="Welcome back"
+      helper="Sign in to access your course content, projects and streak."
+    >
+      <div className="ob-social">
+        <button type="button" className="ob-social-btn" onClick={() => navigate('/')}>Continue with Google</button>
+        <button type="button" className="ob-social-btn" onClick={() => navigate('/')}>Continue with Apple</button>
+      </div>
+      <div className="ob-divider" aria-hidden="true" />
+      <label className="ob-field">
+        <span className="ob-field__label">Email</span>
+        <input
+          className="ob-input"
+          type="email"
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value);
+            setError('');
+          }}
+          placeholder="example@gmail.com"
+        />
+        {error ? <span className="ob-error">{error}</span> : null}
+      </label>
+      <button type="button" className="ob-primary" onClick={login}>Login</button>
+      <p className="ob-legal ob-legal--center">
+        Don't have an account?{' '}
+        <button type="button" className="ob-inline-link" onClick={() => navigate('/onboarding/skills')}>Sign up</button>
+      </p>
+    </AuthFrame>
+  );
+}
+
+export function VerifyScreen(): ReactElement {
+  const [code, setCode] = useState(['', '', '', '', '', '']);
+  const inputs = useRef<Array<HTMLInputElement | null>>([]);
+
+  function update(index: number, value: string): void {
+    const digit = value.replace(/\D/g, '').slice(-1);
+    const next = [...code];
+    next[index] = digit;
+    setCode(next);
+    if (digit && index < 5) inputs.current[index + 1]?.focus();
+  }
+
+  return (
+    <AuthFrame
+      crumb="Verify email"
+      title="Verify your email"
+      helper="We sent a 6-digit code to example@gmail.com"
+    >
+      <div className="ob-code">
+        {code.map((digit, index) => (
+          <input
+            key={index}
+            ref={(element) => { inputs.current[index] = element; }}
+            className="ob-code__input"
+            inputMode="numeric"
+            maxLength={1}
+            value={digit}
+            onChange={(event) => update(index, event.target.value)}
+            aria-label={`Verification digit ${index + 1}`}
+          />
+        ))}
+      </div>
+      <p className="ob-footnote">Verification codes expire after 10 minutes</p>
+      <button type="button" className="ob-primary" onClick={() => navigate('/onboarding/profile')}>Verify</button>
+      <p className="ob-legal ob-legal--center">
+        Didn't receive it?{' '}
+        <button type="button" className="ob-inline-link" onClick={() => showToast('A new code has been sent (demo).', 'info')}>Resend</button>
+      </p>
+    </AuthFrame>
+  );
+}

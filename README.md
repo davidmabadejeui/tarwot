@@ -101,6 +101,21 @@ Hash routing keeps the build dependency-free and works on any static host.
 | `#/notifications` | Notifications |
 | `#/achievements` | Achievements |
 | `#/report` | Progress report |
+| `#/welcome` | Welcome / value proposition |
+| `#/login` | Login |
+| `#/verify` | Email verification |
+| `#/onboarding/skills` | Onboarding: skill selection (step 1/5) |
+| `#/onboarding/experience` | Onboarding: experience level (step 2/5) |
+| `#/onboarding/account` | Onboarding: create account (step 3/5) |
+| `#/onboarding/profile` | Onboarding: profile setup (step 4/5) |
+| `#/onboarding/notifications` | Onboarding: notification preferences (step 5/5) |
+| `#/onboarding/complete` | Onboarding: complete |
+
+Course document import (prep pipeline):
+- Library includes an **Import course** action that accepts `.json`, `.md`, `.markdown`, or `.txt` course documents.
+- Parsed courses are stored in `localStorage` (`tarwot.imported-courses.v1`) and merged into the live catalog used by Explore/Course/Lesson/Report screens.
+- JSON supports a course object, an array of courses, or `{ "courses": [...] }` with `title`, `tag/category`, `level`, `duration`, `description`, and `lessons[]`.
+- Markdown/text supports a heading/title plus metadata lines (`Tag`, `Level`, `Duration`, `Description`) and lesson lines/headings (`Lesson 1: ... (12 min, reading)`).
 
 Wired flows:
 
@@ -120,6 +135,7 @@ Wired flows:
 - The public `tarwot.dev/p/…` link is derived from the full name and updates as it is edited.
 - Delete Account shows a permanent-action warning and validates the confirmation email; invalid/mismatched
   emails show field and form-level errors.
+- Onboarding screens are connected as a step flow (`skills -> experience -> account -> profile -> notifications -> complete`) with progress, skip/continue actions, and a Start Learning handoff to the dashboard. Welcome/login/verify routes are also wired for the browser-only entry flow.
 
 ## Figma V1 inventory
 

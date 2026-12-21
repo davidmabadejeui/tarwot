@@ -28,6 +28,17 @@ import SearchResultsScreen from './screens/SearchResultsScreen';
 import NotificationsScreen from './screens/NotificationsScreen';
 import AchievementsScreen from './screens/AchievementsScreen';
 import ReportScreen from './screens/ReportScreen';
+import {
+  LoginScreen,
+  OnboardingAccountScreen,
+  OnboardingCompleteScreen,
+  OnboardingExperienceScreen,
+  OnboardingNotificationsScreen,
+  OnboardingProfileScreen,
+  OnboardingSkillsScreen,
+  VerifyScreen,
+  WelcomeScreen,
+} from './screens/OnboardingScreens';
 
 const TITLES: Record<string, string> = {
   '': 'Dashboard',
@@ -41,6 +52,10 @@ const TITLES: Record<string, string> = {
   report: 'Progress report',
   course: 'Course',
   lesson: 'Lesson',
+  onboarding: 'Onboarding',
+  welcome: 'Welcome',
+  login: 'Login',
+  verify: 'Verify email',
 };
 
 function navItems(section: string, isRoot: boolean): NavItem[] {
@@ -111,6 +126,19 @@ function renderRoute(route: Route): ReactElement {
       return <AchievementsScreen />;
     case 'report':
       return <ReportScreen />;
+    case 'welcome':
+      return <WelcomeScreen />;
+    case 'login':
+      return <LoginScreen />;
+    case 'verify':
+      return <VerifyScreen />;
+    case 'onboarding':
+      if (action === 'experience') return <OnboardingExperienceScreen />;
+      if (action === 'account') return <OnboardingAccountScreen />;
+      if (action === 'profile') return <OnboardingProfileScreen />;
+      if (action === 'notifications') return <OnboardingNotificationsScreen />;
+      if (action === 'complete') return <OnboardingCompleteScreen />;
+      return <OnboardingSkillsScreen />;
     default:
       return <NotFound route={route} />;
   }
@@ -120,6 +148,7 @@ export default function App(): ReactElement {
   const route = useRoute();
   const section = route.segments[0] ?? '';
   const root = route.path === '/';
+  const immersive = ['onboarding', 'welcome', 'login', 'verify'].includes(section);
 
   useScrollTop(route.path);
 
@@ -129,23 +158,25 @@ export default function App(): ReactElement {
   }, [section]);
 
   return (
-    <div className="app">
+    <div className={['app', immersive ? 'app--immersive' : ''].filter(Boolean).join(' ')}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <TopNav
-        brand={
-          <a className="tw-topnav__home" href={href('/')} aria-label="TARWOT home">
-            <Brand />
-          </a>
-        }
-        items={navItems(section, root)}
-        avatarSrc="/frame-image-0.jpg"
-        avatarAlt="Hakim"
-        profileHref={href('/profile')}
-        searchHref={href('/search')}
-        notificationsHref={href('/notifications')}
-      />
+      {immersive ? null : (
+        <TopNav
+          brand={
+            <a className="tw-topnav__home" href={href('/')} aria-label="TARWOT home">
+              <Brand />
+            </a>
+          }
+          items={navItems(section, root)}
+          avatarSrc="/frame-image-0.jpg"
+          avatarAlt="Hakim"
+          profileHref={href('/profile')}
+          searchHref={href('/search')}
+          notificationsHref={href('/notifications')}
+        />
+      )}
       <div className="app-view" id="main-content" tabIndex={-1} key={route.path}>
         {renderRoute(route)}
       </div>

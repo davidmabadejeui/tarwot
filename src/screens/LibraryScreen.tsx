@@ -1,10 +1,18 @@
-﻿import { useMemo, useState } from 'react';
-import type { ReactElement } from 'react';
-import { Breadcrumbs, Button, Card, Page, ProgressBar, SearchField } from '../components';
+﻿import { useMemo, useRef, useState } from 'react';
+import type { ChangeEvent, ReactElement } from 'react';
+import { Breadcrumbs, Button, Card, EmptyState, Page, ProgressBar, SearchField } from '../components';
 import { IconBook, IconCheck, IconClock } from '../components/icons';
 import { useCompleted, useCourseProgress } from '../app/progress';
+import { useCourses } from '../app/courses';
+import { showToast } from '../app/toast';
 import { href, navigate } from '../app/router';
-import { CONTINUE_COURSE_SLUG, COURSES, courseBySlug, tagLabel } from '../data/catalog';
+import { CONTINUE_COURSE_SLUG, COURSES } from '../data/catalog';
+import {
+  addImportedCourses,
+  clearImportedCourses,
+  findCourse,
+  parseCourseDocument,
+} from '../data/courseImport';
 import type { Course } from '../data/catalog';
 
 type Filter = 'all' | 'design' | 'tech';
@@ -37,16 +45,50 @@ function matchesFilter(course: Course, filter: Filter): boolean {
 export default function LibraryScreen(): ReactElement {
   const [filter, setFilter] = useState<Filter>('all');
   const [query, setQuery] = useState('');
+  const [importMessage, setImportMessage] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
   const completed = useCompleted();
+  const courses = useCourses();
+  const importedCourses = courses.filter((course) => !COURSES.some((builtIn) => builtIn.slug === course.slug));
 
-  const featured = courseBySlug(CONTINUE_COURSE_SLUG) ?? COURSES[0];
+  async function handleImport(event: ChangeEvent<HTMLInputElement>): Promise<void> {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+
+    try {
+      if (file.size > 2_000_000) throw new Error('Course documents must be smaller than 2 MB.');
+      const raw = await file.text();
+      const result = parseCourseDocument(raw, file.name);
+      if (result.courses.length === 0) {
+        const message = result.errors[0] ?? 'We could not read any courses from that document.';
+        setImportMessage({ tone: 'error', text: message });
+        showToast(message, 'error');
+        return;
+      }
+
+      const summary = addImportedCourses(result.courses);
+      const warning = result.warnings.length > 0 ? ` ${result.warnings[0]}` : '';
+      const message = summary.added > 0
+        ? `Imported ${summary.added} course${summary.added === 1 ? '' : 's'}.${summary.skipped ? ` ${summary.skipped} already existed.` : ''}${warning}`
+        : `No new courses added. ${summary.skipped} already existed.${warning}`;
+      setImportMessage({ tone: 'success', text: message });
+      showToast(message, 'success');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'That course document could not be imported.';
+      setImportMessage({ tone: 'error', text: message });
+      showToast(message, 'error');
+    }
+  }
+
+  const featured = findCourse(CONTINUE_COURSE_SLUG) ?? COURSES[0];
   const featuredProgress = useCourseProgress(featured.slug);
   const nextFeatured = featured.lessons[featuredProgress.done] ?? featured.lessons[0];
 
   const visibleNotes = useMemo(() => {
     const q = query.trim().toLowerCase();
     return NOTES.filter((note) => {
-      const course = courseBySlug(note.courseSlug);
+      const course = findCourse(note.courseSlug);
       if (course && !matchesFilter(course, filter)) return false;
       if (!q) return true;
       return note.lesson.toLowerCase().includes(q) || note.text.toLowerCase().includes(q);
@@ -59,16 +101,29 @@ export default function LibraryScreen(): ReactElement {
   return (
     <Page
       className="library-page"
-      eyebrow={<Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Library' }]} />}
+      eyebrow={<Breadcrumbs items={[{ label: 'Library' }]} />}
       title="Library"
       subtitle="Choose a skill to start learning and build your verified portfolio."
       actions={
-        <SearchField
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search skills, lessons, projects, or tags..."
-          aria-label="Search library"
-        />
+        <div className="lib-actions">
+          <SearchField
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search skills, lessons, projects, or tags..."
+            aria-label="Search library"
+          />
+          <Button className="tw-btn--ghost" icon={<IconBook />} onClick={() => fileInput.current?.click()}>
+            Import course
+          </Button>
+          <input
+            ref={fileInput}
+            className="lib-file-input"
+            type="file"
+            accept=".json,.md,.markdown,.txt,application/json,text/markdown,text/plain"
+            onChange={handleImport}
+            aria-label="Import course document"
+          />
+        </div>
       }
     >
       <div className="lib-filters" aria-label="Library filters">
@@ -88,6 +143,50 @@ export default function LibraryScreen(): ReactElement {
           </button>
         ))}
       </div>
+
+      {importMessage ? (
+        <p className={`lib-import-notice is-${importMessage.tone}`} role="status">
+          {importMessage.text}
+        </p>
+      ) : null}
+
+      {importedCourses.length > 0 ? (
+        <Card className="lib-imported">
+          <div className="lib-imported__head">
+            <div>
+              <p className="lib-imported__title">Imported courses</p>
+              <p className="lib-imported__sub">Available in the catalog and lesson player.</p>
+            </div>
+            <button
+              type="button"
+              className="lib-imported__clear"
+              onClick={() => {
+                clearImportedCourses();
+                setImportMessage({ tone: 'success', text: 'Imported courses were removed.' });
+                showToast('Imported courses were removed.');
+              }}
+            >
+              Clear imports
+            </button>
+          </div>
+          <div className="lib-imported__list">
+            {importedCourses.map((course) => (
+              <a
+                key={course.slug}
+                className="lib-imported__item"
+                href={href(`/course/${course.slug}`)}
+                onClick={(event) => {
+                  event.preventDefault();
+                  navigate(`/course/${course.slug}`);
+                }}
+              >
+                <span className="lib-imported__name">{course.title}</span>
+                <span className="lib-imported__meta">{course.lessons.length} lessons · {course.level}</span>
+              </a>
+            ))}
+          </div>
+        </Card>
+      ) : null}
 
       <div className="lib-layout">
         <div className="lib-left">
@@ -133,6 +232,26 @@ export default function LibraryScreen(): ReactElement {
               <button type="button" className="lib-notes__select">Sort by Date</button>
             </div>
             <div className="lib-notes__list">
+              {visibleNotes.length === 0 ? (
+                <EmptyState
+                  className="lib-notes__empty"
+                  icon={<IconBook />}
+                  title="No notes match this view"
+                  body="Try a different search or switch back to all courses."
+                  action={
+                    <Button
+                      size="sm"
+                      className="tw-btn--ghost"
+                      onClick={() => {
+                        setQuery('');
+                        setFilter('all');
+                      }}
+                    >
+                      Clear filters
+                    </Button>
+                  }
+                />
+              ) : null}
               {visibleNotes.map((note) => (
                 <article key={note.id} className="lib-note">
                   <div className="lib-note__head">

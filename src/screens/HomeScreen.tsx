@@ -29,14 +29,10 @@ import {
   IconVerified,
 } from '../components/icons';
 import { useCourseProgress, useTotals } from '../app/progress';
+import { useCourses } from '../app/courses';
 import { href, navigate } from '../app/router';
-import {
-  ACHIEVEMENTS,
-  CONTINUE_COURSE_SLUG,
-  COURSES,
-  courseBySlug,
-  tagLabel,
-} from '../data/catalog';
+import { ACHIEVEMENTS, CONTINUE_COURSE_SLUG, tagLabel } from '../data/catalog';
+import { findCourse } from '../data/courseImport';
 
 const VELOCITY: BarDatum[] = [
   { label: 'MON', value: '2.2h', height: 66 },
@@ -51,7 +47,8 @@ const VELOCITY: BarDatum[] = [
 const RECOMMENDED = ['design-tokens', 'css-grids', 'vector-precision'];
 
 export default function HomeScreen(): ReactElement {
-  const typography = courseBySlug(CONTINUE_COURSE_SLUG)!;
+  const courses = useCourses();
+  const typography = findCourse(CONTINUE_COURSE_SLUG)!;
   const progress = useCourseProgress(CONTINUE_COURSE_SLUG);
   const totals = useTotals();
   const done = progress.done;
@@ -266,7 +263,7 @@ export default function HomeScreen(): ReactElement {
           </div>
           <div className="hdd-reco-grid">
             {RECOMMENDED.map((slug) => {
-              const course = COURSES.find((entry) => entry.slug === slug);
+              const course = courses.find((entry) => entry.slug === slug);
               if (!course) return null;
               return (
                 <article className="hdd-reco-card" key={course.slug}>

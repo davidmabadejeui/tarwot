@@ -25,7 +25,7 @@ export default function SearchScreen(): ReactElement {
   return (
     <main className="tw-page sr-page">
       <div className="sr-page__crumbs">
-        <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Search' }]} />
+        <Breadcrumbs items={[{ label: 'Search' }]} />
       </div>
       <h1 className="sr-only">Search</h1>
 

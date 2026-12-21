@@ -453,6 +453,7 @@
 }
 
 /* --- Bar chart ------------------------------------------- */
+.tw-chart { width: 100%; max-width: 100%; }
 .tw-chart__bars {
   display: flex;
   align-items: flex-end;
@@ -626,6 +627,9 @@
 .tw-tabs {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
   gap: 4px;
   padding: 4px;
   border: 1px solid var(--tarwot-border-card-light, #e8e8e8);
@@ -634,6 +638,7 @@
 }
 .tw-tabs__tab {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 7px;
   border: 0;
@@ -1022,8 +1027,24 @@
   .tw-chart__labels { gap: 8px; }
 }
 @media (max-width: 640px) {
-  .tw-topnav__links { justify-content: flex-start; gap: 14px 18px; }
+  .tw-page { padding: 28px 16px 40px; }
+  .tw-page__title { font-size: 26px; line-height: 32px; }
+  .tw-page__actions { width: 100%; }
+  .tw-topnav__links {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 14px 18px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .tw-topnav__links::-webkit-scrollbar { display: none; }
   .tw-topnav__link span { font-size: 14px; }
+  .tw-topnav__link { flex: 0 0 auto; }
+  .tw-tabs__tab { padding: 7px 10px; }
+  .tw-chart { overflow-x: auto; padding-bottom: 4px; }
+  .tw-chart__bars,
+  .tw-chart__labels { min-width: 250px; }
 }
 
 /* --- Breadcrumbs ------------------------------------------ */

@@ -1,9 +1,10 @@
 ﻿import type { ReactElement } from 'react';
 import { Breadcrumbs, Button, Card, EmptyState, Page, ProgressBar } from '../components';
-import { IconBook, IconCheck, IconClock } from '../components/icons';
-import { useCompleted } from '../app/progress';
+import { IconBook, IconCheck, IconClock, IconPeople } from '../components/icons';
 import { navigate, useRoute } from '../app/router';
-import { courseBySlug } from '../data/catalog';
+import { useCourses } from '../app/courses';
+import { tagLabel } from '../data/catalog';
+import { findCourse } from '../data/courseImport';
 
 const OUTCOMES = [
   'Read a layout the way a user does — hierarchy first',
@@ -13,16 +14,15 @@ const OUTCOMES = [
 
 export default function CourseScreen(): ReactElement {
   const route = useRoute();
+  useCourses();
   const slug = route.segments[1];
-  const course = courseBySlug(slug);
-  const completed = useCompleted();
-
+  const course = findCourse(slug);
   if (!course) {
     return (
       <Page
         eyebrow={
           <Breadcrumbs
-            items={[{ label: 'Home', to: '/' }, { label: 'Library', to: '/library' }, { label: 'Course not found' }]}
+            items={[{ label: 'Explore', to: '/explore' }, { label: 'Course not found' }]}
           />
         }
         title="Course not found"
@@ -38,12 +38,7 @@ export default function CourseScreen(): ReactElement {
     );
   }
 
-  const doneSet = new Set(
-    completed.filter((key) => key.startsWith(`${course.slug}/`)).map((key) => key.slice(course.slug.length + 1)),
-  );
-  const done = course.lessons.filter((lesson) => doneSet.has(lesson.slug)).length;
-  const next = course.lessons.find((lesson) => !doneSet.has(lesson.slug)) ?? course.lessons[0];
-  const started = done > 0;
+  const next = course.lessons[3] ?? course.lessons[0];
 
   return (
     <Page
@@ -51,15 +46,12 @@ export default function CourseScreen(): ReactElement {
       eyebrow={
         <Breadcrumbs
           items={[
-            { label: 'Home', to: '/' },
-            { label: 'Library', to: '/library' },
-            { label: course.title },
+            { label: 'Explore', to: '/explore' },
+            { label: tagLabel(course.tag) },
           ]}
         />
       }
-      title={course.title}
-      subtitle={course.description}
-      actions={<Button onClick={() => navigate(`/lesson/${next.slug}`)}>{started ? 'Continue Learning Module 4' : 'Start course'}</Button>}
+      title={tagLabel(course.tag)}
     >
       <div className="course-detail-layout">
         <div className="course-detail-left">
@@ -71,19 +63,22 @@ export default function CourseScreen(): ReactElement {
               <div className="course-overview__main">
                 <p className="course-overview__eyebrow">Verified Track</p>
                 <h2 className="course-overview__title">UI/UX Professional Systems</h2>
-                <p className="course-overview__desc">{course.description}</p>
+                <p className="course-overview__desc">Master end-to-end digital interface architecture, design systems, and wire-to-prototype workflows.</p>
                 <div className="course-overview__meta">
                   <span><IconBook /> 32 Lessons</span>
+                  <span className="course-overview__dot">•</span>
                   <span><IconClock /> 16 Hours</span>
-                  <span>8.4k Learners</span>
+                  <span className="course-overview__dot">•</span>
+                  <span><IconPeople /> 8.4k Learners</span>
+                  <span className="course-overview__dot">•</span>
                   <span className="course-overview__pct">60% Complete</span>
                 </div>
                 <p className="course-overview__current">Current: Design System Architecture</p>
                 <div className="course-overview__progress">
                   <ProgressBar percent={60} label="Course progress" />
-                  <span>60%</span>
+                  <span className="course-overview__progress-value">60%</span>
                 </div>
-                <Button size="sm" onClick={() => navigate(`/lesson/${next.slug}`)}>Continue Learning Module 4</Button>
+                <Button size="sm" className="course-overview__cta" onClick={() => navigate(`/lesson/${next.slug}`)}>Continue Learning Module 4</Button>
               </div>
             </div>
           </Card>
@@ -94,8 +89,14 @@ export default function CourseScreen(): ReactElement {
               <button type="button" className="course-progress-card__report" onClick={() => navigate('/report')}>See Report</button>
             </div>
             <div className="course-progress-card__levels">
-              <div className="course-level-row is-done"><span className="course-level-row__name">Level 1: Foundations</span><span className="course-level-row__status">Completed</span></div>
-              <div className="course-level-row is-current"><span className="course-level-row__name">Level 2: Systems</span><span className="course-level-row__status">In Progress</span></div>
+              <div className="course-level-row is-done">
+                <span className="course-level-row__name">Level 1: Foundations</span>
+                <span className="course-level-row__status">Completed</span>
+              </div>
+              <div className="course-level-row is-current">
+                <span className="course-level-row__name">Level 2: Systems</span>
+                <span className="course-level-row__status">In Progress</span>
+              </div>
             </div>
             <div className="course-current-lesson">
               <p className="course-current-lesson__label">Current Lesson: Module 4</p>
@@ -108,17 +109,27 @@ export default function CourseScreen(): ReactElement {
 
           <Card className="course-about">
             <h3>About this Skill</h3>
-            <p>This syllabus bridges aesthetic design sensibility with production-ready software specifications. You will learn to construct rigorous component systems, conduct quantitative usability diagnostics, and produce dynamic interactive prototypes engineered for modern desktop and mobile development handoff.</p>
+            <p>
+              This syllabus bridges aesthetic design sensibility with production-ready software
+              specifications. You will learn to construct rigorous component systems, conduct
+              quantitative usability diagnostics, and produce dynamic interactive prototypes engineered
+              for modern desktop and mobile development handoff.
+            </p>
             <div className="course-about__cols">
               <div>
-                <p className="course-about__label">What You'll Learn</p>
+                <p className="course-about__label">What You&apos;ll Learn</p>
                 <ul className="course-about__list">
-                  {OUTCOMES.map((item) => <li key={item}><span className="course-about__check"><IconCheck /></span>{item}</li>)}
+                  {OUTCOMES.map((item) => (
+                    <li key={item}>
+                      <span className="course-about__check"><IconCheck /></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
               <div className="course-about__meta">
-                <div><span>Level</span><strong>{course.level}</strong></div>
-                <div><span>Lessons</span><strong>{course.lessons.length}</strong></div>
+                <div><span>Level</span><strong>Intermediate</strong></div>
+                <div><span>Lessons</span><strong>32</strong></div>
                 <div><span>Track</span><strong>UI/UX Design</strong></div>
               </div>
             </div>

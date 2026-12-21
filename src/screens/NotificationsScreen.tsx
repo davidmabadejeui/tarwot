@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactElement } from 'react';
-import { Badge, Breadcrumbs, Button, Card, Tabs } from '../components';
+import { Badge, Breadcrumbs, Button, Card, EmptyState, Tabs } from '../components';
 import DiscoverArt from '../components/DiscoverArt';
 import { IconFire, IconSparkle, IconTrophy } from '../components/icons';
 import { showToast } from '../app/toast';
@@ -83,7 +83,7 @@ export default function NotificationsScreen(): ReactElement {
   return (
     <main className="tw-page ntf-page">
       <div className="ntf-page__crumbs">
-        <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Notifications' }]} />
+        <Breadcrumbs items={[{ label: 'Notifications' }]} />
       </div>
       <h1 className="sr-only">Notifications</h1>
 
@@ -107,6 +107,14 @@ export default function NotificationsScreen(): ReactElement {
           />
 
           <div className="ntf-list">
+            {visible.length === 0 ? (
+              <EmptyState
+                icon={<IconSparkle />}
+                title="No notifications here yet"
+                body="You're all caught up in this category. New learning and achievement updates will appear here."
+                action={tab !== 'all' ? <Button size="sm" className="tw-btn--ghost" onClick={() => setTab('all')}>View all</Button> : undefined}
+              />
+            ) : null}
             {visible.map((notice) => {
               const unread = !read.includes(notice.id);
               return (

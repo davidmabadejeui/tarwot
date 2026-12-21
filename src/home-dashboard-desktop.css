@@ -390,4 +390,10 @@
   .hdd-ach-grid { grid-template-columns: 1fr; }
   .hdd-course-desc { max-width: none; }
   .hdd-reco-head { flex-direction: column; align-items: flex-start; }
+  .hdd-this-week,
+  .hdd-next-unlock-title,
+  .hdd-duration { white-space: normal; }
+  .hdd-progress-body { flex-direction: column; }
+  .hdd-progress-side { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hdd-progress-meta { flex-direction: column; align-items: flex-start; }
 }

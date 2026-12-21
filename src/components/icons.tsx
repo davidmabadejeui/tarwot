@@ -113,6 +113,15 @@ export const IconClock = ({ className }: IconProps) => (
   </svg>
 );
 
+export const IconPeople = ({ className }: IconProps) => (
+  <svg className={className} width="14" height="12" viewBox="0 0 14 12" fill="none" aria-hidden="true">
+    <path d="M9.5 5.5a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5Z" stroke="currentColor" strokeWidth="1.1" />
+    <path d="M4.5 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="currentColor" strokeWidth="1.1" />
+    <path d="M1.5 10.5c0-1.657 1.343-2.75 3-2.75s3 1.093 3 2.75" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+    <path d="M8.2 8c1.35 0 2.55.72 2.8 2.1" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+  </svg>
+);
+
 export const IconTrend = ({ className }: IconProps) => (
   <svg className={className} width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
     <path d="M1 10L6 5L9 8L16 1" stroke="#EB4E14" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />

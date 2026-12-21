@@ -23,7 +23,7 @@ export default function PortfolioEditScreen(): ReactElement {
   return (
     <Page
       className="pf-edit-page"
-      eyebrow={<Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Portfolio', to: '/portfolio' }, { label: 'Edit' }]} />}
+      eyebrow={<Breadcrumbs items={[{ label: 'Portfolio', to: '/portfolio' }, { label: 'Edit' }]} />}
       title="Portfolio"
       actions={<Button onClick={() => showToast('Portfolio changes saved.')}>Save</Button>}
     >
