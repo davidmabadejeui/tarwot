@@ -31,11 +31,7 @@ function OnboardingFrame({ step, crumb, title, helper, children, footer }: Frame
   return (
     <main className="ob-page">
       <section className="ob-card" aria-labelledby="ob-title">
-        <div className="ob-breadcrumb">
-          <Breadcrumbs items={[{ label: 'Onboarding', to: '/onboarding/skills' }, { label: crumb }]} />
-        </div>
         <div className="ob-progress-row">
-          <span className="ob-step-label">Step {step} of 5</span>
           <div className="ob-steps" aria-label={`Step ${step} of 5`}>
             {[1, 2, 3, 4, 5].map((value) => (
               <span
@@ -48,6 +44,12 @@ function OnboardingFrame({ step, crumb, title, helper, children, footer }: Frame
               />
             ))}
           </div>
+        </div>
+        <div className="ob-breadcrumb-row">
+          <div className="ob-breadcrumb">
+            <Breadcrumbs items={[{ label: 'Onboarding', to: '/onboarding/skills' }, { label: crumb }]} />
+          </div>
+          <span className="ob-step-label">Step {step} of 5</span>
         </div>
         <h1 className="ob-title" id="ob-title">{title}</h1>
         <p className="ob-helper">{helper}</p>
@@ -133,10 +135,7 @@ export function OnboardingExperienceScreen(): ReactElement {
           <button
             type="button"
             className="ob-primary"
-            onClick={() => {
-              updateOnboarding({ experience: 'Beginner' });
-              navigate('/onboarding/account');
-            }}
+            onClick={() => navigate('/onboarding/account')}
           >
             Continue
           </button>
@@ -144,15 +143,24 @@ export function OnboardingExperienceScreen(): ReactElement {
         </>
       }
     >
-      <button
-        type="button"
-        className={['ob-option', onboarding.experience === 'Beginner' ? 'is-selected' : ''].filter(Boolean).join(' ')}
-        onClick={() => updateOnboarding({ experience: 'Beginner' })}
-        aria-pressed={onboarding.experience === 'Beginner'}
-      >
-        <span className="ob-radio" aria-hidden="true">{onboarding.experience === 'Beginner' ? <IconCheck /> : null}</span>
-        <span>Beginner</span>
-      </button>
+      <div className="ob-options" role="radiogroup" aria-label="Experience level">
+        {(['Beginner', 'Intermediate'] as const).map((level) => {
+          const selected = onboarding.experience === level;
+          return (
+            <button
+              key={level}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              className={['ob-option', selected ? 'is-selected' : ''].filter(Boolean).join(' ')}
+              onClick={() => updateOnboarding({ experience: level })}
+            >
+              <span className="ob-radio" aria-hidden="true">{selected ? <IconCheck /> : null}</span>
+              <span>{level}</span>
+            </button>
+          );
+        })}
+      </div>
     </OnboardingFrame>
   );
 }
@@ -161,6 +169,7 @@ export function OnboardingAccountScreen(): ReactElement {
   const onboarding = useOnboarding();
   const [email, setEmail] = useState(onboarding.email);
   const [error, setError] = useState('');
+  const [consentError, setConsentError] = useState('');
 
   function continueWith(provider: 'google' | 'apple'): void {
     updateOnboarding({ provider });
@@ -168,9 +177,19 @@ export function OnboardingAccountScreen(): ReactElement {
     navigate('/onboarding/profile');
   }
 
+  function toggleConsent(): void {
+    const accepted = !onboarding.acceptedTerms;
+    updateOnboarding({ acceptedTerms: accepted });
+    if (accepted) setConsentError('');
+  }
+
   function signUp(): void {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError('Enter a valid email address to create your account.');
+      return;
+    }
+    if (!onboarding.acceptedTerms) {
+      setConsentError('Please agree to the Terms & Privacy Policy to continue.');
       return;
     }
     updateOnboarding({ email: email.trim(), provider: 'email' });
@@ -208,15 +227,43 @@ export function OnboardingAccountScreen(): ReactElement {
         />
         {error ? <span className="ob-error" id="ob-email-error">{error}</span> : null}
       </label>
-      <p className="ob-legal">
-        <span className="ob-checkbox" aria-hidden="true" />
+      <label className="ob-legal">
+        <input
+          className="ob-checkbox-input"
+          type="checkbox"
+          checked={onboarding.acceptedTerms}
+          onChange={toggleConsent}
+          aria-label="Agree to Terms and Privacy Policy"
+        />
+        <span className={['ob-checkbox', onboarding.acceptedTerms ? 'is-checked' : ''].filter(Boolean).join(' ')} aria-hidden="true">
+          {onboarding.acceptedTerms ? <IconCheck /> : null}
+        </span>
         <span>
           By continuing, you agree to our{' '}
-          <button type="button" className="ob-inline-link" onClick={() => showToast('Terms copy is available in the V1 design only.', 'info')}>Terms</button>
+          <button
+            type="button"
+            className="ob-inline-link"
+            onClick={(event) => {
+              event.preventDefault();
+              showToast('Terms copy is available in the V1 design only.', 'info');
+            }}
+          >
+            Terms
+          </button>
           {' & '}
-          <button type="button" className="ob-inline-link" onClick={() => showToast('Privacy Policy copy is available in the V1 design only.', 'info')}>Privacy Policy</button>.
+          <button
+            type="button"
+            className="ob-inline-link"
+            onClick={(event) => {
+              event.preventDefault();
+              showToast('Privacy Policy copy is available in the V1 design only.', 'info');
+            }}
+          >
+            Privacy Policy
+          </button>.
         </span>
-      </p>
+      </label>
+      {consentError ? <span className="ob-error ob-error--legal" role="alert">{consentError}</span> : null}
     </OnboardingFrame>
   );
 }

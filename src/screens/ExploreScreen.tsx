@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import type { ReactElement } from 'react';
 import { Breadcrumbs, Button, Card, EmptyState, ProgressBar, SearchField } from '../components';
 import { IconBook, IconClock, IconGrid, IconPeople } from '../components/icons';
-import { useCourseProgress } from '../app/progress';
+import { useActiveCourse, useCourseProgress, useTotals } from '../app/progress';
 import { navigate, useRoute } from '../app/router';
-import { CONTINUE_COURSE_SLUG } from '../data/catalog';
+import { CONTINUE_COURSE_SLUG, tagLabel } from '../data/catalog';
+import { findCourse, isImportedCourse } from '../data/courseImport';
 
 type Filter = 'all' | 'design' | 'tech' | 'marketing' | 'video';
 
@@ -93,8 +94,15 @@ export default function ExploreScreen(): ReactElement {
   const initialQuery = route.query.get('q') ?? '';
   const [query, setQuery] = useState(initialQuery);
   const [filter, setFilter] = useState<Filter>('all');
-  const continueProgress = useCourseProgress(CONTINUE_COURSE_SLUG);
-  const continuePercent = Math.round((continueProgress.done / 24) * 100) || 60;
+  const activeCourse = useActiveCourse();
+  const continueCourse = activeCourse ?? findCourse(CONTINUE_COURSE_SLUG)!;
+  const continueProgress = useCourseProgress(continueCourse.slug);
+  const totals = useTotals();
+  const hasProgress = totals.lessons > 0;
+  const isImported = isImportedCourse(continueCourse);
+  const continuePercent = Math.round(continueProgress.percent);
+  const continueTag = continueCourse.label ?? tagLabel(continueCourse.tag);
+  const nextTitle = continueCourse.lessons.find((lesson) => lesson.slug === continueProgress.nextLesson)?.title ?? continueCourse.lessons[0].title;
 
   useEffect(() => {
     setQuery(initialQuery);
@@ -172,36 +180,58 @@ export default function ExploreScreen(): ReactElement {
             <section className="explore-continue" aria-labelledby="explore-continue-title">
               <h2 id="explore-continue-title" className="explore-section-title">Continue Learning</h2>
               <Card className="explore-continue-card">
-                <div className="explore-continue-card__badge">
-                  <span className="explore-continue-card__badge-icon" aria-hidden="true">
-                    <IconBook />
-                  </span>
-                  <span>
-                    <span className="explore-continue-card__badge-label">UI/UX Design</span>
-                    <span className="explore-continue-card__badge-track">PRODUCT DESIGN TRACK</span>
-                  </span>
+                <div className="explore-continue-card__top">
+                  <div className="explore-continue-card__badge">
+                    <span className="explore-continue-card__badge-icon" aria-hidden="true">
+                      <IconBook />
+                    </span>
+                    <span>
+                      <span className="explore-continue-card__badge-label">{isImported ? continueTag : 'UI/UX Design'}</span>
+                      <span className="explore-continue-card__badge-track">{isImported ? `${continueTag.toUpperCase()} TRACK` : 'PRODUCT DESIGN TRACK'}</span>
+                    </span>
+                  </div>
+                  {!hasProgress ? <span className="explore-continue-card__status">Not started</span> : null}
                 </div>
 
                 <p className="explore-continue-card__desc">
-                  Learn to harness viral distribution techniques, craft compelling brand stories, and manage real-time ad attribution in this UI/UX design course.
+                  {isImported
+                    ? continueCourse.description
+                    : 'Learn to harness viral distribution techniques, craft compelling brand stories, and manage real-time ad attribution in this UI/UX design course.'}
                 </p>
 
                 <div className="explore-continue-card__meta">
-                  <span><IconBook /> 32 Lessons</span>
+                  <span><IconBook /> {isImported ? continueCourse.lessons.length : 32} Lessons</span>
                   <span className="explore-continue-card__dot" aria-hidden="true">•</span>
-                  <span><IconClock /> 16 Hours</span>
-                  <span className="explore-continue-card__dot" aria-hidden="true">•</span>
-                  <span><IconPeople /> 60% Complete</span>
+                  <span><IconClock /> {isImported ? continueCourse.duration : '16 Hours'}</span>
+                  {hasProgress ? (
+                    <>
+                      <span className="explore-continue-card__dot" aria-hidden="true">•</span>
+                      <span><IconPeople /> {continuePercent}% Complete</span>
+                    </>
+                  ) : null}
                 </div>
 
-                <p className="explore-continue-card__current">Current: Design System Architecture</p>
-                <div className="explore-continue-card__progress">
-                  <ProgressBar percent={continuePercent} label="Course progress" />
-                  <span>{continuePercent}%</span>
-                </div>
+                {hasProgress ? (
+                  <>
+                    <p className="explore-continue-card__current">{isImported ? `Current: ${nextTitle}` : 'Current: Design System Architecture'}</p>
+                    <div className="explore-continue-card__progress">
+                      <ProgressBar percent={continuePercent} label="Course progress" />
+                      <span>{continuePercent}%</span>
+                    </div>
+                  </>
+                ) : null}
 
                 <div className="explore-continue-card__actions">
-                  <Button size="sm" onClick={() => navigate(`/lesson/${continueProgress.nextLesson ?? 'typography-hierarchy-4'}`)}>Continue</Button>
+                  <Button
+                    size="sm"
+                    onClick={() => navigate(hasProgress
+                      ? (continueProgress.nextLesson
+                        ? `/lesson/${continueProgress.nextLesson}`
+                        : `/course/${continueCourse.slug}`)
+                      : `/course/${CONTINUE_COURSE_SLUG}`)}
+                  >
+                    {hasProgress ? 'Continue' : 'Start'}
+                  </Button>
                 </div>
               </Card>
             </section>

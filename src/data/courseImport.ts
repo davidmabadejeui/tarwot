@@ -51,7 +51,7 @@ function slugify(value: string): string {
 function clean(value: string): string {
   return value
     .replace(/^\s*[-*]\s+/, '')
-    .replace(/^\s*(?:lesson\s*\d+\s*[:\-.]?\s*|\d+[.)]\s+)/i, '')
+    .replace(/^\s*(?:lesson\s*\d+(?:\.\d+)*\s*[:\-.]?\s*|\d+(?:\.\d+)*[.)]\s+)/i, '')
     .replace(/\*\*/g, '')
     .replace(/`/g, '')
     .trim();
@@ -89,7 +89,7 @@ function formatMeta(course: Pick<Course, 'lessons' | 'level'>): string {
 
 function lessonFromText(value: string, index: number, courseSlug: string): LessonMeta | null {
   let title = clean(value);
-  if (!title || /^description\b/i.test(title)) return null;
+  if (!title || /^(?:description|lessons?|modules?|curriculum|sections?)\b/i.test(title)) return null;
 
   let minutes = 12 + (index % 3) * 3;
   const minutesMatch = title.match(/\(?\s*(\d+)\s*(?:mins?|minutes)\s*\)?/i);
@@ -99,7 +99,9 @@ function lessonFromText(value: string, index: number, courseSlug: string): Lesso
   }
 
   let type: LessonType = 'reading';
-  const typeMatch = title.match(/\(?\s*(video|reading|exercise|quiz|practice)\s*\)?/i);
+  const leadingType = title.match(/^\(\s*(video|reading|exercise|quiz|practice)\s*\)\s*/i);
+  const trailingType = title.match(/\(?\s*(video|reading|exercise|quiz|practice)\s*\)?\s*$/i);
+  const typeMatch = leadingType ?? trailingType;
   if (typeMatch) {
     type = normaliseType(typeMatch[1]);
     title = title.replace(typeMatch[0], '').trim();
@@ -147,12 +149,14 @@ function courseFromJson(value: unknown): Course | null {
   if (lessons.length === 0) return null;
 
   const level = normaliseLevel(record.level);
+  const rawTag = String(record.label ?? record.tag ?? record.category ?? '').trim();
   const description = String(record.description ?? record.summary ?? '').trim();
   const duration = String(record.duration ?? '').trim() || `${lessons.length * 12} mins`;
   return {
     slug,
     title,
-    tag: normaliseTag(record.tag ?? record.category),
+    tag: normaliseTag(rawTag),
+    label: rawTag || undefined,
     duration,
     level,
     description: description || `A ${level.toLowerCase()} course with ${lessons.length} lessons.`,
@@ -177,7 +181,7 @@ function courseFromDocument(text: string): Course | null {
     }
 
     const heading = trimmed.match(/^#{1,4}\s+(.+)$/);
-    if (heading && !/^(overview|description|about|resources|introduction)\b/i.test(heading[1])) {
+    if (heading && !/^(overview|description|about|resources|introduction|lessons?|modules?|curriculum|sections?|part\s+\d|module\s+\d)\b/i.test(heading[1])) {
       if (/^#{2,4}\s/.test(trimmed) || /lesson\s*\d+/i.test(heading[1])) {
         lessonLines.push(heading[1]);
       }
@@ -203,12 +207,14 @@ function courseFromDocument(text: string): Course | null {
   if (lessons.length === 0) return null;
 
   const level = normaliseLevel(metadata.get('level'));
+  const rawTag = metadata.get('tag') ?? metadata.get('category') ?? '';
   const description = metadata.get('description') ?? metadata.get('summary') ?? '';
   const duration = metadata.get('duration') ?? '';
   return {
     slug,
     title,
-    tag: normaliseTag(metadata.get('tag') ?? metadata.get('category')),
+    tag: normaliseTag(rawTag),
+    label: rawTag || undefined,
     duration: duration || `${lessons.length * 12} mins`,
     level,
     description: description || `A ${level.toLowerCase()} course with ${lessons.length} lessons.`,
@@ -294,6 +300,11 @@ export function allCourses(): Course[] {
 export function findCourse(slug: string | undefined): Course | undefined {
   if (!slug) return undefined;
   return allCourses().find((course) => course.slug === slug);
+}
+
+/** Built-in courses use the fixed Figma designs; imported documents render dynamically. */
+export function isImportedCourse(course: Course): boolean {
+  return !COURSES.some((builtIn) => builtIn.slug === course.slug);
 }
 
 export function subscribeCourses(listener: () => void): () => void {

@@ -239,6 +239,14 @@
   padding-top: 5px;
   min-width: 0;
 }
+.hdd-progress-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 400 14px/20px var(--tarwot-font-body, 'General Sans', sans-serif);
+  color: var(--tarwot-text-placeholder, #8a8c90);
+}
 
 /* --- Recommended Learning -------------------------------- */
 .hdd-reco { margin-top: 21px; min-height: 271px; padding: 18px 0 0; }

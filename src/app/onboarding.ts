@@ -7,6 +7,7 @@ export type OnboardingState = {
   experience: 'Beginner' | 'Intermediate' | 'Advanced';
   email: string;
   provider: 'email' | 'google' | 'apple' | null;
+  acceptedTerms: boolean;
   fullName: string;
   username: string;
   avatar: string;
@@ -22,9 +23,10 @@ export type OnboardingState = {
 
 const DEFAULTS: OnboardingState = {
   skills: [],
-  experience: 'Beginner',
+  experience: 'Intermediate',
   email: '',
   provider: null,
+  acceptedTerms: false,
   fullName: 'John Hakim',
   username: '@Hakim63548',
   avatar: '',

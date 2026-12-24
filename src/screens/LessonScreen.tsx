@@ -5,7 +5,7 @@ import { completeLesson, uncompleteLesson, useCompleted } from '../app/progress'
 import { showToast } from '../app/toast';
 import { useCourses } from '../app/courses';
 import { navigate, useRoute } from '../app/router';
-import { allCourses } from '../data/courseImport';
+import { allCourses, isImportedCourse } from '../data/courseImport';
 import type { Course, LessonMeta } from '../data/catalog';
 
 function findLesson(slug: string | undefined): { course: Course; lesson: LessonMeta } | undefined {
@@ -22,6 +22,10 @@ export default function LessonScreen(): ReactElement {
   useCourses();
   const match = findLesson(route.segments[1]);
   const completed = useCompleted();
+
+  if (match && isImportedCourse(match.course)) {
+    return <ImportedLessonView course={match.course} lesson={match.lesson} completed={completed} />;
+  }
 
   if (!match) {
     return (
@@ -172,6 +176,118 @@ export default function LessonScreen(): ReactElement {
               <Button className="tw-btn--ghost" size="sm" onClick={() => navigate(`/course/${course.slug}`)}>Back to course</Button>
             </div>
           </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
+
+/** Imported course lessons keep the same 35/65 layout with document-driven content. */
+function ImportedLessonView({
+  course,
+  lesson,
+  completed,
+}: {
+  course: Course;
+  lesson: LessonMeta;
+  completed: string[];
+}): ReactElement {
+  const index = course.lessons.findIndex((entry) => entry.slug === lesson.slug);
+  const isDone = completed.includes(`${course.slug}/${lesson.slug}`);
+  const nextLesson = course.lessons[index + 1];
+  const prevLesson = course.lessons[index - 1];
+  const doneCount = course.lessons.filter((entry) => completed.includes(`${course.slug}/${entry.slug}`)).length;
+  const percent = (doneCount / course.lessons.length) * 100;
+
+  const finish = () => {
+    if (isDone) {
+      uncompleteLesson(course.slug, lesson.slug);
+      showToast('Marked this lesson as unfinished.', 'info');
+      return;
+    }
+    completeLesson(course.slug, lesson.slug);
+    showToast('Lesson complete — progress saved.');
+    if (nextLesson) navigate(`/lesson/${nextLesson.slug}`);
+  };
+
+  return (
+    <main className="lesson-figma">
+      <Breadcrumbs
+        className="lesson-figma__breadcrumbs"
+        items={[
+          { label: 'Library', to: '/library' },
+          { label: course.title, to: `/course/${course.slug}` },
+          { label: lesson.title },
+        ]}
+      />
+      <div className="lesson-figma__layout">
+        <aside className="lesson-figma__sidebar">
+          <div className="lesson-figma__module-card">
+            <p className="lesson-figma__module-label">Module Details</p>
+            <p className="lesson-figma__module-kicker">{course.level.toUpperCase()} COURSE</p>
+            <h1 className="lesson-figma__module-title">{course.title}</h1>
+            <div className="lesson-figma__module-badge"><span className="lesson-figma__dot" /> In Progress <span>{doneCount}/{course.lessons.length} lessons</span></div>
+            <div className="lesson-figma__progress">
+              <div className="lesson-figma__progress-head"><span>Progress</span><span>{Math.round(percent)}%</span></div>
+              <ProgressBar percent={percent} label="Course progress" />
+            </div>
+          </div>
+
+          <div className="lesson-figma__lesson-list">
+            {course.lessons.map((entry) => {
+              const done = completed.includes(`${course.slug}/${entry.slug}`);
+              const current = entry.slug === lesson.slug;
+              const status = done ? 'completed' : current ? 'current' : 'queued';
+              return (
+                <button key={entry.slug} type="button" className={['lesson-list-card', `is-${status}`].join(' ')} onClick={() => navigate(`/lesson/${entry.slug}`)}>
+                  <div className="lesson-list-card__top">
+                    <span className="lesson-list-card__state">{done ? <><IconCheck /> Completed</> : current ? <><span className="lesson-list-card__play"><IconPlay /></span> In Progress</> : <><IconClock /> Queued</>}</span>
+                    <span className="lesson-list-card__time">{entry.minutes} mins</span>
+                  </div>
+                  <p className="lesson-list-card__title">{entry.title}</p>
+                  <p className="lesson-list-card__meta">{done ? 'Completed' : current ? `${entry.type} lesson` : 'Upcoming'}</p>
+                  {current && !done ? <span className="lesson-list-card__resume">Resume</span> : null}
+                  {done ? <span className="lesson-list-card__review">Review</span> : null}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="lesson-figma__notes">
+            <p className="lesson-figma__notes-title">Notes</p>
+            <div className="lesson-figma__notes-box">Write something...</div>
+          </div>
+        </aside>
+
+        <section className="lesson-figma__content">
+          <div className="lesson-figma__content-inner">
+            <div className="lesson-figma__content-head">
+              <div>
+                <p className="lesson-figma__crumb">{lesson.title}</p>
+                <p className="lesson-figma__crumb-sub">{index + 1} of {course.lessons.length} sections</p>
+              </div>
+              <div className="lesson-figma__head-actions">
+                <Button size="sm" className="tw-btn--ghost" disabled={!prevLesson} onClick={() => prevLesson && navigate(`/lesson/${prevLesson.slug}`)}>Previous</Button>
+                <Button size="sm" onClick={() => nextLesson ? navigate(`/lesson/${nextLesson.slug}`) : navigate(`/course/${course.slug}`)}>{nextLesson ? 'Next' : 'Finish'}</Button>
+              </div>
+            </div>
+
+            <div className="lesson-figma__article">
+              <p className="lesson-figma__eyebrow">{course.title.toUpperCase()} • {course.level.toUpperCase()}</p>
+              <h2 className="lesson-figma__title">{lesson.title}</h2>
+              <p className="lesson-figma__updated">{lesson.minutes} min · {lesson.type}</p>
+              <p className="lesson-figma__body">{course.description}</p>
+              <h3 className="lesson-figma__h3">Lesson checklist</h3>
+              <p className="lesson-figma__body">Work through this lesson, then mark it complete to save your progress toward your verified portfolio.</p>
+            </div>
+
+            <div className="lesson-figma__content-foot">
+              <div className="lesson-figma__complete-row">
+                <Button onClick={finish} icon={isDone ? <IconCheck /> : undefined}>{isDone ? 'Completed' : 'Mark complete & continue'}</Button>
+                <Button className="tw-btn--ghost" size="sm" onClick={() => navigate(`/course/${course.slug}`)}>Back to course</Button>
+              </div>
+            </div>
           </div>
         </section>
       </div>

@@ -1,20 +1,13 @@
 import { useSyncExternalStore } from 'react';
-import { CONTINUE_COURSE_SLUG, CONTINUE_DONE, TYPOGRAPHY_LESSONS } from '../data/catalog';
-import { allCourses } from '../data/courseImport';
+import { CONTINUE_COURSE_SLUG } from '../data/catalog';
+import type { Course } from '../data/catalog';
 import { useCourses } from './courses';
 
 const STORAGE_KEY = 'tarwot.progress.v1';
 
+/** New users start with no completed lessons so the Figma empty states appear. */
 function defaults(): string[] {
-  const typography = TYPOGRAPHY_LESSONS.slice(0, CONTINUE_DONE).map(
-    (lesson) => `${CONTINUE_COURSE_SLUG}/${lesson.slug}`,
-  );
-  const tokens = allCourses().find((course) => course.slug === 'design-tokens');
-  const tokensDone = tokens
-    ? tokens.lessons.slice(0, 2).map((lesson) => `design-tokens/${lesson.slug}`)
-    : [];
-
-  return [...typography, ...tokensDone];
+  return [];
 }
 
 function load(): string[] {
@@ -113,6 +106,18 @@ export function useCourseProgress(courseSlug: string): {
     percent: total === 0 ? 0 : (done / total) * 100,
     nextLesson: next?.slug,
   };
+}
+
+/** Course to resume: the built-in Figma course if started, otherwise the first course with progress. */
+export function useActiveCourse(): Course | undefined {
+  const list = useCompleted();
+  const courses = useCourses();
+  const started = courses.filter((course) =>
+    list.some((key) => key.startsWith(`${course.slug}/`)),
+  );
+  return started.find((course) => course.slug === CONTINUE_COURSE_SLUG)
+    ?? started[0]
+    ?? courses.find((course) => course.slug === CONTINUE_COURSE_SLUG);
 }
 
 /** Total lessons completed across every course. */

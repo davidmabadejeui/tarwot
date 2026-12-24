@@ -1,10 +1,12 @@
 ﻿import type { ReactElement } from 'react';
 import { Breadcrumbs, Button, Card, EmptyState, Page, ProgressBar } from '../components';
 import { IconBook, IconCheck, IconClock, IconPeople } from '../components/icons';
-import { navigate, useRoute } from '../app/router';
+import { href, navigate, useRoute } from '../app/router';
 import { useCourses } from '../app/courses';
+import { useCompleted, useCourseProgress } from '../app/progress';
 import { tagLabel } from '../data/catalog';
-import { findCourse } from '../data/courseImport';
+import type { Course } from '../data/catalog';
+import { findCourse, isImportedCourse } from '../data/courseImport';
 
 const OUTCOMES = [
   'Read a layout the way a user does — hierarchy first',
@@ -37,6 +39,8 @@ export default function CourseScreen(): ReactElement {
       </Page>
     );
   }
+
+  if (isImportedCourse(course)) return <ImportedCourseView course={course} />;
 
   const next = course.lessons[3] ?? course.lessons[0];
 
@@ -189,6 +193,131 @@ export default function CourseScreen(): ReactElement {
               <p className="course-curriculum__level-desc">Design tokens, governance, and production handoff</p>
             </div>
           </div>
+        </Card>
+      </div>
+    </Page>
+  );
+}
+
+/** Imported course documents reuse the Figma course layout with their own content. */
+function ImportedCourseView({ course }: { course: Course }): ReactElement {
+  const completed = useCompleted();
+  const progress = useCourseProgress(course.slug);
+  const percent = Math.round(progress.percent);
+  const nextSlug = progress.nextLesson ?? course.lessons[0].slug;
+  const nextTitle = course.lessons.find((lesson) => lesson.slug === nextSlug)?.title ?? course.lessons[0].title;
+
+  return (
+    <Page
+      className="course-detail-page"
+      eyebrow={
+        <Breadcrumbs
+          items={[
+            { label: 'Library', to: '/library' },
+            { label: course.title },
+          ]}
+        />
+      }
+      title={course.label ?? tagLabel(course.tag)}
+    >
+      <div className="course-detail-layout">
+        <div className="course-detail-left">
+          <Card className="course-overview">
+            <div className="course-overview__hero">
+              <div className="course-overview__art" aria-hidden="true">
+                <span className="course-overview__glyph">Aa</span>
+              </div>
+              <div className="course-overview__main">
+                <p className="course-overview__eyebrow">Imported Course</p>
+                <h2 className="course-overview__title">{course.title}</h2>
+                <p className="course-overview__desc">{course.description}</p>
+                <div className="course-overview__meta">
+                  <span><IconBook /> {course.lessons.length} Lessons</span>
+                  <span className="course-overview__dot">•</span>
+                  <span><IconClock /> {course.duration}</span>
+                  <span className="course-overview__dot">•</span>
+                  <span><IconPeople /> {course.level}</span>
+                </div>
+                <p className="course-overview__current">
+                  {progress.done > 0 ? `Current: ${nextTitle}` : 'Ready to start'}
+                </p>
+                <div className="course-overview__progress">
+                  <ProgressBar percent={percent} label="Course progress" />
+                  <span className="course-overview__progress-value">{percent}%</span>
+                </div>
+                <Button size="sm" className="course-overview__cta" onClick={() => navigate(`/lesson/${nextSlug}`)}>
+                  {progress.done > 0 ? 'Continue Learning' : 'Start Learning'}
+                </Button>
+              </div>
+            </div>
+          </Card>
+
+          <Card className="course-progress-card">
+            <div className="course-progress-card__head">
+              <h3>Your Progress</h3>
+              <button type="button" className="course-progress-card__report" onClick={() => navigate('/report')}>See Report</button>
+            </div>
+            <div className="course-current-lesson">
+              <p className="course-current-lesson__label">Lessons Completed</p>
+              <p className="course-current-lesson__title">{progress.done} of {progress.total} Done</p>
+              <div className="course-current-lesson__foot">
+                <span>{percent}% Complete</span>
+              </div>
+            </div>
+          </Card>
+
+          <Card className="course-about">
+            <h3>About this Course</h3>
+            <p>{course.description}</p>
+            <div className="course-about__cols">
+              <div>
+                <p className="course-about__label">What You&apos;ll Learn</p>
+                <ul className="course-about__list">
+                  {course.lessons.slice(0, 3).map((lesson) => (
+                    <li key={lesson.slug}>
+                      <span className="course-about__check"><IconCheck /></span>
+                      <span>{lesson.title}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="course-about__meta">
+                <div><span>Level</span><strong>{course.level}</strong></div>
+                <div><span>Lessons</span><strong>{course.lessons.length}</strong></div>
+                <div><span>Track</span><strong>{course.label ?? tagLabel(course.tag)}</strong></div>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        <Card className="course-curriculum">
+          <div className="course-curriculum__head">
+            <h3>Curriculum Path</h3>
+          </div>
+          <ul className="course-imported-list">
+            {course.lessons.map((lesson, index) => {
+              const done = completed.includes(`${course.slug}/${lesson.slug}`);
+              return (
+                <li key={lesson.slug}>
+                  <a
+                    className={['course-imported-lesson', done ? 'is-done' : ''].filter(Boolean).join(' ')}
+                    href={href(`/lesson/${lesson.slug}`)}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      navigate(`/lesson/${lesson.slug}`);
+                    }}
+                  >
+                    <span className="course-imported-lesson__num">{done ? <IconCheck /> : index + 1}</span>
+                    <span className="course-imported-lesson__text">
+                      <span className="course-imported-lesson__title">{lesson.title}</span>
+                      <span className="course-imported-lesson__meta">{lesson.minutes} min · {lesson.type}</span>
+                    </span>
+                    <span className="course-imported-lesson__state">{done ? 'Completed' : 'Start'}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </Card>
       </div>
     </Page>

@@ -16,6 +16,8 @@ export type Course = {
   duration: string;
   level: 'Beginner' | 'Intermediate' | 'Advanced';
   description: string;
+  /** Original category label for imported courses, e.g. "Video Editing". */
+  label?: string;
   /** Short line used on cards, e.g. "6 Lessons · Intermediate". */
   meta: string;
   lessons: LessonMeta[];

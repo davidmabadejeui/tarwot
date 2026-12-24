@@ -28,7 +28,7 @@ import {
   IconTrend,
   IconVerified,
 } from '../components/icons';
-import { useCourseProgress, useTotals } from '../app/progress';
+import { useActiveCourse, useCourseProgress, useTotals } from '../app/progress';
 import { useCourses } from '../app/courses';
 import { href, navigate } from '../app/router';
 import { ACHIEVEMENTS, CONTINUE_COURSE_SLUG, tagLabel } from '../data/catalog';
@@ -49,13 +49,13 @@ const RECOMMENDED = ['design-tokens', 'css-grids', 'vector-precision'];
 export default function HomeScreen(): ReactElement {
   const courses = useCourses();
   const typography = findCourse(CONTINUE_COURSE_SLUG)!;
-  const progress = useCourseProgress(CONTINUE_COURSE_SLUG);
+  const activeCourse = useActiveCourse() ?? typography;
+  const progress = useCourseProgress(activeCourse.slug);
   const totals = useTotals();
   const done = progress.done;
-  const percent = (done / typography.lessons.length) * 100;
-  const nextLesson = progress.nextLesson ?? typography.lessons[0].slug;
-
-
+  const percent = progress.percent;
+  const nextLesson = progress.nextLesson ?? activeCourse.lessons[0].slug;
+  const hasProgress = totals.lessons > 0;
 
   return (
     <div className="hdd">
@@ -75,31 +75,47 @@ export default function HomeScreen(): ReactElement {
         </header>
 
         <div className="hdd-row">
-          <Card flex className="hdd-top-card">
-            <SectionHeading title="Continue Learning" className="hdd-top-card-head" />
-            <Divider />
-            <div className="hdd-continue-body">
-              <div>
-                <p className="hdd-course-title">{typography.title}</p>
-                <p className="hdd-course-desc">{typography.description}</p>
+          {hasProgress ? (
+            <Card flex className="hdd-top-card">
+              <SectionHeading title="Continue Learning" className="hdd-top-card-head" />
+              <Divider />
+              <div className="hdd-continue-body">
+                <div>
+                  <p className="hdd-course-title">{activeCourse.title}</p>
+                  <p className="hdd-course-desc">{activeCourse.description}</p>
+                </div>
+                <div className="hdd-continue-cta">
+                  <Button onClick={() => navigate(`/lesson/${nextLesson}`)}>Resume</Button>
+                </div>
               </div>
-              <div className="hdd-continue-cta">
-                <Button onClick={() => navigate(`/lesson/${nextLesson}`)}>Resume</Button>
+            </Card>
+          ) : (
+            <Card flex className="hdd-top-card">
+              <SectionHeading title="Courses" className="hdd-top-card-head" />
+              <Divider />
+              <InsetBox>
+                <Text>0</Text>
+                <Text>Courses Completed</Text>
+              </InsetBox>
+              <div className="hdd-card-footer">
+                <Text variant="sm">Last updated: 4 hours ago</Text>
               </div>
-            </div>
-          </Card>
+            </Card>
+          )}
 
-          <Card flex className="hdd-top-card">
-            <SectionHeading title="Courses" className="hdd-top-card-head" />
-            <Divider />
-            <InsetBox>
-              <span className="hdd-big-zero">{totals.courses}</span>
-              <Text>Courses Completed</Text>
-            </InsetBox>
-            <div className="hdd-card-footer">
-              <Text variant="sm">Last updated: 4 hours ago</Text>
-            </div>
-          </Card>
+          {hasProgress ? (
+            <Card flex className="hdd-top-card">
+              <SectionHeading title="Courses" className="hdd-top-card-head" />
+              <Divider />
+              <InsetBox>
+                <span className="hdd-big-zero">{totals.courses}</span>
+                <Text>Courses Completed</Text>
+              </InsetBox>
+              <div className="hdd-card-footer">
+                <Text variant="sm">Last updated: 4 hours ago</Text>
+              </div>
+            </Card>
+          ) : null}
 
           <Card flex className="hdd-top-card">
             <SectionHeading
@@ -152,13 +168,15 @@ export default function HomeScreen(): ReactElement {
                 tone="orange"
                 icon={<IconTrend />}
                 name={ACHIEVEMENTS[0].name}
-                date={ACHIEVEMENTS[0].date}
+                date={hasProgress ? ACHIEVEMENTS[0].date : 'Not Started'}
+                locked={!hasProgress}
               />
               <AchievementTile
                 tone="cyan"
                 icon={<IconVerified />}
                 name={ACHIEVEMENTS[1].name}
-                date={ACHIEVEMENTS[1].date}
+                date={hasProgress ? ACHIEVEMENTS[1].date : 'Not Started'}
+                locked={!hasProgress}
               />
             </div>
             <div className="hdd-next-unlock">
@@ -213,33 +231,41 @@ export default function HomeScreen(): ReactElement {
               }
             />
             <Divider />
-            <div className="hdd-progress-meta">
-              <Badge tone="progress">UI/UX Design Track</Badge>
-              <span className="hdd-progress-level">Level 2: Intermediate</span>
-            </div>
-            <div className="hdd-progress-body">
-              <Donut
-                percent={percent}
-                value={`${Math.round(percent)}%`}
-                caption={`${done} of ${typography.lessons.length} Lessons Done`}
-              />
-              <div className="hdd-progress-side">
-                <StatBox
-                  tone="orange"
-                  icon={<IconFire />}
-                  label="Consistency"
-                  value="14 Days"
-                  note="Streak active"
-                />
-                <StatBox
-                  tone="cyan"
-                  icon={<IconVerified />}
-                  label="Milestone"
-                  value="UX Pro Target"
-                  note="Stage 2 of 3"
-                />
-              </div>
-            </div>
+            {hasProgress ? (
+              <>
+                <div className="hdd-progress-meta">
+                  <Badge tone="progress">{activeCourse.label ?? tagLabel(activeCourse.tag)} Track</Badge>
+                  <span className="hdd-progress-level">
+                    {activeCourse.slug === CONTINUE_COURSE_SLUG ? 'Level 2: Intermediate' : `${activeCourse.level} Level`}
+                  </span>
+                </div>
+                <div className="hdd-progress-body">
+                  <Donut
+                    percent={percent}
+                    value={`${Math.round(percent)}%`}
+                    caption={`${done} of ${activeCourse.lessons.length} Lessons Done`}
+                  />
+                  <div className="hdd-progress-side">
+                    <StatBox
+                      tone="orange"
+                      icon={<IconFire />}
+                      label="Consistency"
+                      value="14 Days"
+                      note="Streak active"
+                    />
+                    <StatBox
+                      tone="cyan"
+                      icon={<IconVerified />}
+                      label="Milestone"
+                      value="UX Pro Target"
+                      note="Stage 2 of 3"
+                    />
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="hdd-progress-empty">Nothing here yet</div>
+            )}
           </Card>
         </div>
 
