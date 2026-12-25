@@ -4,7 +4,7 @@ import { IconBook, IconCheck, IconClock, IconPeople } from '../components/icons'
 import { href, navigate, useRoute } from '../app/router';
 import { useCourses } from '../app/courses';
 import { useCompleted, useCourseProgress } from '../app/progress';
-import { tagLabel } from '../data/catalog';
+import { isFigmaCourse, tagLabel } from '../data/catalog';
 import type { Course } from '../data/catalog';
 import { findCourse, isImportedCourse } from '../data/courseImport';
 
@@ -40,7 +40,7 @@ export default function CourseScreen(): ReactElement {
     );
   }
 
-  if (isImportedCourse(course)) return <ImportedCourseView course={course} />;
+  if (!isFigmaCourse(course.slug)) return <DocumentCourseView course={course} />;
 
   const next = course.lessons[3] ?? course.lessons[0];
 
@@ -199,13 +199,14 @@ export default function CourseScreen(): ReactElement {
   );
 }
 
-/** Imported course documents reuse the Figma course layout with their own content. */
-function ImportedCourseView({ course }: { course: Course }): ReactElement {
+/** Document-driven courses reuse the Figma course layout with their own content. */
+function DocumentCourseView({ course }: { course: Course }): ReactElement {
   const completed = useCompleted();
   const progress = useCourseProgress(course.slug);
   const percent = Math.round(progress.percent);
   const nextSlug = progress.nextLesson ?? course.lessons[0].slug;
   const nextTitle = course.lessons.find((lesson) => lesson.slug === nextSlug)?.title ?? course.lessons[0].title;
+  const fromLibrary = isImportedCourse(course);
 
   return (
     <Page
@@ -213,7 +214,10 @@ function ImportedCourseView({ course }: { course: Course }): ReactElement {
       eyebrow={
         <Breadcrumbs
           items={[
-            { label: 'Library', to: '/library' },
+            fromLibrary
+              ? { label: 'Library', to: '/library' }
+              : { label: 'Explore', to: '/explore' },
+            { label: course.label ?? tagLabel(course.tag) },
             { label: course.title },
           ]}
         />
@@ -228,7 +232,7 @@ function ImportedCourseView({ course }: { course: Course }): ReactElement {
                 <span className="course-overview__glyph">Aa</span>
               </div>
               <div className="course-overview__main">
-                <p className="course-overview__eyebrow">Imported Course</p>
+                <p className="course-overview__eyebrow">{fromLibrary ? 'Imported Course' : 'Verified Track'}</p>
                 <h2 className="course-overview__title">{course.title}</h2>
                 <p className="course-overview__desc">{course.description}</p>
                 <div className="course-overview__meta">

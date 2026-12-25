@@ -6,6 +6,7 @@ import { showToast } from '../app/toast';
 import { useCourses } from '../app/courses';
 import { navigate, useRoute } from '../app/router';
 import { allCourses, isImportedCourse } from '../data/courseImport';
+import { isFigmaCourse } from '../data/catalog';
 import type { Course, LessonMeta } from '../data/catalog';
 
 function findLesson(slug: string | undefined): { course: Course; lesson: LessonMeta } | undefined {
@@ -23,8 +24,8 @@ export default function LessonScreen(): ReactElement {
   const match = findLesson(route.segments[1]);
   const completed = useCompleted();
 
-  if (match && isImportedCourse(match.course)) {
-    return <ImportedLessonView course={match.course} lesson={match.lesson} completed={completed} />;
+  if (match && !isFigmaCourse(match.course.slug)) {
+    return <DocumentLessonView course={match.course} lesson={match.lesson} completed={completed} />;
   }
 
   if (!match) {
@@ -183,8 +184,8 @@ export default function LessonScreen(): ReactElement {
   );
 }
 
-/** Imported course lessons keep the same 35/65 layout with document-driven content. */
-function ImportedLessonView({
+/** Document-driven course lessons keep the same 35/65 layout with their own content. */
+function DocumentLessonView({
   course,
   lesson,
   completed,
@@ -193,6 +194,7 @@ function ImportedLessonView({
   lesson: LessonMeta;
   completed: string[];
 }): ReactElement {
+  const fromLibrary = isImportedCourse(course);
   const index = course.lessons.findIndex((entry) => entry.slug === lesson.slug);
   const isDone = completed.includes(`${course.slug}/${lesson.slug}`);
   const nextLesson = course.lessons[index + 1];
@@ -216,7 +218,9 @@ function ImportedLessonView({
       <Breadcrumbs
         className="lesson-figma__breadcrumbs"
         items={[
-          { label: 'Library', to: '/library' },
+          fromLibrary
+            ? { label: 'Library', to: '/library' }
+            : { label: 'Explore', to: '/explore' },
           { label: course.title, to: `/course/${course.slug}` },
           { label: lesson.title },
         ]}
@@ -225,7 +229,7 @@ function ImportedLessonView({
         <aside className="lesson-figma__sidebar">
           <div className="lesson-figma__module-card">
             <p className="lesson-figma__module-label">Module Details</p>
-            <p className="lesson-figma__module-kicker">{course.level.toUpperCase()} COURSE</p>
+            <p className="lesson-figma__module-kicker">{(course.label ?? 'Course').toUpperCase()} • {course.level.toUpperCase()}</p>
             <h1 className="lesson-figma__module-title">{course.title}</h1>
             <div className="lesson-figma__module-badge"><span className="lesson-figma__dot" /> In Progress <span>{doneCount}/{course.lessons.length} lessons</span></div>
             <div className="lesson-figma__progress">

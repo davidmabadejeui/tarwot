@@ -1,7 +1,10 @@
 import { useSyncExternalStore } from 'react';
-import { CONTINUE_COURSE_SLUG } from '../data/catalog';
+import { CONTINUE_COURSE_SLUG, tagLabel } from '../data/catalog';
 import type { Course } from '../data/catalog';
+import { allCourses } from '../data/courseImport';
 import { useCourses } from './courses';
+import { useOnboarding } from './onboarding';
+import { addStudyMinutes } from './studyHours';
 
 const STORAGE_KEY = 'tarwot.progress.v1';
 
@@ -53,6 +56,10 @@ export function completeLesson(courseSlug: string, lessonSlug: string): void {
   if (completed.includes(key)) return;
   completed = [...completed, key];
   persist();
+  const lesson = allCourses()
+    .find((course) => course.slug === courseSlug)
+    ?.lessons.find((entry) => entry.slug === lessonSlug);
+  if (lesson) addStudyMinutes(lesson.minutes);
   emit();
 }
 
@@ -108,16 +115,24 @@ export function useCourseProgress(courseSlug: string): {
   };
 }
 
-/** Course to resume: the built-in Figma course if started, otherwise the first course with progress. */
+/** Course to resume: a started course, then the onboarding skill, then the Figma default. */
 export function useActiveCourse(): Course | undefined {
   const list = useCompleted();
   const courses = useCourses();
+  const onboarding = useOnboarding();
   const started = courses.filter((course) =>
     list.some((key) => key.startsWith(`${course.slug}/`)),
   );
-  return started.find((course) => course.slug === CONTINUE_COURSE_SLUG)
-    ?? started[0]
-    ?? courses.find((course) => course.slug === CONTINUE_COURSE_SLUG);
+  if (started.length > 0) {
+    return started.find((course) => course.slug === CONTINUE_COURSE_SLUG) ?? started[0];
+  }
+  for (const skill of onboarding.skills) {
+    const match = courses.find((course) =>
+      (course.label ?? tagLabel(course.tag)).toLowerCase() === skill.toLowerCase(),
+    );
+    if (match) return match;
+  }
+  return courses.find((course) => course.slug === CONTINUE_COURSE_SLUG);
 }
 
 /** Total lessons completed across every course. */

@@ -293,7 +293,10 @@ function emit(): void {
 
 /** Reactive catalog that includes built-in and imported courses. */
 export function allCourses(): Course[] {
-  if (!cache) cache = [...COURSES, ...readStored()];
+  if (!cache) {
+    const builtInSlugs = new Set(COURSES.map((course) => course.slug));
+    cache = [...COURSES, ...readStored().filter((course) => !builtInSlugs.has(course.slug))];
+  }
   return cache;
 }
 

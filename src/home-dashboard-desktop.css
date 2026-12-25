@@ -207,6 +207,7 @@
   white-space: nowrap;
 }
 .hdd-bars-area { padding: 68px 12px 0; flex: 1; }
+.hdd-bars-area .tw-chart__value { font-size: 11px; }
 
 /* Progress card */
 .hdd-progress-meta {

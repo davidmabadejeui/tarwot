@@ -29,20 +29,11 @@ import {
   IconVerified,
 } from '../components/icons';
 import { useActiveCourse, useCourseProgress, useTotals } from '../app/progress';
+import { currentWeek, useStudyHours } from '../app/studyHours';
 import { useCourses } from '../app/courses';
 import { href, navigate } from '../app/router';
 import { ACHIEVEMENTS, CONTINUE_COURSE_SLUG, tagLabel } from '../data/catalog';
 import { findCourse } from '../data/courseImport';
-
-const VELOCITY: BarDatum[] = [
-  { label: 'MON', value: '2.2h', height: 66 },
-  { label: 'TUE', value: '1.5h', height: 45 },
-  { label: 'WED', value: '3.1h', height: 93 },
-  { label: 'THU', value: '0.8h', height: 24 },
-  { label: 'FRI', value: '2.4h', height: 72 },
-  { label: 'SAT', value: '2.8h', height: 84 },
-  { label: 'SUN', value: '1.4h', height: 42 },
-];
 
 const RECOMMENDED = ['design-tokens', 'css-grids', 'vector-precision'];
 
@@ -56,6 +47,17 @@ export default function HomeScreen(): ReactElement {
   const percent = progress.percent;
   const nextLesson = progress.nextLesson ?? activeCourse.lessons[0].slug;
   const hasProgress = totals.lessons > 0;
+  const studyHours = useStudyHours();
+  const week = currentWeek();
+  const peak = Math.max(1, ...week.map((day) => studyHours[day.key] ?? 0));
+  const velocity: BarDatum[] = week.map((day) => {
+    const hours = studyHours[day.key] ?? 0;
+    return {
+      label: day.label,
+      value: `${hours.toFixed(1)}hrs`,
+      height: hours === 0 ? 0 : Math.max(6, Math.round((hours / peak) * 93)),
+    };
+  });
 
   return (
     <div className="hdd">
@@ -179,13 +181,15 @@ export default function HomeScreen(): ReactElement {
                 locked={!hasProgress}
               />
             </div>
-            <div className="hdd-next-unlock">
-              <div className="hdd-next-unlock-row">
-                <span className="hdd-next-unlock-title">Next Unlock: &ldquo;Code Artisan II&rdquo;</span>
-                <span className="hdd-next-unlock-count">3/5 tasks</span>
+            {hasProgress ? (
+              <div className="hdd-next-unlock">
+                <div className="hdd-next-unlock-row">
+                  <span className="hdd-next-unlock-title">Next Unlock: &ldquo;Code Artisan II&rdquo;</span>
+                  <span className="hdd-next-unlock-count">3/5 tasks</span>
+                </div>
+                <ProgressBar percent={41.5} label="3 of 5 tasks complete" />
               </div>
-              <ProgressBar percent={41.5} label="3 of 5 tasks complete" />
-            </div>
+            ) : null}
             <div className="hdd-view-trophy">
               <a
                 href={href('/achievements')}
@@ -210,7 +214,7 @@ export default function HomeScreen(): ReactElement {
               </span>
             </div>
             <div className="hdd-bars-area">
-              <BarChart data={VELOCITY} ariaLabel="Study velocity chart" />
+              <BarChart data={velocity} ariaLabel="Study velocity chart" />
             </div>
           </Card>
 

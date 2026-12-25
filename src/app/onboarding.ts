@@ -23,7 +23,7 @@ export type OnboardingState = {
 
 const DEFAULTS: OnboardingState = {
   skills: [],
-  experience: 'Intermediate',
+  experience: 'Beginner',
   email: '',
   provider: null,
   acceptedTerms: false,

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import type { ChangeEvent, ReactElement, ReactNode } from 'react';
 import { Breadcrumbs, Brand } from '../components';
-import { IconArrowRight, IconBell, IconBook, IconCheck, IconFire, IconSearch, IconTarget } from '../components/icons';
+import { IconArrowRight, IconBell, IconBook, IconCheck, IconChevronDownSmall, IconFire, IconSearch, IconTarget } from '../components/icons';
 import { showToast } from '../app/toast';
 import { navigate } from '../app/router';
 import { updateOnboarding, useOnboarding } from '../app/onboarding';
@@ -143,24 +143,21 @@ export function OnboardingExperienceScreen(): ReactElement {
         </>
       }
     >
-      <div className="ob-options" role="radiogroup" aria-label="Experience level">
-        {(['Beginner', 'Intermediate'] as const).map((level) => {
-          const selected = onboarding.experience === level;
-          return (
-            <button
-              key={level}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              className={['ob-option', selected ? 'is-selected' : ''].filter(Boolean).join(' ')}
-              onClick={() => updateOnboarding({ experience: level })}
-            >
-              <span className="ob-radio" aria-hidden="true">{selected ? <IconCheck /> : null}</span>
-              <span>{level}</span>
-            </button>
-          );
-        })}
-      </div>
+      <label className="ob-select-field">
+        <span className="ob-sr-only">Experience level</span>
+        <select
+          className="ob-select"
+          value={onboarding.experience}
+          onChange={(event) => updateOnboarding({
+            experience: event.target.value as 'Beginner' | 'Intermediate' | 'Advanced',
+          })}
+        >
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+        <span className="ob-select__chevron" aria-hidden="true"><IconChevronDownSmall /></span>
+      </label>
     </OnboardingFrame>
   );
 }

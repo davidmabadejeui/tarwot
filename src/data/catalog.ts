@@ -29,6 +29,10 @@ const TAG_LABELS: Record<CourseTag, string> = {
   graphic: 'Graphic Design',
 };
 
+const COURSE_LABELS: Record<string, string> = {
+  'complete-video-editing-zero-to-pro': 'Video Editing',
+};
+
 export function tagLabel(tag: CourseTag): string {
   return TAG_LABELS[tag];
 }
@@ -78,7 +82,43 @@ export const TYPOGRAPHY_LESSONS = lessons(
   ],
 );
 
+const VIDEO_EDITING_LESSONS = lessons(
+  'complete-video-editing-zero-to-pro',
+  [
+    'Basic Elements of Video Editing, Frame Rates & Aspect Ratios',
+    'Shot Continuity, Action Cuts & Mobile Timeline Mechanics',
+    'Pacing, Hook Structure & Kinetic Captions on Mobile',
+    'Mobile Sound Polish, Color Presets & Exporting for Social Feeds',
+    'DaVinci Resolve Free Workspace Architecture & Media Management',
+    'Source/Timeline Editing, Essential Shortcuts & Rough Cuts',
+    'Talking-Head Pacing, B-Roll Integration & L/J Cuts',
+    'Transform Keyframes, Speed Ramping & Basic Titles in Resolve',
+    'Rhythm, Montage & Intro to Node-Based Fusion Graphics',
+    'Color Correction vs. Color Grading, Scopes & Node Trees',
+    'Narrative Structure, Scene Pacing & Documentary Assembly',
+    'Audio Post-Production & Mixing in Fairlight',
+    'Mastering, Codecs, Delivery Specs & Exports',
+    'Curating & Editing a High-Impact Showreel',
+    'Hosting Your Portfolio & Presenting Case Studies',
+    'Landing Clients, Pricing, Revisions & Professional Handoff',
+  ],
+  'exercise',
+  30,
+);
+
 export const COURSES: Course[] = [
+  {
+    slug: 'complete-video-editing-zero-to-pro',
+    title: 'Complete Video Editing (Zero-to-Pro)',
+    tag: 'ui',
+    label: 'Video Editing',
+    duration: '8h',
+    level: 'Beginner',
+    description:
+      'A zero-cost, 16-lesson video editing curriculum using CapCut/VN and DaVinci Resolve Free. Build a job-ready 5-piece portfolio across social video, YouTube, commercial, documentary, and showreel work.',
+    meta: '16 Lessons · Beginner',
+    lessons: VIDEO_EDITING_LESSONS,
+  },
   {
     slug: 'typography-hierarchy',
     title: 'Typography Hierarchy & Readability',
@@ -241,6 +281,10 @@ export function courseBySlug(slug: string | undefined): Course | undefined {
   return COURSES.find((course) => course.slug === slug);
 }
 
+export function courseLabel(course: Course): string {
+  return course.label ?? COURSE_LABELS[course.slug] ?? TAG_LABELS[course.tag];
+}
+
 export function lessonBySlug(course: Course, slug: string | undefined): LessonMeta | undefined {
   return course.lessons.find((lesson) => lesson.slug === slug);
 }
@@ -248,6 +292,11 @@ export function lessonBySlug(course: Course, slug: string | undefined): LessonMe
 export const CONTINUE_COURSE_SLUG = 'typography-hierarchy';
 /** Lessons already completed when the app first loads (14 of 24). */
 export const CONTINUE_DONE = 14;
+
+/** Only the primary Figma course screen uses fixed Figma copy; other courses are document-driven. */
+export function isFigmaCourse(slug: string | undefined): boolean {
+  return slug === CONTINUE_COURSE_SLUG;
+}
 
 export type Achievement = {
   id: string;

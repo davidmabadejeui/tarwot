@@ -5,7 +5,8 @@ import { IconBook, IconClock, IconGrid, IconPeople } from '../components/icons';
 import { useActiveCourse, useCourseProgress, useTotals } from '../app/progress';
 import { navigate, useRoute } from '../app/router';
 import { CONTINUE_COURSE_SLUG, tagLabel } from '../data/catalog';
-import { findCourse, isImportedCourse } from '../data/courseImport';
+import { findCourse } from '../data/courseImport';
+import type { Course } from '../data/catalog';
 
 type Filter = 'all' | 'design' | 'tech' | 'marketing' | 'video';
 
@@ -17,6 +18,7 @@ type Track = {
   meta: string;
   filter: Filter;
   href: string;
+  courseSlug?: string;
 };
 
 const TRACKS: Track[] = [
@@ -62,12 +64,13 @@ const TRACKS: Track[] = [
   {
     id: 'post-production',
     category: 'Video Editing',
-    track: 'POST-PRODUCTION SUITE',
+    track: 'Complete Video Editing (Zero-to-Pro)',
     description:
-      'Learn to master viral distribution techniques, craft compelling brand stories, and implement real-time ad attribution strategies.',
-    meta: '32 Lessons • 16 Hours • 30% Complete',
+      'A zero-cost, 16-lesson video editing curriculum using CapCut/VN and DaVinci Resolve Free. Build a job-ready 5-piece portfolio across social video, YouTube, commercial, documentary, and showreel work.',
+    meta: '16 Lessons • 8h',
     filter: 'video',
-    href: '/course/motion-systems',
+    href: '/course/complete-video-editing-zero-to-pro',
+    courseSlug: 'complete-video-editing-zero-to-pro',
   },
   {
     id: 'cinematography',
@@ -97,9 +100,10 @@ export default function ExploreScreen(): ReactElement {
   const activeCourse = useActiveCourse();
   const continueCourse = activeCourse ?? findCourse(CONTINUE_COURSE_SLUG)!;
   const continueProgress = useCourseProgress(continueCourse.slug);
+  const videoProgress = useCourseProgress('complete-video-editing-zero-to-pro');
   const totals = useTotals();
   const hasProgress = totals.lessons > 0;
-  const isImported = isImportedCourse(continueCourse);
+  const isFigmaDefault = continueCourse.slug === CONTINUE_COURSE_SLUG;
   const continuePercent = Math.round(continueProgress.percent);
   const continueTag = continueCourse.label ?? tagLabel(continueCourse.tag);
   const nextTitle = continueCourse.lessons.find((lesson) => lesson.slug === continueProgress.nextLesson)?.title ?? continueCourse.lessons[0].title;
@@ -121,13 +125,15 @@ export default function ExploreScreen(): ReactElement {
   }, [filter, query]);
 
   const continueVisible = useMemo(() => {
-    if (filter !== 'all' && filter !== 'design') return false;
+    const continueFilter = isFigmaDefault ? 'design' : 'video';
+    if (filter !== 'all' && filter !== continueFilter) return false;
     const needle = query.trim().toLowerCase();
     if (!needle) return true;
-    return ['ui/ux design', 'product design track', 'design system architecture', 'continue learning']
-      .join(' ')
-      .includes(needle);
-  }, [filter, query]);
+    const terms = isFigmaDefault
+      ? ['ui/ux design', 'product design track', 'design system architecture', 'continue learning']
+      : [continueTag, continueCourse.title, continueCourse.description];
+    return terms.join(' ').toLowerCase().includes(needle);
+  }, [filter, query, isFigmaDefault, continueTag, continueCourse]);
 
   return (
     <main className="tw-page explore-page">
@@ -186,23 +192,23 @@ export default function ExploreScreen(): ReactElement {
                       <IconBook />
                     </span>
                     <span>
-                      <span className="explore-continue-card__badge-label">{isImported ? continueTag : 'UI/UX Design'}</span>
-                      <span className="explore-continue-card__badge-track">{isImported ? `${continueTag.toUpperCase()} TRACK` : 'PRODUCT DESIGN TRACK'}</span>
+                      <span className="explore-continue-card__badge-label">{isFigmaDefault ? 'UI/UX Design' : continueTag}</span>
+                      <span className="explore-continue-card__badge-track">{isFigmaDefault ? 'PRODUCT DESIGN TRACK' : `${continueTag.toUpperCase()} TRACK`}</span>
                     </span>
                   </div>
                   {!hasProgress ? <span className="explore-continue-card__status">Not started</span> : null}
                 </div>
 
                 <p className="explore-continue-card__desc">
-                  {isImported
-                    ? continueCourse.description
-                    : 'Learn to harness viral distribution techniques, craft compelling brand stories, and manage real-time ad attribution in this UI/UX design course.'}
+                  {isFigmaDefault
+                    ? 'Learn to harness viral distribution techniques, craft compelling brand stories, and manage real-time ad attribution in this UI/UX design course.'
+                    : continueCourse.description}
                 </p>
 
                 <div className="explore-continue-card__meta">
-                  <span><IconBook /> {isImported ? continueCourse.lessons.length : 32} Lessons</span>
+                  <span><IconBook /> {isFigmaDefault ? 32 : continueCourse.lessons.length} Lessons</span>
                   <span className="explore-continue-card__dot" aria-hidden="true">•</span>
-                  <span><IconClock /> {isImported ? continueCourse.duration : '16 Hours'}</span>
+                  <span><IconClock /> {isFigmaDefault ? '16 Hours' : continueCourse.duration}</span>
                   {hasProgress ? (
                     <>
                       <span className="explore-continue-card__dot" aria-hidden="true">•</span>
@@ -213,7 +219,7 @@ export default function ExploreScreen(): ReactElement {
 
                 {hasProgress ? (
                   <>
-                    <p className="explore-continue-card__current">{isImported ? `Current: ${nextTitle}` : 'Current: Design System Architecture'}</p>
+                    <p className="explore-continue-card__current">{isFigmaDefault ? 'Current: Design System Architecture' : `Current: ${nextTitle}`}</p>
                     <div className="explore-continue-card__progress">
                       <ProgressBar percent={continuePercent} label="Course progress" />
                       <span>{continuePercent}%</span>
@@ -228,7 +234,7 @@ export default function ExploreScreen(): ReactElement {
                       ? (continueProgress.nextLesson
                         ? `/lesson/${continueProgress.nextLesson}`
                         : `/course/${continueCourse.slug}`)
-                      : `/course/${CONTINUE_COURSE_SLUG}`)}
+                      : `/course/${continueCourse.slug}`)}
                   >
                     {hasProgress ? 'Continue' : 'Start'}
                   </Button>
@@ -240,20 +246,31 @@ export default function ExploreScreen(): ReactElement {
           <section className="explore-recommended" aria-labelledby="explore-recommended-title">
             <h2 id="explore-recommended-title" className="explore-section-title">Recommended Tracks</h2>
             <div className="explore-track-grid">
-              {results.map((track) => (
-                <Card key={track.id} className="explore-track-card">
-                  <div className="explore-track-card__top">
-                    <p className="explore-track-card__category">{track.category}</p>
-                    {track.id !== 'product-bundle' ? <span className="explore-track-card__status">Not started</span> : <span aria-hidden="true" />}
-                  </div>
-                  <p className="explore-track-card__track">{track.track}</p>
-                  <p className="explore-track-card__desc">{track.description}</p>
-                  <p className="explore-track-card__meta">{track.meta}</p>
-                  <div className="explore-track-card__foot">
-                    <Button size="sm" className="tw-btn--ghost" onClick={() => navigate(track.href)}>Explore Track</Button>
-                  </div>
-                </Card>
-              ))}
+              {results.map((track) => {
+                const course: Course | undefined = track.courseSlug ? findCourse(track.courseSlug) : undefined;
+                const trackProgress = track.courseSlug === 'complete-video-editing-zero-to-pro' ? videoProgress : undefined;
+                const trackDone = trackProgress ? trackProgress.done > 0 : false;
+                return (
+                  <Card key={track.id} className="explore-track-card">
+                    <div className="explore-track-card__top">
+                      <p className="explore-track-card__category">{track.category}</p>
+                      {track.id !== 'product-bundle'
+                        ? <span className="explore-track-card__status">{trackDone ? `${Math.round(trackProgress!.percent)}% Complete` : 'Not started'}</span>
+                        : <span aria-hidden="true" />}
+                    </div>
+                    <p className="explore-track-card__track">{track.track}</p>
+                    <p className="explore-track-card__desc">{track.description}</p>
+                    <p className="explore-track-card__meta">
+                      {course && trackProgress
+                        ? `${course.lessons.length} Lessons • ${course.duration}${trackDone ? ` • ${Math.round(trackProgress.percent)}% Complete` : ''}`
+                        : track.meta}
+                    </p>
+                    <div className="explore-track-card__foot">
+                      <Button size="sm" className="tw-btn--ghost" onClick={() => navigate(track.href)}>Explore Track</Button>
+                    </div>
+                  </Card>
+                );
+              })}
             </div>
           </section>
         </div>
