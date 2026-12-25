@@ -1,3 +1,5 @@
+import { Tabs as ShadcnTabs, TabsList, TabsTrigger } from './ui/tabs';
+
 export type TabItem = {
   id: string;
   label: string;
@@ -12,30 +14,25 @@ type Props = {
   className?: string;
 };
 
-/** Pill tab bar used to switch views inside a screen. */
+/** Pill tab bar used to switch views inside a screen (shadcn/ui Radix tabs). */
 export default function Tabs({ items, value, onChange, ariaLabel = 'Views', className }: Props) {
   return (
-    <div
-      className={['tw-tabs', className ?? ''].filter(Boolean).join(' ')}
-      role="tablist"
-      aria-label={ariaLabel}
-    >
-      {items.map((item) => {
-        const selected = item.id === value;
-        return (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={selected}
-            className={['tw-tabs__tab', selected ? 'is-active' : ''].filter(Boolean).join(' ')}
-            onClick={() => onChange(item.id)}
-          >
-            {item.label}
-            {item.count !== undefined ? <span className="tw-tabs__count">{item.count}</span> : null}
-          </button>
-        );
-      })}
-    </div>
+    <ShadcnTabs value={value} onValueChange={onChange}>
+      <TabsList aria-label={ariaLabel} className={className}>
+        {items.map((item) => {
+          const selected = item.id === value;
+          return (
+            <TabsTrigger
+              key={item.id}
+              value={item.id}
+              className={['tw-tabs__tab', selected ? 'is-active' : ''].filter(Boolean).join(' ')}
+            >
+              {item.label}
+              {item.count !== undefined ? <span className="tw-tabs__count">{item.count}</span> : null}
+            </TabsTrigger>
+          );
+        })}
+      </TabsList>
+    </ShadcnTabs>
   );
 }

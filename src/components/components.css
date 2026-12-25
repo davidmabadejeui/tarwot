@@ -7,6 +7,7 @@
 
 /* --- Card ------------------------------------------------- */
 .tw-card {
+  display: block;
   background: var(--tarwot-surface-card, #ffffff);
   border: 1px solid var(--tarwot-border-card-light, #e8e8e8);
   border-radius: var(--tarwot-radius-200, 8px);
@@ -624,6 +625,7 @@
 }
 
 /* --- Tabs ------------------------------------------------- */
+.tw-tabs-root { display: contents; }
 .tw-tabs {
   display: inline-flex;
   align-items: center;

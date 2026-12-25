@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import type { ChangeEvent, ReactElement, ReactNode } from 'react';
 import { Breadcrumbs, Brand } from '../components';
+import { Input } from '../components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { IconArrowRight, IconBell, IconBook, IconCheck, IconChevronDownSmall, IconFire, IconSearch, IconTarget } from '../components/icons';
 import { showToast } from '../app/toast';
 import { navigate } from '../app/router';
@@ -109,7 +111,7 @@ export function OnboardingSkillsScreen(): ReactElement {
       </div>
       <label className="ob-search">
         <IconSearch />
-        <input
+        <Input
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
@@ -143,21 +145,24 @@ export function OnboardingExperienceScreen(): ReactElement {
         </>
       }
     >
-      <label className="ob-select-field">
-        <span className="ob-sr-only">Experience level</span>
-        <select
-          className="ob-select"
+      <div className="ob-select-field">
+        <Select
           value={onboarding.experience}
-          onChange={(event) => updateOnboarding({
-            experience: event.target.value as 'Beginner' | 'Intermediate' | 'Advanced',
+          onValueChange={(value) => updateOnboarding({
+            experience: value as 'Beginner' | 'Intermediate' | 'Advanced',
           })}
         >
-          <option value="Beginner">Beginner</option>
-          <option value="Intermediate">Intermediate</option>
-          <option value="Advanced">Advanced</option>
-        </select>
-        <span className="ob-select__chevron" aria-hidden="true"><IconChevronDownSmall /></span>
-      </label>
+          <SelectTrigger className="ob-select" aria-label="Experience level">
+            <SelectValue />
+            <span className="ob-select__chevron" aria-hidden="true"><IconChevronDownSmall /></span>
+          </SelectTrigger>
+          <SelectContent className="ob-select-content">
+            {(['Beginner', 'Intermediate', 'Advanced'] as const).map((level) => (
+              <SelectItem key={level} value={level} className="ob-select-item">{level}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
     </OnboardingFrame>
   );
 }
@@ -210,7 +215,7 @@ export function OnboardingAccountScreen(): ReactElement {
       <div className="ob-divider" aria-hidden="true" />
       <label className="ob-field">
         <span className="ob-field__label">Email</span>
-        <input
+        <Input
           className="ob-input"
           type="email"
           value={email}
@@ -493,7 +498,7 @@ export function LoginScreen(): ReactElement {
       <div className="ob-divider" aria-hidden="true" />
       <label className="ob-field">
         <span className="ob-field__label">Email</span>
-        <input
+        <Input
           className="ob-input"
           type="email"
           value={email}
