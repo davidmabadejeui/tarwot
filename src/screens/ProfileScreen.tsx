@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import type { ReactElement } from 'react';
-import { Breadcrumbs, Button, Card, Page } from '../components';
+import {
+  AchievementTile,
+  Badge,
+  Breadcrumbs,
+  Button,
+  Card,
+  Page,
+  ProgressBar,
+  TrophyIcon,
+} from '../components';
 import {
   IconAlert,
   IconAlertCircle,
@@ -9,10 +18,13 @@ import {
   IconLock,
   IconPencil,
   IconShield,
+  IconTrophy,
   IconTrash,
   IconUser,
   IconVerified,
 } from '../components/icons';
+import { formatUnlockDate, useAchievements } from '../app/achievements';
+import type { Trophy } from '../app/achievements';
 import { showToast } from '../app/toast';
 import { navigate } from '../app/router';
 import { PROFILE } from '../data/portfolio';
@@ -86,6 +98,20 @@ export default function ProfileScreen(): ReactElement {
   const [deleteEmail, setDeleteEmail] = useState('');
   const [reason, setReason] = useState(PROFILE.deleteReason);
   const [deleteErrors, setDeleteErrors] = useState<DeleteErrors>({});
+  const { trophies, stats, unlockedCount, total, nextTrophy } = useAchievements();
+
+  const latestUnlocked = trophies
+    .filter((trophy) => trophy.unlocked)
+    .sort((a, b) => b.xp - a.xp)
+    .slice(0, 2);
+  const upcoming = trophies
+    .filter((trophy) => !trophy.unlocked)
+    .sort(
+      (a, b) =>
+        a.progress / a.threshold - b.progress / b.threshold || a.threshold - b.threshold,
+    )
+    .slice(0, 4 - latestUnlocked.length);
+  const previewTrophies: Trophy[] = [...latestUnlocked, ...upcoming];
 
   const changed = (Object.keys(saved) as (keyof ProfileDraft)[]).some(
     (key) => draft[key] !== saved[key],
@@ -201,6 +227,57 @@ export default function ProfileScreen(): ReactElement {
               </Button>
             </div>
             <p className="pf-profile-url-note">Updates automatically from your full name.</p>
+          </Card>
+
+          <Card className="pf-profile-card pf-trophy-panel">
+            <div className="pf-trophy-panel__head">
+              <h3 className="pf-profile-section-title">
+                <IconTrophy /> Trophy Hall
+              </h3>
+              <Badge tone="progress">Level {stats.level}</Badge>
+            </div>
+            <div className="pf-trophy-panel__level">
+              {stats.xp} XP · {unlockedCount} of {total} trophies
+            </div>
+            <div className="pf-trophy-panel__meter">
+              <ProgressBar
+                percent={(stats.levelXp / stats.nextLevelXp) * 100}
+                label={`${stats.levelXp} of ${stats.nextLevelXp} XP to Level ${stats.level + 1}`}
+              />
+            </div>
+            <div className="pf-trophy-panel__tiles">
+              {previewTrophies.map((trophy) => (
+                <AchievementTile
+                  key={trophy.id}
+                  icon={trophy.unlocked ? <TrophyIcon icon={trophy.icon} /> : <IconLock />}
+                  name={trophy.name}
+                  date={
+                    trophy.unlocked
+                      ? formatUnlockDate(trophy.unlockedOn)
+                      : `${trophy.progress}/${trophy.threshold} · ${trophy.requirement}`
+                  }
+                  tone={trophy.tone}
+                  locked={!trophy.unlocked}
+                />
+              ))}
+            </div>
+            {nextTrophy ? (
+              <p className="pf-trophy-panel__next">
+                Next unlock: <strong>{nextTrophy.name}</strong> — {nextTrophy.requirement} (
+                {nextTrophy.progress}/{nextTrophy.threshold})
+              </p>
+            ) : (
+              <p className="pf-trophy-panel__next">
+                <strong>Every trophy unlocked!</strong> You have completed the Trophy Hall.
+              </p>
+            )}
+            <Button
+              className="tw-btn--ghost"
+              iconRight={<IconTrophy />}
+              onClick={() => navigate('/achievements')}
+            >
+              View Trophy Hall
+            </Button>
           </Card>
 
           <Card className="pf-profile-card">

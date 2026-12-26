@@ -41,9 +41,14 @@ function persist(): void {
   }
 }
 
-function subscribe(listener: () => void): () => void {
+export function subscribe(listener: () => void): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);
+}
+
+/** Non-reactive snapshot of completed lesson keys. */
+export function completedLessons(): string[] {
+  return completed;
 }
 
 export function lessonKey(courseSlug: string, lessonSlug: string): string {

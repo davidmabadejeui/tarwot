@@ -53,15 +53,33 @@ export function addStudyMinutes(minutes: number, date = new Date()): void {
   emit();
 }
 
+export function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** Non-reactive snapshot of logged study hours by calendar day. */
+export function studyHoursSnapshot(): StudyHours {
+  return state;
+}
+
 export function useStudyHours(): StudyHours {
-  return useSyncExternalStore(
-    (listener) => {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-    () => state,
-    () => state,
-  );
+  return useSyncExternalStore(subscribe, studyHoursSnapshot, studyHoursSnapshot);
+}
+
+/** Consecutive days with study activity, counting back from today or yesterday. */
+export function currentStreak(hours: StudyHours = state, now = new Date()): number {
+  const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (!(hours[dayKey(cursor)] > 0)) {
+    cursor.setDate(cursor.getDate() - 1);
+    if (!(hours[dayKey(cursor)] > 0)) return 0;
+  }
+  let streak = 0;
+  while (hours[dayKey(cursor)] > 0) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
 }
 
 /** Monday-to-Sunday keys and short labels for the current week. */

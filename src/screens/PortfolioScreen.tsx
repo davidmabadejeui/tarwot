@@ -9,6 +9,7 @@ import {
   IconPortfolio,
 } from '../components/icons';
 import { showToast } from '../app/toast';
+import { removePortfolioProject, usePortfolioProjects } from '../app/portfolioProjects';
 import { Link as InternalLink, navigate } from '../app/router';
 import { CERTIFICATE, OWNER, PROJECTS, PUBLIC_HOST, PUBLIC_URL } from '../data/portfolio';
 
@@ -52,6 +53,7 @@ function ContactLink({
 }
 
 export default function PortfolioScreen(): ReactElement {
+  const userProjects = usePortfolioProjects();
   const featured = PROJECTS[0];
 
   return (
@@ -125,7 +127,7 @@ export default function PortfolioScreen(): ReactElement {
               />
             )}
 
-            {PROJECTS.length > 1 ? (
+            {PROJECTS.length > 1 || userProjects.length > 0 ? (
               <div className="pf-mini-grid">
                 {PROJECTS.slice(1).map((project) => (
                   <InternalLink
@@ -141,6 +143,28 @@ export default function PortfolioScreen(): ReactElement {
                       <small>{project.description}</small>
                     </span>
                   </InternalLink>
+                ))}
+                {userProjects.map((project) => (
+                  <div key={project.id} className="pf-mini pf-mini--user">
+                    <span className={`pf-mini__art pf-mini__art--${project.tone}`} aria-hidden="true">
+                      {project.title.slice(0, 1)}
+                    </span>
+                    <span className="pf-mini__body">
+                      <strong>{project.title}</strong>
+                      <small>{project.description}</small>
+                    </span>
+                    <button
+                      type="button"
+                      className="pf-mini__remove"
+                      aria-label={`Remove ${project.title}`}
+                      onClick={() => {
+                        removePortfolioProject(project.id);
+                        showToast(`Removed "${project.title}" from your portfolio.`, 'info');
+                      }}
+                    >
+                      Remove
+                    </button>
+                  </div>
                 ))}
               </div>
             ) : null}

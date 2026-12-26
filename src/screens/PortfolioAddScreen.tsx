@@ -3,6 +3,7 @@ import type { ReactElement } from 'react';
 import { Breadcrumbs, Button, Card, Page } from '../components';
 import { IconGrid, IconLayers } from '../components/icons';
 import { showToast } from '../app/toast';
+import { addPortfolioProject } from '../app/portfolioProjects';
 import { href, navigate, useRoute } from '../app/router';
 
 type Panel = 'none' | 'insert' | 'text' | 'link';
@@ -29,6 +30,17 @@ export default function PortfolioAddScreen(): ReactElement {
     navigate(href('/portfolio/add', { panel: next === 'none' ? undefined : next }));
   };
 
+  const saveProject = () => {
+    const cleanTitle = title.trim();
+    if (!cleanTitle) {
+      showToast('Add a project title before saving.', 'error');
+      return;
+    }
+    addPortfolioProject({ title: cleanTitle, description });
+    showToast(`Project "${cleanTitle}" saved to your portfolio.`);
+    navigate('/portfolio');
+  };
+
   return (
     <Page
       className="pf-add-page"
@@ -41,7 +53,7 @@ export default function PortfolioAddScreen(): ReactElement {
         />
       }
       title="Add Project"
-      actions={<Button onClick={() => showToast('Project saved as a draft.')}>Save as draft</Button>}
+      actions={<Button onClick={saveProject}>Save as draft</Button>}
     >
       <div className={`pf-add-layout ${panel === 'insert' || panel === 'text' ? 'has-panel' : ''}`}>
         <div className="pf-add-main">

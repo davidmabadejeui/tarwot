@@ -1,0 +1,204 @@
+# TARWOT — Product Design Documentation
+
+## 1. Product overview
+TARWOT is a browser-first learning product for design and tech learners. It helps a learner choose a learning focus, follow structured courses, track progress, earn trophies, build a public portfolio, and review personal learning activity.
+
+The product is intentionally calm, clear, and progress-oriented:
+- **Brand blue** (`#007BA7` / tarwot accent tokens) is used for primary CTAs, active navigation, focus, progress, and key highlights.
+- **Surface/layout neutrals** keep content readable and reduce noise.
+- **Cards** group one decision or one kind of information.
+- **Empty states** explain what is missing and give the next action.
+
+## 2. Design system
+
+### Core visual tokens
+- Primary/brand action: `--tarwot-color-accent-500 #007BA7` (hover/active use accent-600/700).
+- Brand support: `--tarwot-color-brand-*` teal/cyan tints for soft surfaces and highlights.
+- Text: heading/body/placeholder tokens (`#00040d`, `#4e4f54`, `#8a8c90`).
+- Surfaces: page `#fafafa`, cards `#ffffff`, borders light gray / accent-tinted borders for emphasis.
+- Typography: Asta Sans (headings), General Sans (body/UI).
+- Radius: 6–12px for controls/cards; rounded pills for tags.
+- Motion: subtle hover/focus/transition; respect reduced-motion.
+
+### Responsive behavior
+- Desktop content uses max-width page containers with 3-column card grids where appropriate.
+- Mobile keeps content single-column; top navigation becomes a centered icon+label tab bar (Facebook-style icon row above labels) with an active brand underline.
+- Onboarding/login cards are centered horizontally and vertically on all screen sizes.
+
+### CTA rules
+- **Primary CTA** (solid brand blue): the main action on a screen (Continue, Save, Log in, Browse courses, Add project).
+- **Secondary/ghost CTA**: safe alternatives (Back, Skip, Cancel, View details).
+- **Destructive CTA**: red only for irreversible actions (Delete account/project).
+- Disabled CTAs are visibly muted and non-interactive.
+
+## 3. Navigation and global UI
+
+### Top navigation (desktop + mobile)
+- Center-aligned brand, centered nav links, centered action area.
+- Items: Home, Explore, My Library, Portfolio.
+- Active item uses brand blue text + underline indicator.
+- Actions: search, notifications (dot when present), profile avatar/menu.
+- Why: keeps wayfinding consistent and makes the current area obvious.
+
+### Breadcrumbs
+- Show location context on inner pages (Explore > Course > Lesson, Portfolio > Project, etc.).
+- Why: reduces disorientation and provides quick back-navigation.
+
+### Toasts / feedback
+- Success/info/error toasts confirm actions (saved, copied, completed, unlocked trophy).
+- Trophy unlocks emit celebratory success toasts.
+- Toasts are queued/deduped so multiple unlocks are visible.
+
+### Empty states
+- Used when there is no progress, no notes, no projects, no results, etc.
+- Each includes icon + short explanation + next CTA.
+- Why: avoids dead ends.
+
+## 4. Entry & onboarding flow
+
+### Onboarding Welcome (`/onboarding`)
+- Card: TARWOT brand, progress dots, "Welcome to TARWOT", value prop, illustration.
+- CTAs: **Get Started** (primary) -> Skill Selection; **I already have an account** -> Login.
+- Why: sets expectation and offers both new and returning paths.
+
+### Skill Selection (`/onboarding/skills`)
+- Progress shows step 1 active.
+- Card: title "What do you want to learn?"; selectable skill chips (Graphic Design, PHP, Javascript, NodeJS, Social Media Marketing, Video Editing, Ruby on Rails, Film Making, Others).
+- "Other" reveals a text field.
+- CTAs: Back; **Continue** saves selected skills.
+- Why: personalizes recommendations/courses.
+
+### Profile Setup (`/onboarding/profile`)
+- Fields: Full Name, Email, Password/confirm or social options as designed.
+- CTA: **Continue/Create account**.
+- Why: creates identity for progress/portfolio.
+
+### Verification (`/onboarding/verify`)
+- Code/verification input with clear instructions.
+- CTA: Verify / Resend.
+- Why: confirms account ownership.
+
+### Complete (`/onboarding/complete`)
+- Success state with next-step CTA to Home/Explore.
+- Why: clear transition into the product.
+
+### Login (`/login`)
+- Centered auth card: email/password, remember/forgot as available.
+- Primary CTA: **Log in**. Secondary: link to onboarding/signup.
+- Why: fast return for existing users.
+
+## 5. Main app screens
+
+### Home (`/home`)
+- Purpose: daily dashboard.
+- **Continue learning card**: active/started course, progress bar, next lesson CTA. Empty state prompts browsing courses.
+- **Study velocity / weekly chart**: study minutes by day; empty/zero state for new users.
+- **Achievements card**: unlocked trophy count, up to 2 featured trophies (unlocked or next locked), next-unlock progress, "View Trophy Hall" CTA.
+- **Portfolio card**: share/view portfolio shortcut.
+- **Stats**: lessons completed, hours, streak (real streak value), active track.
+- Why: answers "what should I do next?" and shows momentum.
+
+### Explore (`/explore`)
+- Purpose: discover courses.
+- Search/filter controls and course cards.
+- Course card: title, category label, level, duration/lesson count, description, progress when started, CTA to open course.
+- Why: catalog browsing and entry into learning.
+
+### Course detail (`/courses/:slug`)
+- Purpose: understand and start/resume a course.
+- Shows course title, metadata (level, lessons, duration), description/outcomes, lesson/module list.
+- Lesson rows show type/duration and completion state.
+- CTA: Start/Continue lesson.
+- No course import flow (courses are product-provided).
+- Why: commits user to a structured path.
+
+### Lesson (`/lesson/:slug`)
+- Purpose: learning consumption.
+- 35/65 layout: lesson content left, context/right rail as designed; internal scroll with fixed CTAs.
+- CTAs: mark complete/next lesson, back to course.
+- Progress updates immediately and feeds achievements/stats.
+- Why: focused study with clear completion action.
+
+### My Library (`/library`)
+- Purpose: personal learning hub.
+- Continue card when a course is in progress.
+- Summary cards: lessons completed, courses completed, courses in library.
+- Course grid with filter (All/Design/Tech), progress bars, open course.
+- Study notes list with search and "Open lesson".
+- No import/upload course UI.
+- Why: resume learning and retrieve notes.
+
+### Search (`/search`) and Results (`/search/results`)
+- Purpose: find courses/lessons/content.
+- Search input, results list/cards, empty/no-result state.
+- Why: direct access for known intents.
+
+### Notifications (`/notifications`)
+- Purpose: learning reminders and achievement updates.
+- Tabs/filters (all/learning/achievements as designed).
+- Notification cards: icon, title, time, body, tag, action CTA.
+- Streak reminder uses real streak value.
+- Why: re-engagement without noise.
+
+### Achievements / Trophy Hall (`/achievements`)
+- Purpose: full gamification view.
+- Hero: level, XP, progress to next level, unlocked count.
+- Stat cards: modules finished, courses completed, day streak, projects uploaded.
+- Category tabs: All, Modules, Courses, Streaks, Portfolio, Lessons.
+- Trophy cards: tier (Bronze/Silver/Gold/Platinum), icon, name, requirement, XP, unlocked date or progress bar.
+- Next unlock card with CTA.
+- Why: makes progress tangible and rewards milestones.
+
+### Progress Report (`/report`)
+- Purpose: performance summary.
+- KPI cards: lessons completed, time invested, day streak, current track.
+- Charts/progress visuals (study/activity) and course progress.
+- Why: reflection and motivation.
+
+### Portfolio (`/portfolio`)
+- Purpose: showcase learner work.
+- Profile/owner card, public link copy, projects grid.
+- User-uploaded projects appear as cards with remove action.
+- Add project CTA.
+- Why: turns learning into proof of work.
+
+### Add/Edit Project (`/portfolio/add`, `/portfolio/edit/:id`)
+- Purpose: create/update portfolio projects.
+- Fields: title, description/media/links (as designed).
+- Save validates required title and persists project; success toast; returns to portfolio.
+- Why: simple publishing flow.
+
+### Project detail (`/portfolio/project/:id`)
+- Purpose: view a project.
+- Shows project media/details and actions.
+- Why: shareable proof artifact.
+
+### Profile (`/profile`)
+- Purpose: account and personal settings.
+- Profile summary, editable fields, account/security controls.
+- **Trophy Hall panel**: level, XP progress, recent/next trophies, next unlock, CTA to full Trophy Hall.
+- Delete account area uses explicit destructive confirmation.
+- Why: manage identity and see status.
+
+## 6. Gamification rules
+- **Module**: 4 completed lessons in the same course.
+- **Trophies**:
+  - Modules finished: 1 / 3 / 6 / 12
+  - Courses completed: 1 / 3 / 6 / 10
+  - Day streak: 3 / 7 / 14 / 30
+  - Portfolio uploads: 1 / 3 / 5 / 10
+  - Lessons completed: 1 / 10 / 25 / 50
+- **Tiers**: Bronze, Silver, Gold, Platinum.
+- **XP**: lesson completions + trophy XP; levels every 400 XP.
+- **Unlock behavior**: evaluates on progress/streak/portfolio changes; stores unlock dates; shows toast.
+
+## 7. Content/courses
+- Courses are structured product content (not user-imported).
+- Existing built-in courses include Graphic Design, UI/UX, Coding, and Complete Video Editing.
+- Additional provided curriculum PDFs will be converted into structured in-product courses after this design/documentation pass.
+
+## 8. Accessibility & quality
+- Semantic labels, keyboard-focus rings, visible active states.
+- Color is not the only meaning (icons/labels/progress text included).
+- Buttons/links have clear names; destructive actions confirmed.
+- Layouts tested for desktop/mobile responsiveness.

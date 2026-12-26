@@ -3,6 +3,7 @@ import { BarChart, Badge, Breadcrumbs, Button, Card, Donut, Page, ProgressBar, T
 import type { BarDatum } from '../components';
 import { IconBook, IconClock, IconFire, IconTarget, IconTrend } from '../components/icons';
 import { useCompleted, useCourseProgress, useTotals } from '../app/progress';
+import { useAchievements } from '../app/achievements';
 import { showToast } from '../app/toast';
 import { navigate } from '../app/router';
 import { useCourses } from '../app/courses';
@@ -31,6 +32,7 @@ export default function ReportScreen(): ReactElement {
   const totals = useTotals();
   const courses = useCourses();
   const typography = useCourseProgress(CONTINUE_COURSE_SLUG);
+  const { stats } = useAchievements();
 
   const minutes = completed.reduce((sum, key) => {
     const [courseSlug, lessonSlug] = key.split('/');
@@ -90,10 +92,10 @@ export default function ReportScreen(): ReactElement {
             <IconFire />
           </span>
           <div>
-            <span className="kpi__value">14</span>
+            <span className="kpi__value">{stats.streak}</span>
             <span className="kpi__label">Day streak</span>
           </div>
-          <span className="kpi__delta">Best 21</span>
+          <span className="kpi__delta">Trophy milestones at 3 / 7 / 14 / 30 days</span>
         </Card>
         <Card className="kpi">
           <span className="kpi__icon kpi__icon--cyan">

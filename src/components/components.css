@@ -25,24 +25,29 @@
 
 /* --- Top navigation -------------------------------------- */
 .tw-topnav {
-  height: 60px;
+  min-height: 60px;
   background: var(--tarwot-surface-card, #ffffff);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: 0 24px;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--tarwot-border-card-light, #e8e8e8);
 }
 .tw-topnav__brand {
   display: flex;
   align-items: center;
-  justify-self: start;
-  flex: 0 0 auto;
+  justify-content: center;
+  width: 100%;
 }
 .tw-topnav__links {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 26px;
-  justify-self: center;
+  width: 100%;
+  flex-wrap: wrap;
 }
 .tw-topnav__link {
   display: inline-flex;
@@ -56,13 +61,14 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.tw-topnav__link svg { width: 18px; height: 18px; flex: 0 0 auto; }
-.tw-topnav__link.is-active { color: var(--tarwot-color-brand-900, #006b6b); }
+.tw-topnav__link svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.tw-topnav__link.is-active { color: var(--tarwot-color-accent-500, #007ba7); }
 .tw-topnav__actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  justify-self: end;
+  width: 100%;
 }
 .tw-topnav__profile {
   display: flex;
@@ -1006,17 +1012,8 @@
   .tw-chart__bar { width: 26px; }
 }
 @media (max-width: 1100px) {
-  .tw-topnav { display: flex; flex-wrap: wrap; height: auto; padding: 12px 20px; gap: 12px; }
-  .tw-topnav__brand { width: auto; }
-  .tw-topnav__links {
-    order: 3;
-    width: 100%;
-    margin: 0;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .tw-topnav__actions { margin-left: auto; }
+  .tw-topnav { padding: 10px 20px; gap: 8px; }
+  .tw-topnav__links { gap: 18px; }
   .tw-chart__col,
   .tw-chart__labels span { width: 24px; flex-basis: 24px; }
   .tw-chart__bar { width: 24px; }
@@ -1032,17 +1029,33 @@
   .tw-page { padding: 28px 16px 40px; }
   .tw-page__title { font-size: 26px; line-height: 32px; }
   .tw-page__actions { width: 100%; }
+  .tw-topnav { padding: 10px 12px 0; gap: 8px; }
   .tw-topnav__links {
     flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 14px 18px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
+    justify-content: space-between;
+    gap: 0;
+    width: 100%;
+    overflow: visible;
   }
-  .tw-topnav__links::-webkit-scrollbar { display: none; }
-  .tw-topnav__link span { font-size: 14px; }
-  .tw-topnav__link { flex: 0 0 auto; }
+  .tw-topnav__link {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    line-height: 14px;
+    padding: 8px 2px 10px;
+    text-align: center;
+  }
+  .tw-topnav__link span { font-size: 11px; }
+  .tw-topnav__link svg { width: 22px; height: 22px; }
+  .tw-topnav__link::after {
+    bottom: 0;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+  }
+  .tw-topnav__actions { gap: 8px; }
   .tw-tabs__tab { padding: 7px 10px; }
   .tw-chart { overflow-x: auto; padding-bottom: 4px; }
   .tw-chart__bars,

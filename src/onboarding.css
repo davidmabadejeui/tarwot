@@ -15,7 +15,7 @@
 .ob-card {
   width: min(734px, 100%);
   background: var(--tarwot-surface-card, #ffffff);
-  border: 1px solid var(--tarwot-border-card-light, #e8e8e8);
+  border: 1px solid rgba(0, 123, 167, 0.18);
   border-radius: 12px;
   padding: 60px 60px 60px;
   box-shadow: 0 16px 40px rgba(0, 4, 13, 0.08);

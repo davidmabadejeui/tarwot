@@ -20,6 +20,7 @@ export { default as SearchField } from './SearchField';
 export { default as SectionHeading } from './SectionHeading';
 export { default as StatBox } from './StatBox';
 export { default as Tabs } from './Tabs';
+export { default as TrophyIcon } from './TrophyIcon';
 export { default as Text } from './Text';
 export { default as TopNav } from './TopNav';
 

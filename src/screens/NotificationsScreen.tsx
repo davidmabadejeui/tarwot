@@ -3,6 +3,7 @@ import type { ReactElement } from 'react';
 import { Badge, Breadcrumbs, Button, Card, EmptyState, Tabs } from '../components';
 import DiscoverArt from '../components/DiscoverArt';
 import { IconFire, IconSparkle, IconTrophy } from '../components/icons';
+import { useAchievements } from '../app/achievements';
 import { showToast } from '../app/toast';
 import { navigate } from '../app/router';
 
@@ -20,14 +21,18 @@ type Notice = {
   icon: ReactElement;
 };
 
-const NOTICES: Notice[] = [
+function notices(streak: number): Notice[] {
+  return [
   {
     id: 'streak',
     category: 'learning',
     title: 'Daily Streak Reminder',
     time: '20m ago',
-    body: 'Spend 10 minutes on UI/UX Design to maintain your 14-day streak!',
-    tag: '14 Days',
+    body:
+      streak > 0
+        ? `Spend 10 minutes on UI/UX Design to maintain your ${streak}-day streak!`
+        : 'Spend 10 minutes on a lesson today to start your study streak!',
+    tag: `${streak} Days`,
     action: 'Continue Lesson',
     href: '/lesson/typography-hierarchy-1',
     icon: <IconFire />,
@@ -54,7 +59,8 @@ const NOTICES: Notice[] = [
     href: '/library',
     icon: <IconSparkle />,
   },
-];
+  ];
+}
 
 const TAB_ITEMS = [
   { id: 'all', label: 'All', count: 4 },
@@ -63,6 +69,8 @@ const TAB_ITEMS = [
 ];
 
 export default function NotificationsScreen(): ReactElement {
+  const { stats } = useAchievements();
+  const NOTICES = notices(stats.streak);
   const [tab, setTab] = useState('all');
   const [read, setRead] = useState<string[]>([]);
   const [counts, setCounts] = useState({ all: 4, learning: 1, achievements: 2 });

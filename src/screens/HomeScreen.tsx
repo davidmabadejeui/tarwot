@@ -15,6 +15,7 @@ import {
   SectionHeading,
   StatBox,
   Text,
+  TrophyIcon,
 } from '../components';
 import type { BarDatum } from '../components';
 import {
@@ -23,16 +24,17 @@ import {
   IconClock,
   IconEye,
   IconFire,
+  IconLock,
   IconShare,
   IconTarget,
-  IconTrend,
   IconVerified,
 } from '../components/icons';
 import { useActiveCourse, useCourseProgress, useTotals } from '../app/progress';
 import { currentWeek, useStudyHours } from '../app/studyHours';
 import { useCourses } from '../app/courses';
 import { href, navigate } from '../app/router';
-import { ACHIEVEMENTS, CONTINUE_COURSE_SLUG, tagLabel } from '../data/catalog';
+import { CONTINUE_COURSE_SLUG, tagLabel } from '../data/catalog';
+import { formatUnlockDate, useAchievements } from '../app/achievements';
 import { findCourse } from '../data/courseImport';
 
 const RECOMMENDED = ['design-tokens', 'css-grids', 'vector-precision'];
@@ -47,6 +49,18 @@ export default function HomeScreen(): ReactElement {
   const percent = progress.percent;
   const nextLesson = progress.nextLesson ?? activeCourse.lessons[0].slug;
   const hasProgress = totals.lessons > 0;
+  const { trophies, stats, unlockedCount, nextTrophy } = useAchievements();
+  const featured = trophies
+    .filter((trophy) => trophy.unlocked)
+    .sort((a, b) => b.xp - a.xp)
+    .slice(0, 2);
+  while (featured.length < 2) {
+    const locked = trophies.find(
+      (trophy) => !trophy.unlocked && !featured.includes(trophy),
+    );
+    if (!locked) break;
+    featured.push(locked);
+  }
   const studyHours = useStudyHours();
   const week = currentWeek();
   const peak = Math.max(1, ...week.map((day) => studyHours[day.key] ?? 0));
@@ -160,34 +174,43 @@ export default function HomeScreen(): ReactElement {
               className="hdd-mid-head"
               action={
                 <Badge tone="unlocked" icon={<IconTarget />}>
-                  {ACHIEVEMENTS.length} Unlocked
+                  {unlockedCount} Unlocked
                 </Badge>
               }
             />
             <Divider />
             <div className="hdd-ach-grid">
-              <AchievementTile
-                tone="orange"
-                icon={<IconTrend />}
-                name={ACHIEVEMENTS[0].name}
-                date={hasProgress ? ACHIEVEMENTS[0].date : 'Not Started'}
-                locked={!hasProgress}
-              />
-              <AchievementTile
-                tone="cyan"
-                icon={<IconVerified />}
-                name={ACHIEVEMENTS[1].name}
-                date={hasProgress ? ACHIEVEMENTS[1].date : 'Not Started'}
-                locked={!hasProgress}
-              />
+              {featured.map((trophy) => (
+                <AchievementTile
+                  key={trophy.id}
+                  tone={trophy.tone}
+                  icon={trophy.unlocked ? <TrophyIcon icon={trophy.icon} /> : <IconLock />}
+                  name={trophy.name}
+                  date={
+                    trophy.unlocked
+                      ? formatUnlockDate(trophy.unlockedOn)
+                      : hasProgress
+                        ? `${trophy.progress}/${trophy.threshold} · ${trophy.requirement}`
+                        : 'Not Started'
+                  }
+                  locked={!trophy.unlocked}
+                />
+              ))}
             </div>
-            {hasProgress ? (
+            {hasProgress && nextTrophy ? (
               <div className="hdd-next-unlock">
                 <div className="hdd-next-unlock-row">
-                  <span className="hdd-next-unlock-title">Next Unlock: &ldquo;Code Artisan II&rdquo;</span>
-                  <span className="hdd-next-unlock-count">3/5 tasks</span>
+                  <span className="hdd-next-unlock-title">
+                    Next Unlock: &ldquo;{nextTrophy.name}&rdquo;
+                  </span>
+                  <span className="hdd-next-unlock-count">
+                    {nextTrophy.progress}/{nextTrophy.threshold}
+                  </span>
                 </div>
-                <ProgressBar percent={41.5} label="3 of 5 tasks complete" />
+                <ProgressBar
+                  percent={(nextTrophy.progress / nextTrophy.threshold) * 100}
+                  label={`${nextTrophy.progress} of ${nextTrophy.threshold} — ${nextTrophy.requirement}`}
+                />
               </div>
             ) : null}
             <div className="hdd-view-trophy">
@@ -254,8 +277,8 @@ export default function HomeScreen(): ReactElement {
                       tone="orange"
                       icon={<IconFire />}
                       label="Consistency"
-                      value="14 Days"
-                      note="Streak active"
+                      value={`${stats.streak} Days`}
+                      note={stats.streak > 0 ? 'Streak active' : 'Start a streak'}
                     />
                     <StatBox
                       tone="cyan"
