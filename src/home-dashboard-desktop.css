@@ -171,19 +171,9 @@
   font-weight: 400;
   color: #6b7280;
 }
-.hdd-view-trophy {
+.hdd-card-footer--end {
   margin-top: auto;
-  padding: 14px 12px 13px;
-  text-align: center;
-  border-top: 1px solid var(--tarwot-border-card-light, #e8e8e8);
-}
-.hdd-view-trophy a {
-  font-family: var(--tarwot-font-body, 'General Sans', sans-serif);
-  font-size: 13px;
-  line-height: 16px;
-  font-weight: var(--tarwot-font-weight-medium, 500);
-  color: var(--tarwot-color-accent-900, #003446);
-  text-decoration: none;
+  justify-content: flex-end;
 }
 
 /* Study velocity */
@@ -206,8 +196,10 @@
   color: var(--tarwot-color-accent-500, #007ba7);
   white-space: nowrap;
 }
-.hdd-bars-area { padding: 68px 12px 0; flex: 1; }
-.hdd-bars-area .tw-chart__value { font-size: 11px; }
+.hdd-bars-area { padding: 18px 12px 0; flex: 1; }
+.hdd-bars-area .tw-chart__bars { min-height: 96px; align-items: flex-end; }
+.hdd-bars-area .tw-chart__value { font-size: 10px; line-height: 12px; color: var(--tarwot-text-placeholder, #8a8c90); }
+.hdd-bars-area .tw-chart__bar { min-height: 3px; border-radius: 4px 4px 0 0; background: var(--tarwot-color-chart-line, #dfe3e8); }
 
 /* Progress card */
 .hdd-progress-meta {

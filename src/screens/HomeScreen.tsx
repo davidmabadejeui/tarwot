@@ -70,8 +70,8 @@ export default function HomeScreen(): ReactElement {
     const hours = slot.keys.reduce((sum, key) => sum + (studyHours[key] ?? 0), 0);
     return {
       label: slot.label,
-      value: hours > 0 ? `${hours.toFixed(1)}hrs` : '0.0hrs',
-      height: hours === 0 ? 4 : Math.max(10, Math.round((hours / peak) * 93)),
+      value: hours > 0 ? `${hours.toFixed(1)}h` : '0h',
+      height: hours === 0 ? 3 : Math.max(8, Math.round((hours / peak) * 84)),
     };
   });
 
@@ -201,16 +201,17 @@ export default function HomeScreen(): ReactElement {
                 />
               </div>
             ) : null}
-            <div className="hdd-view-trophy">
-              <a
+            <div className="hdd-card-footer hdd-card-footer--end">
+              <Link
                 href={href('/achievements')}
+                icon={<IconArrowRight />}
                 onClick={(event) => {
                   event.preventDefault();
                   navigate('/achievements');
                 }}
               >
                 View Trophy Hall
-              </a>
+              </Link>
             </div>
           </Card>
 
@@ -219,7 +220,7 @@ export default function HomeScreen(): ReactElement {
             <Divider />
             <div className="hdd-velocity-sub">
               <Text variant="sm">{velocityRange === 'daily' ? 'Today\'s sessions (every 4 hours)' : velocityRange === 'monthly' ? 'This month\'s study sessions' : 'Weekly operational sessions'}</Text>
-              <label className="hdd-range">
+              <div className="hdd-range">
                 <select
                   className="hdd-range__select"
                   aria-label="Study velocity range"
@@ -230,8 +231,8 @@ export default function HomeScreen(): ReactElement {
                   <option value="weekly">Weekly</option>
                   <option value="monthly">Monthly</option>
                 </select>
-                <IconChevronDownSmall />
-              </label>
+                <span className="hdd-range__icon" aria-hidden="true"><IconChevronDownSmall /></span>
+              </div>
             </div>
             <div className="hdd-bars-area">
               <BarChart data={velocity} ariaLabel="Study velocity chart" />
