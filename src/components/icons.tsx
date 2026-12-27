@@ -322,6 +322,18 @@ export const IconPencil = ({ className }: IconProps) => (
   </svg>
 );
 
+export const IconMenu = ({ className }: IconProps) => (
+  <svg className={className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>
+);
+
+export const IconClose = ({ className }: IconProps) => (
+  <svg className={className} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>
+);
+
 export const BrandMark = ({ className }: IconProps) => (
   <svg className={className} width="19" height="20" viewBox="0 0 19 20" fill="none" aria-hidden="true">
     <path

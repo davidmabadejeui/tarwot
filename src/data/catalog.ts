@@ -1,6 +1,6 @@
 export type CourseTag = 'ui' | 'coding' | 'graphic';
 
-export type LessonType = 'video' | 'reading' | 'exercise';
+export type LessonType = 'video' | 'reading' | 'exercise' | 'audio';
 
 export type LessonMeta = {
   slug: string;
@@ -105,7 +105,7 @@ const VIDEO_EDITING_LESSONS = lessons(
     'Hosting Your Portfolio & Presenting Case Studies',
     'Landing Clients, Pricing, Revisions & Job Readiness',
   ],
-  'exercise',
+  'video',
   30,
 );
 
@@ -164,7 +164,7 @@ const VIDEOGRAPHY_LESSONS = lessons(
     'Cutting & Presenting a Cinematography / Videography Showreel',
     'Pricing Production Shoots, Gear Markup & Landing Clients',
   ],
-  'exercise',
+  'video',
   30,
 );
 

@@ -229,7 +229,31 @@ The `tarwot/shadcn-test/` build is an isolated reference using stock shadcn/ui p
   - **introduction to Coding and Software Engineering** (`introduction-to-coding-and-software-engineering`, 16 lessons) - web/JS fundamentals, APIs, Node/SQL/auth, testing, CI/CD, portfolio, interviews.
 - Additional catalog courses remain available as structured product courses (no user import flow).
 
-## 8. Accessibility & quality
+## 8. Audio & Video course content views (course player)
+Applies to structured media courses (especially Introduction to Video Editing and Videography and Cinematography).
+
+### Layout
+- Uses the same 35/65 lesson layout: left = module details/progress + lesson list + notes; right = lesson content with fixed footer actions.
+- Breadcrumb: Explore/Library > Course > Lesson.
+- Header actions: Previous / Next. Footer: section count + Complete & continue / Mark as incomplete.
+
+### Video lesson view
+- Hero media frame at top of article: poster/preview area with play affordance, VIDEO badge, lesson title, duration.
+- Transport controls (visual): play, scrub/progress bar, elapsed/total time.
+- Metadata pills: lesson type (Video lesson), course label, lesson position.
+- Below media: course description, “What you’ll learn” (lesson objective), Up next card.
+
+### Audio lesson view
+- Used when lesson focus is audio/sound (e.g. sound capture/mixing lessons) or type is audio.
+- Audio card: AUDIO badge, lesson title, short listening instruction, native <audio controls> player.
+- Same metadata pills, learning summary, and completion flow as video lessons.
+
+### States/behavior
+- In Progress/Completed/Queued states shown in lesson list; current lesson highlighted.
+- Completing updates progress, toasts, achievements/XP, and can advance to next lesson.
+- Responsive: media frame stacks and scales on mobile; controls remain readable.
+
+## 9. Accessibility & quality
 - Semantic labels, keyboard-focus rings, visible active states.
 - Color is not the only meaning (icons/labels/progress text included).
 - Buttons/links have clear names; destructive actions confirmed.

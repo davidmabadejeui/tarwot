@@ -277,10 +277,38 @@ function DocumentLessonView({
               </div>
             </div>
 
-            <div className="lesson-figma__article">
-              <p className="lesson-figma__eyebrow">{course.title.toUpperCase()} • {course.level.toUpperCase()}</p>
+                        <div className="lesson-figma__article">
+              <p className="lesson-figma__eyebrow">{course.title.toUpperCase()} ? {course.level.toUpperCase()}</p>
               <h2 className="lesson-figma__title">{lesson.title}</h2>
-              <p className="lesson-figma__updated">{lesson.minutes} min · {lesson.type}</p>
+              <p className="lesson-figma__updated">{lesson.minutes} min ? {(/audio|sound|mic|mixing|fairlight/i.test(lesson.title) ? 'audio' : lesson.type)}</p>
+              {(course.slug === 'complete-video-editing-zero-to-pro' || course.slug === 'videography-and-cinematography') ? (
+                <div className="lesson-media">
+                  <div className="lesson-media__frame">
+                    {/audio|sound|mic|mixing|fairlight/i.test(lesson.title) ? (
+                      <div className="lesson-media__audio">
+                        <div className="lesson-media__audio-badge">AUDIO</div>
+                        <p className="lesson-media__audio-title">{lesson.title}</p>
+                        <p className="lesson-media__audio-sub">Listen to the lesson audio, then review the key takeaways below.</p>
+                        <audio className="lesson-media__audio-el" controls preload="metadata"><source src="" />Your browser does not support audio playback.</audio>
+                      </div>
+                    ) : (
+                      <div className="lesson-media__video">
+                        <div className="lesson-media__video-poster">
+                          <div className="lesson-media__play" aria-hidden="true"><IconPlay /></div>
+                          <div className="lesson-media__video-meta"><span className="lesson-media__badge">VIDEO</span><span>{lesson.minutes} min lesson</span></div>
+                          <p className="lesson-media__video-title">{lesson.title}</p>
+                        </div>
+                        <div className="lesson-media__controls" aria-hidden="true"><span className="lesson-media__controls-play"><IconPlay /></span><div className="lesson-media__scrub"><span style={{width:'18%'}} /></div><span className="lesson-media__time">00:00 / {String(lesson.minutes).padStart(2,'0')}:00</span></div>
+                      </div>
+                    )}
+                  </div>
+                  <div className="lesson-media__meta">
+                    <span className="lesson-media__pill">{/audio|sound|mic|mixing|fairlight/i.test(lesson.title) ? 'Audio lesson' : 'Video lesson'}</span>
+                    <span className="lesson-media__pill is-muted">{course.label ?? 'Course'}</span>
+                    <span className="lesson-media__pill is-muted">Lesson {index + 1} of {course.lessons.length}</span>
+                  </div>
+                </div>
+              ) : null}
               <p className="lesson-figma__body">{course.description}</p>
               <h3 className="lesson-figma__h3">Lesson checklist</h3>
               <p className="lesson-figma__body">Work through this lesson, then mark it complete to save your progress toward your verified portfolio.</p>
