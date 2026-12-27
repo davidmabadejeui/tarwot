@@ -11,14 +11,42 @@ The product is intentionally calm, clear, and progress-oriented:
 
 ## 2. Design system
 
-### Core visual tokens
-- Primary/brand action: `--tarwot-color-accent-500 #007BA7` (hover/active use accent-600/700).
-- Brand support: `--tarwot-color-brand-*` teal/cyan tints for soft surfaces and highlights.
-- Text: heading/body/placeholder tokens (`#00040d`, `#4e4f54`, `#8a8c90`).
-- Surfaces: page `#fafafa`, cards `#ffffff`, borders light gray / accent-tinted borders for emphasis.
-- Typography: Asta Sans (headings), General Sans (body/UI).
-- Radius: 6–12px for controls/cards; rounded pills for tags.
-- Motion: subtle hover/focus/transition; respect reduced-motion.
+### Core visual tokens (TARWOT colors)
+- **Brand blue / primary action**: `--tarwot-color-accent-500 #007BA7` (hover `#006a91`, active/deep `#005777` / `#003446`). Used for primary CTAs, active nav, links, focus rings, progress fills, chart/value highlights, and key icons.
+- **Brand support tints**: `--tarwot-color-brand-*` teal/cyan tints for soft surfaces, selected states, info highlights, and subtle emphasis (never replacing readable text contrast).
+- **Text**: heading `#00040d`, body `#33363d` / `#4e4f54`, placeholder/meta `#8a8c90`. Text stays neutral; blue is reserved for action/emphasis.
+- **Surfaces**: page `#fafafa`, card `#ffffff`, inset/subtle surface `#f7f7f8` / `#f0f1f2`.
+- **Borders**: default light `#e8e8e8` / `#dcdcdc`; accent-tinted borders (`rgba(0,123,167,...)` / `#c9dce5`) for focus, selected, or brand-framed cards.
+- **Status**: success/complete `#00A86B` (and soft tint), destructive `#c33`/red only for irreversible actions, warning/attention amber where needed.
+- **Typography**: Asta Sans (headings), General Sans (body/UI).
+- **Radius**: 6-12px for controls/cards; rounded pills for tags.
+- **Motion**: subtle hover/focus/transition; respect reduced-motion.
+
+### Color use cases
+| Color/token | Use case | Do not use for |
+|---|---|---|
+| Brand blue `#007BA7` | Primary buttons, active nav/link, focus ring, progress bars, selected tab/indicator, key metric accents | Large body text blocks, destructive actions |
+| Brand blue tint | Selected chip/card background, soft highlight panels, hover/focus wash | Primary readable text |
+| Dark blue `#003446` | High-emphasis link text on light surfaces (e.g. footer links), pressed states | Default body copy |
+| Neutrals (`#00040d`/`#4e4f54`/`#8a8c90`) | Headings, body, metadata, helper text | Primary action color |
+| Surface whites/grays | Page/card/inset backgrounds, dividers | Brand/action meaning |
+| Green `#00A86B` | Completion, unlocked/success, positive status | Generic decoration |
+| Red | Delete/destructive confirmation only | Normal actions |
+
+### ShadCN design system use cases (shadcn-test build)
+The `tarwot/shadcn-test/` build is an isolated reference using stock shadcn/ui primitives + Tailwind utilities (no `tw-*`/`ob-*`/Figma CSS). TARWOT brand is applied via shadcn theme tokens in `src/index.css`.
+
+- **Theme tokens**: `--primary` / `--ring` / `--sidebar-primary` / `--chart-1` map to TARWOT brand blue; `--accent` is a soft blue tint; neutrals/borders carry a cool blue-gray cast for cohesion.
+- **Button**: `default` = primary brand CTA (Resume, Save, main action); `outline` = secondary action (Share); `ghost` = low-emphasis nav/icon action; `link` = inline footer action (?Manage Public View?, ?View Trophy Hall?); `destructive` = irreversible action.
+- **Card / Separator**: Card groups one decision or data set (continue learning, courses, portfolio, study velocity, achievements); Separator divides header/body/footer regions.
+- **Tabs / TabsList / TabsTrigger**: section/view switching (Library filter, course/report tabs) with active state using primary token.
+- **Input + Select (styled native)**: search and range controls (Study Velocity Daily/Weekly/Monthly); focus ring uses brand `--ring`.
+- **Progress / chart**: ProgressLine/BarChart use primary for fill; zero values show a small baseline bar and `0h` label for clarity.
+- **Badge**: metadata/status (level, tag, state) with neutral/soft styling; not a primary CTA.
+- **Avatar**: profile identity in nav/profile surfaces.
+- **Breadcrumb**: location context on inner pages.
+- **Toast (Sonner)**: success/error/info feedback, including trophy unlocks.
+- **Empty**: no-data states with icon + explanation + next CTA.
 
 ### Responsive behavior
 - Desktop content uses max-width page containers with 3-column card grids where appropriate.

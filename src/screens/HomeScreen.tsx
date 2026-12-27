@@ -70,8 +70,8 @@ export default function HomeScreen(): ReactElement {
     const hours = slot.keys.reduce((sum, key) => sum + (studyHours[key] ?? 0), 0);
     return {
       label: slot.label,
-      value: hours > 0 ? `${hours.toFixed(1)}h` : '0h',
-      height: hours === 0 ? 3 : Math.max(8, Math.round((hours / peak) * 84)),
+      value: hours > 0 ? `${hours.toFixed(1)}hrs` : '0hrs',
+      height: hours === 0 ? 2 : Math.max(8, Math.round((hours / peak) * 84)),
     };
   });
 

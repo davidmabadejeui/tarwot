@@ -20,7 +20,7 @@ export default function BarChart({ data, ariaLabel = 'Bar chart', className }: P
         {data.map((datum) => (
           <div className="tw-chart__col" key={datum.label}>
             <span className="tw-chart__value">{datum.value}</span>
-            <div className="tw-chart__bar" style={{ height: datum.height }} />
+            <div className="tw-chart__bar" style={{ height: datum.height }} aria-hidden="true" />
           </div>
         ))}
       </div>
