@@ -1,4 +1,4 @@
-# TARWOT — Product Design Documentation
+# TARWOT â€” Product Design Documentation
 
 ## 1. Product overview
 TARWOT is a browser-first learning product for design and tech learners. It helps a learner choose a learning focus, follow structured courses, track progress, earn trophies, build a public portfolio, and review personal learning activity.
@@ -17,7 +17,7 @@ The product is intentionally calm, clear, and progress-oriented:
 - Text: heading/body/placeholder tokens (`#00040d`, `#4e4f54`, `#8a8c90`).
 - Surfaces: page `#fafafa`, cards `#ffffff`, borders light gray / accent-tinted borders for emphasis.
 - Typography: Asta Sans (headings), General Sans (body/UI).
-- Radius: 6–12px for controls/cards; rounded pills for tags.
+- Radius: 6â€“12px for controls/cards; rounded pills for tags.
 - Motion: subtle hover/focus/transition; respect reduced-motion.
 
 ### Responsive behavior
@@ -194,8 +194,12 @@ The product is intentionally calm, clear, and progress-oriented:
 
 ## 7. Content/courses
 - Courses are structured product content (not user-imported).
-- Existing built-in courses include Graphic Design, UI/UX, Coding, and Complete Video Editing.
-- Additional provided curriculum PDFs will be converted into structured in-product courses after this design/documentation pass.
+- Built-in structured courses from provided curricula:
+  - **UI/UX Design for Beginners** (`ui-ux-design-for-beginners`, 27 lessons) - fundamentals, visual design, color/type, mobile-first layout, canvas basics.
+  - **Introduction to Video Editing** (`complete-video-editing-zero-to-pro`, 16 lessons) - CapCut/VN + DaVinci Resolve workflow, pacing, color/audio, delivery, portfolio/client readiness.
+  - **Videography and Cinematography** (`videography-and-cinematography`, 16 lessons) - exposure, composition, lighting, sound, movement, production, reel/pricing.
+  - **introduction to Coding and Software Engineering** (`introduction-to-coding-and-software-engineering`, 16 lessons) - web/JS fundamentals, APIs, Node/SQL/auth, testing, CI/CD, portfolio, interviews.
+- Additional catalog courses remain available as structured product courses (no user import flow).
 
 ## 8. Accessibility & quality
 - Semantic labels, keyboard-focus rings, visible active states.
