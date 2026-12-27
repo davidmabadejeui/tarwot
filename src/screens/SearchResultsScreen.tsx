@@ -1,3 +1,4 @@
+import { Input } from '../components/ui/input';
 import { useMemo, useState } from 'react';
 import type { FormEvent, ReactElement } from 'react';
 import { Badge, Breadcrumbs, Button, Card } from '../components';
@@ -88,15 +89,15 @@ export default function SearchResultsScreen(): ReactElement {
             <h2>
               <IconChevronDownSmall /> Filters
             </h2>
-            <button type="button" className="sres-reset" onClick={reset}>
+            <Button variant="ghost" type="button" className="sres-reset" onClick={reset}>
               Reset all
-            </button>
+            </Button>
           </div>
 
           <fieldset className="sres-group">
             <legend>Sort by</legend>
             <label className="sres-option">
-              <input
+              <Input
                 type="radio"
                 name="sres-sort"
                 checked={sort === 'relevance'}
@@ -105,7 +106,7 @@ export default function SearchResultsScreen(): ReactElement {
               <span>Sort by relevance</span>
             </label>
             <label className="sres-option">
-              <input
+              <Input
                 type="radio"
                 name="sres-sort"
                 checked={sort === 'date'}
@@ -119,7 +120,7 @@ export default function SearchResultsScreen(): ReactElement {
             <legend>Discipline</legend>
             {DISCIPLINES.map((item) => (
               <label className="sres-option" key={item.id}>
-                <input
+                <Input
                   type="radio"
                   name="sres-discipline"
                   checked={discipline === item.id}
@@ -135,7 +136,7 @@ export default function SearchResultsScreen(): ReactElement {
             <legend>Resource Type</legend>
             {RESOURCES.map((item) => (
               <label className={`sres-option${item.soon ? ' is-soon' : ''}`} key={item.id}>
-                <input
+                <Input
                   type="radio"
                   name="sres-resource"
                   checked={resource === item.id}
@@ -153,7 +154,7 @@ export default function SearchResultsScreen(): ReactElement {
             <legend>Completion Status</legend>
             {COMPLETIONS.map((item) => (
               <label className="sres-option" key={item.id}>
-                <input
+                <Input
                   type="radio"
                   name="sres-completion"
                   checked={completion === item.id}
@@ -171,7 +172,7 @@ export default function SearchResultsScreen(): ReactElement {
 
           <form className="sres-search" role="search" onSubmit={submit}>
             <IconSearch />
-            <input
+            <Input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}

@@ -52,11 +52,11 @@ export default function PortfolioEditScreen(): ReactElement {
           <div className="pf-edit-urlrow">
             <span className="pf-edit-urlrow__url">{PUBLIC_HOST}</span>
             <div className="pf-edit-urlrow__actions">
-              <button type="button" className="pf-inline-action" onClick={copy}><IconCopy /><span>Copy</span></button>
-              <button type="button" className="pf-inline-action" onClick={() => showToast('Email action is a Figma demo.', 'info')}><IconExternal /><span>Send Email</span></button>
-              <button type="button" className="pf-inline-action" onClick={() => showToast('Dribbble is a Figma demo.', 'info')}><IconGrid /><span className="sr-only">Dribbble</span></button>
-              <button type="button" className="pf-inline-action" onClick={() => showToast('Read.cv is a Figma demo.', 'info')}><IconPortfolio /><span className="sr-only">Read.cv</span></button>
-              <button type="button" className="pf-add-link pf-add-link--inline" onClick={() => setShowAddLink(true)}>+ Add Link</button>
+              <Button variant="ghost" type="button" className="pf-inline-action" onClick={copy}><IconCopy /><span>Copy</span></Button>
+              <Button variant="ghost" type="button" className="pf-inline-action" onClick={() => showToast('Email action is a Figma demo.', 'info')}><IconExternal /><span>Send Email</span></Button>
+              <Button variant="ghost" size="icon" type="button" className="pf-inline-action" onClick={() => showToast('Dribbble is a Figma demo.', 'info')}><IconGrid /><span className="sr-only">Dribbble</span></Button>
+              <Button variant="ghost" size="icon" type="button" className="pf-inline-action" onClick={() => showToast('Read.cv is a Figma demo.', 'info')}><IconPortfolio /><span className="sr-only">Read.cv</span></Button>
+              <Button variant="ghost" type="button" className="pf-add-link pf-add-link--inline" onClick={() => setShowAddLink(true)}>+ Add Link</Button>
             </div>
           </div>
         </Card>

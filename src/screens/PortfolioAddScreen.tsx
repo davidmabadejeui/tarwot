@@ -121,10 +121,10 @@ export default function PortfolioAddScreen(): ReactElement {
               <div className="pf-insert-text">
                 <div className="pf-insert-options pf-insert-options--compact">
                   {BLOCKS.map((block) => (
-                    <button key={block.id} type="button" className={`pf-insert-option ${block.id === 'text' ? 'is-active' : ''}`} onClick={() => { if (block.id === 'text') openPanel('text'); else if (block.id === 'link') openPanel('link'); else openPanel('none'); }}>
+                    <Button variant="ghost" key={block.id} type="button" className={`pf-insert-option ${block.id === 'text' ? 'is-active' : ''}`} onClick={() => { if (block.id === 'text') openPanel('text'); else if (block.id === 'link') openPanel('link'); else openPanel('none'); }}>
                       <span className="pf-insert-option__icon">{block.icon}</span>
                       <span>{block.label}</span>
-                    </button>
+                    </Button>
                   ))}
                 </div>
                 <label className="pf-add-field"><span className="pf-add-label">Title</span><Input placeholder="" /></label>
