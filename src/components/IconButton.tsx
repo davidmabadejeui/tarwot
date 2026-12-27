@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { Button } from './ui/button';
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   /** Small red notification dot. */
@@ -11,9 +12,9 @@ export default function IconButton({ dot, className, children, type = 'button', 
   const classes = ['tw-icon-btn', className ?? ''].filter(Boolean).join(' ');
 
   return (
-    <button className={classes} type={type} {...rest}>
+    <Button variant="ghost" size="icon" className={classes} type={type} {...rest}>
       {children}
       {dot ? <span className="tw-icon-btn__dot" /> : null}
-    </button>
+    </Button>
   );
 }

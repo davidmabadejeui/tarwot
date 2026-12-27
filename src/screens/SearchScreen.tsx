@@ -1,3 +1,4 @@
+import { Button } from '../components';
 import { useState } from 'react';
 import type { FormEvent, ReactElement } from 'react';
 import { Breadcrumbs, Card } from '../components';
@@ -59,9 +60,9 @@ export default function SearchScreen(): ReactElement {
           <section className="sr-section sr-section--recent">
             <div className="sr-section__head">
               <h2 className="sr-section__title">Recent Searches</h2>
-              <button type="button" className="sr-clear" onClick={() => setRecent([])}>
+              <Button variant="ghost" className="sr-clear" onClick={() => setRecent([])}>
                 Clear all
-              </button>
+              </Button>
             </div>
 
             {recent.length ? (

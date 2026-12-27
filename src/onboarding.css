@@ -5,19 +5,74 @@
 
 .ob-page {
   min-height: 100vh;
+  padding: 24px;
+  background: var(--tarwot-surface-light, #fafafa);
+  box-sizing: border-box;
+}
+.ob-shell {
+  min-height: calc(100vh - 48px);
+  width: min(1360px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border: 1px solid var(--tarwot-border-card-light, #e8e8e8);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--tarwot-surface-card, #ffffff);
+}
+.ob-art {
+  position: relative;
+  min-height: 640px;
+  background: linear-gradient(180deg, #eef7fa 0%, #dfeef4 100%);
+  border-right: 1px solid var(--tarwot-border-card-light, #e8e8e8);
+}
+.ob-art__inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+}
+.ob-art__brand { color: var(--tarwot-color-accent-500, #007BA7); }
+.ob-art__image {
+  width: min(100%, 520px);
+  max-height: 52vh;
+  object-fit: contain;
+  margin: auto auto 24px;
+  display: block;
+}
+.ob-art__copy { margin-top: auto; max-width: 440px; }
+.ob-art__eyebrow {
+  margin: 0 0 10px;
+  font: 600 12px/16px var(--tarwot-font-body, 'General Sans', sans-serif);
+  letter-spacing: 0.1em;
+  color: var(--tarwot-color-accent-500, #007BA7);
+}
+.ob-art__title {
+  margin: 0;
+  font: 700 40px/1.1 var(--tarwot-font-heading, 'Asta Sans', sans-serif);
+  color: var(--tarwot-text-heading, #00040d);
+}
+.ob-art__text {
+  margin: 14px 0 0;
+  font: 400 16px/26px var(--tarwot-font-body, 'General Sans', sans-serif);
+  color: var(--tarwot-text-body, #4e4f54);
+}
+.ob-panel {
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48px 24px 72px;
+  padding: 40px 24px;
   background: var(--tarwot-surface-light, #fafafa);
 }
-
 .ob-card {
-  width: min(734px, 100%);
+  width: min(560px, 100%);
+  margin: 0 auto;
   background: var(--tarwot-surface-card, #ffffff);
   border: 1px solid rgba(0, 123, 167, 0.18);
   border-radius: 12px;
-  padding: 60px 60px 60px;
+  padding: 48px;
   box-shadow: 0 16px 40px rgba(0, 4, 13, 0.08);
   box-sizing: border-box;
 }

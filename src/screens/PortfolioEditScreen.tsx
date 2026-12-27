@@ -1,3 +1,5 @@
+import { Input } from '../components/ui/input';
+import { Textarea } from '../components/ui/textarea';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { Badge, Breadcrumbs, Button, Card, Page } from '../components';
@@ -44,7 +46,7 @@ export default function PortfolioEditScreen(): ReactElement {
               <label htmlFor="pf-edit-bio">Bio</label>
               <span>{bio.length}/500 Characters</span>
             </div>
-            <textarea id="pf-edit-bio" maxLength={500} value={bio} onChange={(e) => setBio(e.target.value)} />
+            <Textarea id="pf-edit-bio" maxLength={500} value={bio} onChange={(e) => setBio(e.target.value)} />
           </div>
 
           <div className="pf-edit-urlrow">
@@ -96,7 +98,7 @@ export default function PortfolioEditScreen(): ReactElement {
               <h3>Add Link</h3>
             </div>
             <p className="pf-modal__copy">Paste your link below (website, portfolio, contact form etc)</p>
-            <input className="pf-modal__input" value={link} onChange={(e) => setLink(e.target.value)} placeholder="www.website.com" />
+            <Input className="pf-modal__input" value={link} onChange={(e) => setLink(e.target.value)} placeholder="www.website.com" />
             <div className="pf-modal__actions">
               <Button onClick={() => { setShowAddLink(false); showToast(`Link added: ${link}`); }}>Add Link</Button>
             </div>

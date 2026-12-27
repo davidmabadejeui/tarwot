@@ -1,3 +1,5 @@
+import { Input } from '../components/ui/input';
+import { Textarea } from '../components/ui/textarea';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { Breadcrumbs, Button, Card, Page } from '../components';
@@ -60,7 +62,7 @@ export default function PortfolioAddScreen(): ReactElement {
           <div className="pf-add-form">
             <label className="pf-add-field">
               <span className="pf-add-label">Title</span>
-              <input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="" />
+              <Input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="" />
             </label>
             <label className="pf-add-field">
               <span className="pf-add-label">Subtitle / Description</span>
@@ -125,10 +127,10 @@ export default function PortfolioAddScreen(): ReactElement {
                     </button>
                   ))}
                 </div>
-                <label className="pf-add-field"><span className="pf-add-label">Title</span><input placeholder="" /></label>
-                <label className="pf-add-field"><span className="pf-add-label">Subtitle / Description</span><input placeholder="" /></label>
-                <label className="pf-add-field"><span className="pf-add-label">Title</span><input placeholder="" /></label>
-                <label className="pf-add-field"><span className="pf-add-label">Subtitle / Description</span><input placeholder="" /></label>
+                <label className="pf-add-field"><span className="pf-add-label">Title</span><Input placeholder="" /></label>
+                <label className="pf-add-field"><span className="pf-add-label">Subtitle / Description</span><Input placeholder="" /></label>
+                <label className="pf-add-field"><span className="pf-add-label">Title</span><Input placeholder="" /></label>
+                <label className="pf-add-field"><span className="pf-add-label">Subtitle / Description</span><Input placeholder="" /></label>
               </div>
             )}
           </Card>
@@ -141,7 +143,7 @@ export default function PortfolioAddScreen(): ReactElement {
           <Card className="pf-modal__card pf-modal__card--link">
             <div className="pf-modal__head"><h3>Add Link</h3></div>
             <p className="pf-modal__copy">Paste your link below (website, portfolio, contact form etc)</p>
-            <input className="pf-modal__input" value={link} onChange={(e) => setLink(e.target.value)} placeholder="www.website.com" />
+            <Input className="pf-modal__input" value={link} onChange={(e) => setLink(e.target.value)} placeholder="www.website.com" />
             <div className="pf-modal__actions">
               <Button onClick={() => { openPanel('none'); showToast(`Link added: ${link}`); }}>Add Link</Button>
             </div>

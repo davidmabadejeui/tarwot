@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import { Button } from './ui/button';
 import Avatar from './Avatar';
 import IconButton from './IconButton';
 import { IconBell, IconChevronDown, IconClose, IconMenu, IconSearch } from './icons';
@@ -99,12 +100,14 @@ export default function TopNav({
               <IconChevronDown />
             </a>
           ) : (
-            <button className="tw-topnav__profile" type="button" aria-label="Profile menu">
+            <Button variant="ghost" className="tw-topnav__profile" type="button" aria-label="Profile menu">
               <Avatar src={avatarSrc} alt={avatarAlt} size={40} />
               <IconChevronDown />
-            </button>
+            </Button>
           )}
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             type="button"
             className="tw-topnav__menu-btn"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -113,7 +116,7 @@ export default function TopNav({
             onClick={() => setMobileOpen((v) => !v)}
           >
             {mobileOpen ? <IconClose /> : <IconMenu />}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -122,9 +125,9 @@ export default function TopNav({
         <aside id="tw-mobile-nav" className="tw-mobile-nav__panel" aria-label="Mobile navigation">
           <div className="tw-mobile-nav__head">
             {brand ?? <span className="tw-mobile-nav__title">TARWOT</span>}
-            <button type="button" className="tw-topnav__menu-btn" aria-label="Close menu" onClick={() => setMobileOpen(false)}>
+            <Button variant="ghost" size="icon" type="button" className="tw-topnav__menu-btn" aria-label="Close menu" onClick={() => setMobileOpen(false)}>
               <IconClose />
-            </button>
+            </Button>
           </div>
           <div className="tw-mobile-nav__links">
             {items.map((item) => (

@@ -90,7 +90,7 @@ export default function CourseScreen(): ReactElement {
           <Card className="course-progress-card">
             <div className="course-progress-card__head">
               <h3>Your Progress</h3>
-              <button type="button" className="course-progress-card__report" onClick={() => navigate('/report')}>See Report</button>
+              <Button variant="link" className="course-progress-card__report" onClick={() => navigate('/report')}>See Report</Button>
             </div>
             <div className="course-progress-card__levels">
               <div className="course-level-row is-done">
@@ -159,7 +159,7 @@ export default function CourseScreen(): ReactElement {
                   <li>Module 3: Low-Fidelity Wireframing</li>
                   <li>Module 4: Usability Testing Basics</li>
                 </ul>
-                <button type="button" className="course-module-summary__review" onClick={() => navigate('/library')}>Review Content</button>
+                <Button variant="link" className="course-module-summary__review" onClick={() => navigate('/library')}>Review Content</Button>
               </div>
             </div>
           </div>
@@ -181,7 +181,7 @@ export default function CourseScreen(): ReactElement {
               </div>
               <div className="course-current-module__actions">
                 <Button size="sm" onClick={() => navigate(`/lesson/${next.slug}`)}>Continue Learning Module 4</Button>
-                <button type="button" className="course-module-summary__review" onClick={() => navigate('/library')}>Review Content</button>
+                <Button variant="link" className="course-module-summary__review" onClick={() => navigate('/library')}>Review Content</Button>
               </div>
             </div>
           </div>
@@ -259,7 +259,7 @@ function DocumentCourseView({ course }: { course: Course }): ReactElement {
           <Card className="course-progress-card">
             <div className="course-progress-card__head">
               <h3>Your Progress</h3>
-              <button type="button" className="course-progress-card__report" onClick={() => navigate('/report')}>See Report</button>
+              <Button variant="link" className="course-progress-card__report" onClick={() => navigate('/report')}>See Report</Button>
             </div>
             <div className="course-current-lesson">
               <p className="course-current-lesson__label">Lessons Completed</p>

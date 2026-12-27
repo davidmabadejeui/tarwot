@@ -2,19 +2,17 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Button as ShadcnButton } from './ui/button';
 
 export type ButtonSize = 'md' | 'sm' | 'share';
+type Variant = 'default' | 'outline' | 'secondary' | 'ghost' | 'destructive' | 'link';
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   size?: ButtonSize;
   icon?: ReactNode;
   iconRight?: ReactNode;
+  variant?: Variant;
 };
 
 /**
  * Primary action button (shadcn/ui button primitive).
- *
- * md    – 10px / 18px padding (default)
- * sm    – 31px tall (card footers)
- * share – 28px tall, compact icon + label
  */
 export default function Button({
   size = 'md',
@@ -23,6 +21,7 @@ export default function Button({
   className,
   children,
   type = 'button',
+  variant = 'default',
   ...rest
 }: Props) {
   const classes = [
@@ -34,7 +33,7 @@ export default function Button({
     .join(' ');
 
   return (
-    <ShadcnButton type={type} size={size === 'md' ? 'default' : size} className={classes} {...rest}>
+    <ShadcnButton type={type} size={size === 'md' ? 'default' : size} variant={variant} className={classes} {...rest}>
       {icon}
       {children}
       {iconRight}

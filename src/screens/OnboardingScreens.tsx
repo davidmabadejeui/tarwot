@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { ChangeEvent, ReactElement, ReactNode } from 'react';
-import { Breadcrumbs, Brand } from '../components';
+import { Breadcrumbs, Brand, Button } from '../components';
 import { Input } from '../components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { IconArrowRight, IconBell, IconBook, IconCheck, IconChevronDownSmall, IconFire, IconSearch, IconTarget } from '../components/icons';
@@ -32,6 +32,19 @@ type FrameProps = {
 function OnboardingFrame({ step, crumb, title, helper, children, footer }: FrameProps): ReactElement {
   return (
     <main className="ob-page">
+      <div className="ob-shell">
+        <aside className="ob-art" aria-hidden="true">
+          <div className="ob-art__inner">
+            <Brand className="ob-art__brand" />
+            <img className="ob-art__image" src="/onboarding-panel.png" alt="" />
+            <div className="ob-art__copy">
+              <p className="ob-art__eyebrow">TARWOT</p>
+              <h2 className="ob-art__title">Build skills. Earn proof.</h2>
+              <p className="ob-art__text">Learn with structured courses, track real progress, and grow a portfolio you can share.</p>
+            </div>
+          </div>
+        </aside>
+        <div className="ob-panel">
       <section className="ob-card" aria-labelledby="ob-title">
         <div className="ob-progress-row">
           <div className="ob-steps" aria-label={`Step ${step} of 5`}>
@@ -58,6 +71,8 @@ function OnboardingFrame({ step, crumb, title, helper, children, footer }: Frame
         {children}
         <div className="ob-actions">{footer}</div>
       </section>
+        </div>
+      </div>
     </main>
   );
 }
@@ -82,12 +97,12 @@ export function OnboardingSkillsScreen(): ReactElement {
       helper="Select one or more skills. You can change this later."
       footer={
         <>
-          <button type="button" className="ob-primary" onClick={() => navigate('/onboarding/experience')}>
+          <Button className="ob-primary" onClick={() => navigate('/onboarding/experience')}>
             Continue
-          </button>
-          <button type="button" className="ob-secondary" onClick={() => navigate('/onboarding/experience')}>
+          </Button>
+          <Button className="ob-secondary" variant="outline" onClick={() => navigate('/onboarding/experience')}>
             Skip for now
-          </button>
+          </Button>
         </>
       }
     >
@@ -134,14 +149,13 @@ export function OnboardingExperienceScreen(): ReactElement {
       helper="This helps us recommend a starting point."
       footer={
         <>
-          <button
-            type="button"
+          <Button
             className="ob-primary"
             onClick={() => navigate('/onboarding/account')}
           >
             Continue
-          </button>
-          <button type="button" className="ob-secondary" onClick={() => navigate('/onboarding/account')}>Skip</button>
+          </Button>
+          <Button className="ob-secondary" variant="outline" onClick={() => navigate('/onboarding/account')}>Skip</Button>
         </>
       }
     >
@@ -205,12 +219,12 @@ export function OnboardingAccountScreen(): ReactElement {
       title="Create your account"
       helper="You are almost there. Create an account to save your progress across devices."
       footer={
-        <button type="button" className="ob-primary" onClick={signUp}>Sign Up</button>
+        <Button className="ob-primary" onClick={signUp}>Sign Up</Button>
       }
     >
       <div className="ob-social">
-        <button type="button" className="ob-social-btn" onClick={() => continueWith('google')}>Continue with Google</button>
-        <button type="button" className="ob-social-btn" onClick={() => continueWith('apple')}>Continue with Apple</button>
+        <Button className="ob-social-btn" variant="outline" onClick={() => continueWith('google')}>Continue with Google</Button>
+        <Button className="ob-social-btn" variant="outline" onClick={() => continueWith('apple')}>Continue with Apple</Button>
       </div>
       <div className="ob-divider" aria-hidden="true" />
       <label className="ob-field">
@@ -242,8 +256,7 @@ export function OnboardingAccountScreen(): ReactElement {
         </span>
         <span>
           By continuing, you agree to our{' '}
-          <button
-            type="button"
+          <Button
             className="ob-inline-link"
             onClick={(event) => {
               event.preventDefault();
@@ -251,10 +264,9 @@ export function OnboardingAccountScreen(): ReactElement {
             }}
           >
             Terms
-          </button>
+          </Button>
           {' & '}
-          <button
-            type="button"
+          <Button
             className="ob-inline-link"
             onClick={(event) => {
               event.preventDefault();
@@ -262,7 +274,7 @@ export function OnboardingAccountScreen(): ReactElement {
             }}
           >
             Privacy Policy
-          </button>.
+          </Button>.
         </span>
       </label>
       {consentError ? <span className="ob-error ob-error--legal" role="alert">{consentError}</span> : null}
@@ -291,14 +303,14 @@ export function OnboardingProfileScreen(): ReactElement {
       title="Set up your profile"
       helper="This will appear on your public portfolio and certificate showcase."
       footer={
-        <button type="button" className="ob-primary" onClick={() => navigate('/onboarding/notifications')}>Continue</button>
+        <Button className="ob-primary" onClick={() => navigate('/onboarding/notifications')}>Continue</Button>
       }
     >
       <div className="ob-avatar-row">
         <span className="ob-avatar">
           {onboarding.avatar ? <img src={onboarding.avatar} alt="Profile preview" /> : null}
         </span>
-        <button type="button" className="ob-upload" onClick={() => fileInput.current?.click()}>Upload Photo</button>
+        <Button className="ob-upload" variant="outline" onClick={() => fileInput.current?.click()}>Upload Photo</Button>
         <input ref={fileInput} className="ob-file-input" type="file" accept="image/*" onChange={upload} aria-label="Upload profile photo" />
       </div>
       <label className="ob-field">
@@ -382,8 +394,8 @@ export function OnboardingNotificationsScreen(): ReactElement {
       helper="Choose how you want to be notified. You can change this anytime in the settings."
       footer={
         <>
-          <button type="button" className="ob-primary" onClick={finish}>Finish Setup</button>
-          <button type="button" className="ob-secondary" onClick={finish}>Skip</button>
+          <Button className="ob-primary" onClick={finish}>Finish Setup</Button>
+          <Button className="ob-secondary" variant="outline" onClick={finish}>Skip</Button>
         </>
       }
     >
@@ -420,6 +432,19 @@ export function OnboardingNotificationsScreen(): ReactElement {
 export function OnboardingCompleteScreen(): ReactElement {
   return (
     <main className="ob-page">
+      <div className="ob-shell">
+        <aside className="ob-art" aria-hidden="true">
+          <div className="ob-art__inner">
+            <Brand className="ob-art__brand" />
+            <img className="ob-art__image" src="/onboarding-panel.png" alt="" />
+            <div className="ob-art__copy">
+              <p className="ob-art__eyebrow">TARWOT</p>
+              <h2 className="ob-art__title">You're all set.</h2>
+              <p className="ob-art__text">Your learning space is ready. Start a course and build your portfolio.</p>
+            </div>
+          </div>
+        </aside>
+        <div className="ob-panel">
       <section className="ob-card ob-card--complete" aria-labelledby="ob-complete-title">
         <div className="ob-breadcrumb">
           <Breadcrumbs items={[{ label: 'Onboarding', to: '/onboarding/skills' }, { label: 'Complete' }]} />
@@ -427,11 +452,13 @@ export function OnboardingCompleteScreen(): ReactElement {
         <div className="ob-success" aria-hidden="true"><IconCheck /></div>
         <h1 className="ob-title" id="ob-complete-title">You're all set!</h1>
         <p className="ob-helper">Your learning journey starts now.</p>
-        <button type="button" className="ob-primary" onClick={() => navigate('/')}>
+        <Button className="ob-primary" onClick={() => navigate('/')}>
           Start Learning <IconArrowRight color="#FFFFFF" />
-        </button>
+        </Button>
         <p className="ob-footnote">You can fine-tune learning goals anytime in Profile settings</p>
       </section>
+        </div>
+      </div>
     </main>
   );
 }
@@ -446,6 +473,19 @@ type AuthFrameProps = {
 function AuthFrame({ crumb, title, helper, children }: AuthFrameProps): ReactElement {
   return (
     <main className="ob-page">
+      <div className="ob-shell">
+        <aside className="ob-art" aria-hidden="true">
+          <div className="ob-art__inner">
+            <Brand className="ob-art__brand" />
+            <img className="ob-art__image" src="/onboarding-panel.png" alt="" />
+            <div className="ob-art__copy">
+              <p className="ob-art__eyebrow">TARWOT</p>
+              <h2 className="ob-art__title">Welcome back.</h2>
+              <p className="ob-art__text">Pick up where you left off and keep building.</p>
+            </div>
+          </div>
+        </aside>
+        <div className="ob-panel">
       <section className="ob-card ob-card--auth" aria-labelledby="auth-title">
         <div className="ob-breadcrumb">
           <Breadcrumbs items={[{ label: crumb }]} />
@@ -455,6 +495,8 @@ function AuthFrame({ crumb, title, helper, children }: AuthFrameProps): ReactEle
         <p className="ob-helper">{helper}</p>
         {children}
       </section>
+        </div>
+      </div>
     </main>
   );
 }
@@ -466,8 +508,8 @@ export function WelcomeScreen(): ReactElement {
       title="Learn practical digital skills."
       helper="Practice what you learn. Build your portfolio."
     >
-      <button type="button" className="ob-primary" onClick={() => navigate('/onboarding/skills')}>Get Started</button>
-      <button type="button" className="ob-secondary" onClick={() => navigate('/login')}>I already have an account</button>
+      <Button className="ob-primary" onClick={() => navigate('/onboarding/skills')}>Get Started</Button>
+      <Button className="ob-secondary" variant="outline" onClick={() => navigate('/login')}>I already have an account</Button>
     </AuthFrame>
   );
 }
@@ -492,8 +534,8 @@ export function LoginScreen(): ReactElement {
       helper="Sign in to access your course content, projects and streak."
     >
       <div className="ob-social">
-        <button type="button" className="ob-social-btn" onClick={() => navigate('/')}>Continue with Google</button>
-        <button type="button" className="ob-social-btn" onClick={() => navigate('/')}>Continue with Apple</button>
+        <Button className="ob-social-btn" variant="outline" onClick={() => navigate('/')}>Continue with Google</Button>
+        <Button className="ob-social-btn" variant="outline" onClick={() => navigate('/')}>Continue with Apple</Button>
       </div>
       <div className="ob-divider" aria-hidden="true" />
       <label className="ob-field">
@@ -510,10 +552,10 @@ export function LoginScreen(): ReactElement {
         />
         {error ? <span className="ob-error">{error}</span> : null}
       </label>
-      <button type="button" className="ob-primary" onClick={login}>Login</button>
+      <Button className="ob-primary" onClick={login}>Login</Button>
       <p className="ob-legal ob-legal--center">
         Don't have an account?{' '}
-        <button type="button" className="ob-inline-link" onClick={() => navigate('/onboarding/skills')}>Sign up</button>
+        <Button className="ob-inline-link" variant="link" onClick={() => navigate('/onboarding/skills')}>Sign up</Button>
       </p>
     </AuthFrame>
   );
@@ -552,10 +594,10 @@ export function VerifyScreen(): ReactElement {
         ))}
       </div>
       <p className="ob-footnote">Verification codes expire after 10 minutes</p>
-      <button type="button" className="ob-primary" onClick={() => navigate('/onboarding/profile')}>Verify</button>
+      <Button className="ob-primary" onClick={() => navigate('/onboarding/profile')}>Verify</Button>
       <p className="ob-legal ob-legal--center">
         Didn't receive it?{' '}
-        <button type="button" className="ob-inline-link" onClick={() => showToast('A new code has been sent (demo).', 'info')}>Resend</button>
+        <Button className="ob-inline-link" variant="link" onClick={() => showToast('A new code has been sent (demo).', 'info')}>Resend</Button>
       </p>
     </AuthFrame>
   );

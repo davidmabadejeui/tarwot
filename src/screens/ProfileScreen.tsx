@@ -1,3 +1,5 @@
+import { Input } from '../components/ui/input';
+import { Textarea } from '../components/ui/textarea';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import {
@@ -340,7 +342,7 @@ export default function ProfileScreen(): ReactElement {
 
             <label className={`pf-profile-field${profileErrors.name ? ' has-error' : ''}`}>
               <span>Full Name</span>
-              <input
+              <Input
                 value={draft.name}
                 readOnly={!editing}
                 aria-invalid={Boolean(profileErrors.name)}
@@ -355,7 +357,7 @@ export default function ProfileScreen(): ReactElement {
 
             <label className={`pf-profile-field${profileErrors.username ? ' has-error' : ''}`}>
               <span>Public Username</span>
-              <input
+              <Input
                 value={draft.username}
                 readOnly={!editing}
                 aria-invalid={Boolean(profileErrors.username)}
@@ -371,7 +373,7 @@ export default function ProfileScreen(): ReactElement {
 
             <label className={`pf-profile-field${profileErrors.bio ? ' has-error' : ''}`}>
               <span>Bio</span>
-              <textarea
+              <Textarea
                 rows={4}
                 value={draft.bio}
                 readOnly={!editing}
@@ -390,7 +392,7 @@ export default function ProfileScreen(): ReactElement {
             <label className={`pf-profile-field${profileErrors.email ? ' has-error' : ''}`}>
               <span>Email Address</span>
               <div className="pf-profile-email">
-                <input
+                <Input
                   value={draft.email}
                   readOnly={!editing}
                   aria-invalid={Boolean(profileErrors.email)}
@@ -438,7 +440,7 @@ export default function ProfileScreen(): ReactElement {
 
             <label className={`pf-profile-field${deleteErrors.email ? ' has-error' : ''}`}>
               <span>Enter your email address</span>
-              <input
+              <Input
                 value={deleteEmail}
                 onChange={(event) => {
                   setDeleteEmail(event.target.value);
