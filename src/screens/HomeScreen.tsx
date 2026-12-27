@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ReactElement } from 'react';
 import {
   AchievementTile,
@@ -30,7 +31,7 @@ import {
   IconVerified,
 } from '../components/icons';
 import { useActiveCourse, useCourseProgress, useTotals } from '../app/progress';
-import { currentWeek, useStudyHours } from '../app/studyHours';
+import { currentVelocity, useStudyHours } from '../app/studyHours';
 import { useCourses } from '../app/courses';
 import { href, navigate } from '../app/router';
 import { CONTINUE_COURSE_SLUG, tagLabel } from '../data/catalog';
@@ -62,14 +63,15 @@ export default function HomeScreen(): ReactElement {
     featured.push(locked);
   }
   const studyHours = useStudyHours();
-  const week = currentWeek();
-  const peak = Math.max(1, ...week.map((day) => studyHours[day.key] ?? 0));
-  const velocity: BarDatum[] = week.map((day) => {
-    const hours = studyHours[day.key] ?? 0;
+  const [velocityRange, setVelocityRange] = useState<'daily' | 'weekly' | 'monthly'>('weekly');
+  const slots = currentVelocity(velocityRange);
+  const peak = Math.max(0.25, ...slots.map((slot) => slot.keys.reduce((sum, key) => sum + (studyHours[key] ?? 0), 0)));
+  const velocity: BarDatum[] = slots.map((slot) => {
+    const hours = slot.keys.reduce((sum, key) => sum + (studyHours[key] ?? 0), 0);
     return {
-      label: day.label,
-      value: `${hours.toFixed(1)}hrs`,
-      height: hours === 0 ? 0 : Math.max(6, Math.round((hours / peak) * 93)),
+      label: slot.label,
+      value: hours > 0 ? `${hours.toFixed(1)}hrs` : '0.0hrs',
+      height: hours === 0 ? 4 : Math.max(10, Math.round((hours / peak) * 93)),
     };
   });
 
@@ -105,33 +107,19 @@ export default function HomeScreen(): ReactElement {
                 </div>
               </div>
             </Card>
-          ) : (
-            <Card flex className="hdd-top-card">
-              <SectionHeading title="Courses" className="hdd-top-card-head" />
-              <Divider />
-              <InsetBox>
-                <Text>0</Text>
-                <Text>Courses Completed</Text>
-              </InsetBox>
-              <div className="hdd-card-footer">
-                <Text variant="sm">Last updated: 4 hours ago</Text>
-              </div>
-            </Card>
-          )}
-
-          {hasProgress ? (
-            <Card flex className="hdd-top-card">
-              <SectionHeading title="Courses" className="hdd-top-card-head" />
-              <Divider />
-              <InsetBox>
-                <span className="hdd-big-zero">{totals.courses}</span>
-                <Text>Courses Completed</Text>
-              </InsetBox>
-              <div className="hdd-card-footer">
-                <Text variant="sm">Last updated: 4 hours ago</Text>
-              </div>
-            </Card>
           ) : null}
+
+          <Card flex className="hdd-top-card">
+            <SectionHeading title="Courses" className="hdd-top-card-head" />
+            <Divider />
+            <InsetBox>
+              <span className="hdd-big-zero">{totals.courses}</span>
+              <Text>Courses Completed</Text>
+            </InsetBox>
+            <div className="hdd-card-footer">
+              <Text variant="sm">Last updated: 4 hours ago</Text>
+            </div>
+          </Card>
 
           <Card flex className="hdd-top-card">
             <SectionHeading
@@ -230,11 +218,20 @@ export default function HomeScreen(): ReactElement {
             <SectionHeading title="Study Velocity" className="hdd-mid-head" />
             <Divider />
             <div className="hdd-velocity-sub">
-              <Text variant="sm">Weekly operational sessions</Text>
-              <span className="hdd-this-week">
+              <Text variant="sm">{velocityRange === 'daily' ? 'Today\'s sessions (every 4 hours)' : velocityRange === 'monthly' ? 'This month\'s study sessions' : 'Weekly operational sessions'}</Text>
+              <label className="hdd-range">
+                <select
+                  className="hdd-range__select"
+                  aria-label="Study velocity range"
+                  value={velocityRange}
+                  onChange={(e) => setVelocityRange(e.target.value as 'daily' | 'weekly' | 'monthly')}
+                >
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
                 <IconChevronDownSmall />
-                <span>This week</span>
-              </span>
+              </label>
             </div>
             <div className="hdd-bars-area">
               <BarChart data={velocity} ariaLabel="Study velocity chart" />

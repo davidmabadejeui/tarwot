@@ -1032,8 +1032,8 @@
   .tw-topnav { padding: 10px 12px 0; gap: 8px; }
   .tw-topnav__links {
     flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 0;
+    justify-content: center;
+    gap: 10px 18px;
     width: 100%;
     overflow: visible;
   }

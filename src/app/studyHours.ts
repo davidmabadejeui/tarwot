@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 const STORAGE_KEY = 'tarwot.study-hours.v1';
+const SLOT_STORAGE_KEY = 'tarwot.study-hours.slots.v1';
 
 /** Local calendar day in YYYY-MM-DD form. */
 export function dayKey(date = new Date()): string {
@@ -10,21 +11,27 @@ export function dayKey(date = new Date()): string {
   return `${year}-${month}-${day}`;
 }
 
+function slotKey(date = new Date()): string {
+  const bucket = Math.floor(date.getHours() / 4) * 4;
+  return `${dayKey(date)}T${String(bucket).padStart(2, '0')}`;
+}
+
 export type StudyHours = Record<string, number>;
 
-let state: StudyHours = load();
+let state: StudyHours = load(STORAGE_KEY);
+let slotState: StudyHours = load(SLOT_STORAGE_KEY);
 const listeners = new Set<() => void>();
 
-function load(): StudyHours {
+function load(key: string): StudyHours {
   if (typeof window === 'undefined') return {};
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(key);
     if (!raw) return {};
     const parsed = JSON.parse(raw) as unknown;
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
     const result: StudyHours = {};
-    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
-      if (typeof value === 'number' && Number.isFinite(value) && value > 0) result[key] = value;
+    for (const [k, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (typeof value === 'number' && Number.isFinite(value) && value > 0) result[k] = value;
     }
     return result;
   } catch {
@@ -39,16 +46,20 @@ function emit(): void {
 function persist(): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(SLOT_STORAGE_KEY, JSON.stringify(slotState));
   } catch {
-    /* storage can be unavailable in private mode — study hours stay in memory */
+    /* storage can be unavailable in private mode ? study hours stay in memory */
   }
 }
 
-/** Adds studied minutes to the current local day. */
+/** Adds studied minutes to the current local day and 4-hour slot. */
 export function addStudyMinutes(minutes: number, date = new Date()): void {
   if (!Number.isFinite(minutes) || minutes <= 0) return;
   const key = dayKey(date);
-  state = { ...state, [key]: Number(((state[key] ?? 0) + minutes / 60).toFixed(3)) };
+  const sk = slotKey(date);
+  const hours = minutes / 60;
+  state = { ...state, [key]: Number(((state[key] ?? 0) + hours).toFixed(3)) };
+  slotState = { ...slotState, [sk]: Number(((slotState[sk] ?? 0) + hours).toFixed(3)) };
   persist();
   emit();
 }
@@ -63,8 +74,16 @@ export function studyHoursSnapshot(): StudyHours {
   return state;
 }
 
+export function studyHourSlotsSnapshot(): StudyHours {
+  return slotState;
+}
+
 export function useStudyHours(): StudyHours {
   return useSyncExternalStore(subscribe, studyHoursSnapshot, studyHoursSnapshot);
+}
+
+export function useStudyHourSlots(): StudyHours {
+  return useSyncExternalStore(subscribe, studyHourSlotsSnapshot, studyHourSlotsSnapshot);
 }
 
 /** Consecutive days with study activity, counting back from today or yesterday. */
@@ -82,6 +101,8 @@ export function currentStreak(hours: StudyHours = state, now = new Date()): numb
   return streak;
 }
 
+export type VelocitySlot = { label: string; keys: string[]; kind: 'slot' | 'day' };
+
 /** Monday-to-Sunday keys and short labels for the current week. */
 export function currentWeek(): { label: string; key: string }[] {
   const now = new Date();
@@ -92,4 +113,25 @@ export function currentWeek(): { label: string; key: string }[] {
     day.setDate(monday.getDate() + index);
     return { label, key: dayKey(day) };
   });
+}
+
+export function currentVelocity(range: 'daily' | 'weekly' | 'monthly', now = new Date()): VelocitySlot[] {
+  if (range === 'daily') {
+    const today = dayKey(now);
+    return [0, 4, 8, 12, 16, 20].map((hour) => {
+      const end = hour + 4;
+      const label = `${hour % 12 === 0 ? 12 : hour % 12}${hour < 12 ? 'a' : 'p'}`;
+      return { label, keys: [`${today}T${String(hour).padStart(2, '0')}`], kind: 'slot' as const };
+    });
+  }
+  if (range === 'monthly') {
+    const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    const slots: VelocitySlot[] = [];
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(now.getFullYear(), now.getMonth(), day);
+      slots.push({ label: String(day), keys: [dayKey(date)], kind: 'day' });
+    }
+    return slots;
+  }
+  return currentWeek().map((day) => ({ label: day.label, keys: [day.key], kind: 'day' as const }));
 }
