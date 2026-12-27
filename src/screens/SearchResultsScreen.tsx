@@ -171,7 +171,7 @@ export default function SearchResultsScreen(): ReactElement {
           <DiscoverArt className="sres-main__art" />
 
           <form className="sres-search" role="search" onSubmit={submit}>
-            <IconSearch />
+            <IconSearch size={16} />
             <Input
               type="search"
               value={query}
@@ -205,7 +205,7 @@ export default function SearchResultsScreen(): ReactElement {
                 <p className="sres-card__desc">{item.description}</p>
                 <div className="sres-card__foot">
                   <span className="sres-card__meta">
-                    <IconSearch /> {item.meta}
+                    <IconSearch size={16} /> {item.meta}
                   </span>
                   <Button
                     size="sm"

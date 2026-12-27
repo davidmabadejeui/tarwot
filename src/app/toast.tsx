@@ -1,4 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react';
+import { CircleAlert, CircleCheck, Info, X } from 'lucide-react';
+import { Alert, AlertDescription, AlertAction } from '../components/ui/alert';
 
 export type ToastTone = 'success' | 'info' | 'error';
 
@@ -60,7 +62,7 @@ export function showToast(message: string, tone: ToastTone = 'success'): void {
   queue.push(next);
 }
 
-/** Renders the current toast inside the app shell. */
+/** Renders the current toast inside the app shell using the shadcn Alert pattern. */
 export function ToastHost() {
   const toast = useSyncExternalStore(subscribe, () => current, () => current);
 
@@ -68,13 +70,32 @@ export function ToastHost() {
 
   if (!toast) return null;
 
+  const destructive = toast.tone === 'error';
+  const Icon = destructive ? CircleAlert : toast.tone === 'info' ? Info : CircleCheck;
+
   return (
-    <div className={`tw-toast tw-toast--${toast.tone}`} role="status" aria-live="polite">
-      <span className="tw-toast__dot" aria-hidden="true" />
-      <span>{toast.message}</span>
-      <button type="button" className="tw-toast__close" onClick={dismissToast} aria-label="Dismiss notification">
-        &times;
-      </button>
+    <div className={`tw-toast tw-toast--${toast.tone}`}>
+      <Alert
+        variant={destructive ? 'destructive' : 'default'}
+        role="status"
+        aria-live="polite"
+        className="tw-toast__alert"
+      >
+        <Icon className="size-4" aria-hidden="true" />
+        <AlertDescription className="text-sm font-medium text-foreground">
+          {toast.message}
+        </AlertDescription>
+        <AlertAction>
+          <button
+            type="button"
+            className="tw-toast__close"
+            onClick={dismissToast}
+            aria-label="Dismiss notification"
+          >
+            <X className="size-4" aria-hidden="true" />
+          </button>
+        </AlertAction>
+      </Alert>
     </div>
   );
 }

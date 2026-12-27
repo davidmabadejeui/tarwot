@@ -125,7 +125,7 @@ export function OnboardingSkillsScreen(): ReactElement {
         {visible.length === 0 ? <p className="ob-inline-empty">No skills match “{query}”.</p> : null}
       </div>
       <label className="ob-search">
-        <IconSearch />
+        <IconSearch size={16} />
         <Input
           type="search"
           value={query}

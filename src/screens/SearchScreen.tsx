@@ -35,7 +35,7 @@ export default function SearchScreen(): ReactElement {
 
         <Card className="sr-panel">
           <form className="sr-search" role="search" onSubmit={submit}>
-            <IconSearch />
+            <IconSearch size={16} />
             <input
               type="search"
               value={query}
@@ -70,7 +70,7 @@ export default function SearchScreen(): ReactElement {
                 {recent.map((item) => (
                   <li className="sr-recent__item" key={item}>
                     <button type="button" className="sr-recent__search" onClick={() => runSearch(item)}>
-                      <IconSearch />
+                      <IconSearch size={16} />
                       <span>{item}</span>
                     </button>
                     <button

@@ -54,8 +54,8 @@ export default function HomeScreen(): ReactElement {
   const featured = trophies
     .filter((trophy) => trophy.unlocked)
     .sort((a, b) => b.xp - a.xp)
-    .slice(0, 2);
-  while (featured.length < 2) {
+    .slice(0, 4);
+  while (featured.length < 4) {
     const locked = trophies.find(
       (trophy) => !trophy.unlocked && !featured.includes(trophy),
     );

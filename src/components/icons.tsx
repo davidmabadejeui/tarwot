@@ -49,18 +49,18 @@ import {
 
 type IconProps = SVGProps<SVGSVGElement> & { size?: number; color?: string; active?: boolean };
 
-function L({ icon: Icon, size = 20, color = 'currentColor', active: _active, ...rest }: IconProps & { icon: any }) {
-  return <Icon size={size} color={color} strokeWidth={1.8} aria-hidden="true" {...rest} />;
+function L({ icon: Icon, size = 16, color = 'currentColor', active: _active, ...rest }: IconProps & { icon: any }) {
+  return <Icon size={size} color={color} strokeWidth={2} aria-hidden="true" {...rest} />;
 }
 
-export function IconHome(props: IconProps) { return <L icon={House} {...props} />; }
-export function IconSearch(props: IconProps) { return <L icon={Search} {...props} />; }
-export function IconExplore(props: IconProps) { return <L icon={Compass} {...props} />; }
-export function IconLibrary(props: IconProps) { return <L icon={BookOpen} {...props} />; }
-export function IconPortfolio(props: IconProps) { return <L icon={BriefcaseBusiness} {...props} />; }
-export function IconBell(props: IconProps) { return <L icon={Bell} {...props} />; }
+export function IconHome(props: IconProps) { return <L icon={House} size={20} {...props} />; }
+export function IconSearch(props: IconProps) { return <L icon={Search} size={20} {...props} />; }
+export function IconExplore(props: IconProps) { return <L icon={Compass} size={20} {...props} />; }
+export function IconLibrary(props: IconProps) { return <L icon={BookOpen} size={20} {...props} />; }
+export function IconPortfolio(props: IconProps) { return <L icon={BriefcaseBusiness} size={20} {...props} />; }
+export function IconBell(props: IconProps) { return <L icon={Bell} size={20} {...props} />; }
 export function IconChevronDown(props: IconProps) { return <L icon={ChevronDown} size={props.size ?? 14} {...props} />; }
-export function IconChevronDownSmall(props: IconProps) { return <L icon={ChevronDown} size={props.size ?? 10} {...props} />; }
+export function IconChevronDownSmall(props: IconProps) { return <L icon={ChevronDown} size={props.size ?? 12} {...props} />; }
 export function IconArrowRight(props: IconProps) { return <L icon={ArrowRight} size={props.size ?? 16} {...props} />; }
 export function IconArrowLeft(props: IconProps) { return <L icon={ArrowLeft} size={props.size ?? 16} {...props} />; }
 export function IconArrowUpRight(props: IconProps) { return <L icon={ArrowUpRight} size={props.size ?? 16} {...props} />; }
@@ -77,7 +77,7 @@ export function IconTarget(props: IconProps) { return <L icon={Target} size={pro
 export function IconCopy(props: IconProps) { return <L icon={Copy} size={props.size ?? 16} {...props} />; }
 export function IconExternal(props: IconProps) { return <L icon={ExternalLink} size={props.size ?? 16} {...props} />; }
 export function IconGrid(props: IconProps) { return <L icon={Grid2X2} size={props.size ?? 16} {...props} />; }
-export function IconTrophy(props: IconProps) { return <L icon={Trophy} size={props.size ?? 18} {...props} />; }
+export function IconTrophy(props: IconProps) { return <L icon={Trophy} size={props.size ?? 20} {...props} />; }
 export function IconPencil(props: IconProps) { return <L icon={Pencil} size={props.size ?? 16} {...props} />; }
 export function IconShare(props: IconProps) { return <L icon={Share2} size={props.size ?? 16} {...props} />; }
 export function IconSettings(props: IconProps) { return <L icon={Settings} size={props.size ?? 16} {...props} />; }

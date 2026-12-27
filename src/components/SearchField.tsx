@@ -10,7 +10,7 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'className'> & {
 export default function SearchField({ className, placeholder, ...rest }: Props) {
   return (
     <div className={['tw-search', className ?? ''].filter(Boolean).join(' ')} role="search">
-      <IconSearch />
+      <IconSearch size={16} />
       <Input type="search" placeholder={placeholder} {...rest} />
     </div>
   );
