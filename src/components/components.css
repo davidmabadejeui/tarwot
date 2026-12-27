@@ -1029,7 +1029,9 @@
   .tw-page { padding: 28px 16px 40px; }
   .tw-page__title { font-size: 26px; line-height: 32px; }
   .tw-page__actions { width: 100%; }
-  .tw-topnav { padding: 10px 12px 0; gap: 8px; }
+  .tw-topnav { display: flex; flex-direction: column; padding: 10px 12px 0; gap: 8px; }
+  .tw-topnav__brand,
+  .tw-topnav__actions { width: 100%; justify-content: center; }
   .tw-topnav__links {
     flex-wrap: nowrap;
     justify-content: center;
