@@ -9,3 +9,5 @@ dist
 .DS_Store
 
 /shadcn-test/
+
+vite.config.ts.timestamp-*.mjs
