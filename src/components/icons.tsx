@@ -110,8 +110,9 @@ export function IconLayers(props: IconProps) { return <L icon={Layers} size={pro
 
 export function BrandMark({ className = '' }: { className?: string }) {
   return (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path d="M12 2l2.9 5.88 6.5.94-4.7 4.58 1.1 6.46L12 16.9 6.2 19.86l1.1-6.46L2.6 8.82l6.5-.94L12 2z" fill="currentColor" />
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path d="M12 2.5 14.9 8.3l6.4.93-4.63 4.52 1.1 6.38L12 17.12 6.23 20.13l1.1-6.38L2.7 9.23l6.4-.93L12 2.5Z" fill="currentColor" />
+      <path d="M9.2 9.4h5.6M12 9.4v5.8" stroke="#007BA7" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
   );
 }
