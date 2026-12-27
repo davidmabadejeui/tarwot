@@ -59,6 +59,46 @@ The `tarwot/shadcn-test/` build is an isolated reference using stock shadcn/ui p
 - **Destructive CTA**: red only for irreversible actions (Delete account/project).
 - Disabled CTAs are visibly muted and non-interactive.
 
+## Repo Root / File Context
+Use these source locations when implementing or auditing the product behavior described in this document.
+
+- src/main.tsx: app entry; mounts React and global styles.
+- src/App.tsx: route map, top navigation wiring (itemsFor()), view transitions, toast host, and not-found fallback.
+- src/app/router.tsx: hash routing (href, 
+avigate, useHashRoute), route parsing, and page title updates.
+- src/app/progress.tsx: completion state and course progress (	arwot.progress.v1), useCourseProgress, useTotals, useActiveCourse.
+- src/app/studyHours.tsx: Study Velocity local tracking (	arwot.study-hours.slots.v1), 4-hour slot keys, Daily/Weekly/Monthly range data.
+- src/app/achievements.tsx: trophy definitions, unlock rules/tiers, XP/level computation, milestone copy.
+- src/app/courses.tsx / src/app/portfolio.tsx / src/app/toast.tsx: local course/portfolio state and notification dispatch.
+
+### Screen ownership
+- src/screens/HomeScreen.tsx: Dashboard. Renders Continue Learning (only when progress exists), Courses, Portfolio, Achievements & Milestones (4-badge grid), Study Velocity (range select + chart), Progress, and Recommended Learning.
+- src/screens/LibraryScreen.tsx: Library. Continue Learning, Lesson Notes (view/edit/delete modal), Module details with lesson states, Curriculum Roadmap, and Alert no-match state.
+- src/screens/LessonScreen.tsx: Lesson content/article view, module sidebar, completion CTA, related lessons.
+- src/screens/CourseScreen.tsx: Course detail/progress view and course-level actions.
+- src/screens/ExploreScreen.tsx: Catalog exploration and course discovery.
+- src/screens/SearchScreen.tsx / src/screens/SearchResultsScreen.tsx: search entry and results.
+- src/screens/ReportScreen.tsx: progress report KPIs/charts/recent completions and export action.
+- src/screens/AchievementsScreen.tsx: Trophy Hall detail view.
+- src/screens/ProfileScreen.tsx: profile/settings and Trophy Hall entry.
+- src/screens/PortfolioScreen.tsx, PortfolioAddScreen.tsx, PortfolioEditScreen.tsx, PortfolioProjectScreen.tsx: portfolio list/manage/detail flows.
+- src/screens/NotificationsScreen.tsx: notifications view.
+- src/screens/OnboardingScreens.tsx: onboarding/login flow.
+
+### Shared UI and styling
+- src/components/TopNav.tsx: desktop nav (centered links) + mobile drawer behavior.
+- src/components/Button.tsx and src/components/ui/button.tsx: button primitive and icon sizing (size-3/size-3.5/size-4 rules).
+- src/components/ui/alert.tsx: shadcn Alert used for empty/error/notification states.
+- src/components/ui/badge.tsx: badge primitive.
+- src/components/icons.tsx: lucide icon mapping and shared icon sizes (nav 20px, default 16px, small chevron 12px).
+- src/components/components.css: shared component styles (cards, nav, charts, alerts/toast wrappers, icon sizing).
+- src/app.css: page/screen layout, Library split-scroll layout, report layout, responsive rules.
+- src/home-dashboard-desktop.css: Home dashboard card geometry, 4-badge achievements grid, Study Velocity/Progress spacing.
+- src/onboarding.css, src/search-notifications.css, src/portfolio.css: flow-specific styling.
+- src/data/catalog.ts / src/data/courseImport.ts: course catalog and imported structured curricula.
+
+### Reference build (visual parity)
+- shadcn-test/src/screens/LibraryScreen.tsx and shadcn-test/src/components/ui/*: isolated shadcn reference build used for icon/text/alert/layout parity decisions.
 ## 3. Navigation and global UI
 
 ### Top navigation (desktop + mobile)
@@ -258,3 +298,4 @@ Applies to structured media courses (especially Introduction to Video Editing an
 - Color is not the only meaning (icons/labels/progress text included).
 - Buttons/links have clear names; destructive actions confirmed.
 - Layouts tested for desktop/mobile responsiveness.
+
