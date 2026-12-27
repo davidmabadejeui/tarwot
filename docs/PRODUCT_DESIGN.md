@@ -95,7 +95,7 @@ avigate, useHashRoute), route parsing, and page title updates.
 - src/app.css: page/screen layout, Library split-scroll layout, report layout, responsive rules.
 - src/home-dashboard-desktop.css: Home dashboard card geometry, 4-badge achievements grid, Study Velocity/Progress spacing.
 - src/onboarding.css, src/search-notifications.css, src/portfolio.css: flow-specific styling.
-- src/data/catalog.ts / src/data/courseImport.ts: course catalog and imported structured curricula.
+- src/data/catalog.ts: course catalog and structured course data.
 
 ### Reference build (visual parity)
 - shadcn-test/src/screens/LibraryScreen.tsx and shadcn-test/src/components/ui/*: isolated shadcn reference build used for icon/text/alert/layout parity decisions.
@@ -177,7 +177,6 @@ avigate, useHashRoute), route parsing, and page title updates.
 - Shows course title, metadata (level, lessons, duration), description/outcomes, lesson/module list.
 - Lesson rows show type/duration and completion state.
 - CTA: Start/Continue lesson.
-- No course import flow (courses are product-provided).
 - Why: commits user to a structured path.
 
 ### Lesson (`/lesson/:slug`)
@@ -193,7 +192,6 @@ avigate, useHashRoute), route parsing, and page title updates.
 - Summary cards: lessons completed, courses completed, courses in library.
 - Course grid with filter (All/Design/Tech), progress bars, open course.
 - Study notes list with search and "Open lesson".
-- No import/upload course UI.
 - Why: resume learning and retrieve notes.
 
 ### Search (`/search`) and Results (`/search/results`)
@@ -261,13 +259,13 @@ avigate, useHashRoute), route parsing, and page title updates.
 - **Unlock behavior**: evaluates on progress/streak/portfolio changes; stores unlock dates; shows toast.
 
 ## 7. Content/courses
-- Courses are structured product content (not user-imported).
+- Courses are structured product content provided by the product.
 - Built-in structured courses from provided curricula:
   - **UI/UX Design for Beginners** (`ui-ux-design-for-beginners`, 27 lessons) - fundamentals, visual design, color/type, mobile-first layout, canvas basics.
   - **Introduction to Video Editing** (`complete-video-editing-zero-to-pro`, 16 lessons) - CapCut/VN + DaVinci Resolve workflow, pacing, color/audio, delivery, portfolio/client readiness.
   - **Videography and Cinematography** (`videography-and-cinematography`, 16 lessons) - exposure, composition, lighting, sound, movement, production, reel/pricing.
   - **introduction to Coding and Software Engineering** (`introduction-to-coding-and-software-engineering`, 16 lessons) - web/JS fundamentals, APIs, Node/SQL/auth, testing, CI/CD, portfolio, interviews.
-- Additional catalog courses remain available as structured product courses (no user import flow).
+- Additional catalog courses remain available as structured product courses.
 
 ## 8. Audio & Video course content views (course player)
 Applies to structured media courses (especially Introduction to Video Editing and Videography and Cinematography).
@@ -298,4 +296,5 @@ Applies to structured media courses (especially Introduction to Video Editing an
 - Color is not the only meaning (icons/labels/progress text included).
 - Buttons/links have clear names; destructive actions confirmed.
 - Layouts tested for desktop/mobile responsiveness.
+
 
