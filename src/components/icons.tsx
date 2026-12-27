@@ -15,6 +15,7 @@ import {
   ChevronRight,
   Clock3,
   Copy,
+  Download,
   ExternalLink,
   Eye,
   Flame,
@@ -99,6 +100,7 @@ export function IconShield(props: IconProps) { return <L icon={Shield} size={pro
 export function IconTrash(props: IconProps) { return <L icon={Trash2} size={props.size ?? 16} {...props} />; }
 export function IconVerified(props: IconProps) { return <L icon={BadgeCheck} size={props.size ?? 16} {...props} />; }
 export function IconTrend(props: IconProps) { return <L icon={TrendingUp} size={props.size ?? 16} {...props} />; }
+export function IconDownload(props: IconProps) { return <L icon={Download} size={props.size ?? 16} {...props} />; }
 
 export function IconPeople(props: IconProps) { return <L icon={Users} size={props.size ?? 16} {...props} />; }
 export function IconEye(props: IconProps) { return <L icon={Eye} size={props.size ?? 16} {...props} />; }

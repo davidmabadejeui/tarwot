@@ -637,13 +637,15 @@
 .report-kpis {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
+  gap: 16px;
+  align-items: stretch;
 }
-.kpi { display: flex; align-items: center; gap: 12px; padding: 16px; position: relative; }
+.kpi { display: flex; flex-direction: column; gap: 10px; padding: 16px; min-height: 112px; height: 100%; }
+.kpi__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .kpi__icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -658,26 +660,24 @@
   color: var(--tarwot-text-heading, #00040d);
 }
 .kpi__label {
-  font: 400 12px/16px var(--tarwot-font-body, 'General Sans', sans-serif);
-  letter-spacing: 0.06em;
+  font: 500 12px/16px var(--tarwot-font-body, 'General Sans', sans-serif);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--tarwot-text-placeholder, #8a8c90);
-  margin-top: 2px;
 }
 .kpi__delta {
-  margin-left: auto;
-  align-self: flex-start;
+  margin-top: auto;
   font: 500 12px/16px var(--tarwot-font-body, 'General Sans', sans-serif);
   color: var(--tarwot-color-success-500, #4bb543);
-  white-space: nowrap;
 }
 .report-grid {
   display: grid;
   grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-  gap: 17px;
-  margin-top: 17px;
+  gap: 16px;
+  margin-top: 16px;
+  align-items: stretch;
 }
-.report-card { padding: 18px; }
+.report-card { padding: 18px; height: 100%; min-height: 276px; display: flex; flex-direction: column; }
 .report-card--donut { display: flex; flex-direction: column; align-items: center; }
 .report-card--donut .tw-donut-wrap { padding-top: 12px; }
 .report-card__head {
@@ -694,8 +694,8 @@
   color: var(--tarwot-text-heading, #00040d);
   margin: 0;
 }
-.report-chart { padding-top: 28px; }
-.report-chart .tw-chart__bars { gap: 26px; }
+.report-chart { padding-top: 20px; margin-top: auto; }
+.report-chart .tw-chart__bars { gap: 20px; min-height: 160px; align-items: flex-end; }
 .report-chart .tw-chart__col,
 .report-chart .tw-chart__labels span { width: 40px; flex-basis: 40px; }
 .report-chart .tw-chart__bar { width: 40px; }
@@ -718,7 +718,8 @@
 }
 .track-list__row span:last-child { color: var(--tarwot-text-placeholder, #8a8c90); font-weight: 400; }
 .track-list .tw-progress { height: 7px; max-width: none; }
-.report-card--recent { display: flex; flex-direction: column; }
+.report-card--recent { display: flex; flex-direction: column; min-height: 206px; }
+.report-empty { margin: auto 0 0; padding: 28px 0 8px; font: 400 14px/20px var(--tarwot-font-body, 'General Sans', sans-serif); color: var(--tarwot-text-placeholder, #8a8c90); }
 .recent-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; }
 .recent-list li {
   display: flex;

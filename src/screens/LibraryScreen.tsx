@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import type { ReactElement } from 'react';
-import { BookOpen, Check, CircleAlert, Clock3, MoreHorizontal, Search } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, CircleAlert, Clock3, MoreHorizontal, Pencil, Play, Search } from 'lucide-react';
 import { Breadcrumbs, Button, Card, EmptyState, Page, ProgressBar } from '../components';
 import { Alert, AlertDescription, AlertTitle } from '../components/ui/alert';
 import { Badge } from '../components/ui/badge';
@@ -213,7 +213,7 @@ export default function LibraryScreen(): ReactElement {
                     <span className="lib-continue__progress-value text-xs font-medium tabular-nums">60%</span>
                   </div>
                   <div className="lib-continue__actions">
-                    <Button size="sm" onClick={() => navigate(`/lesson/${nextFeatured.slug}`)}>Continue</Button>
+                    <Button size="sm" icon={<Play className="size-4" aria-hidden="true" />} onClick={() => navigate(`/lesson/${nextFeatured.slug}`)}>Continue</Button>
                   </div>
                 </div>
               </Card>
@@ -361,7 +361,7 @@ export default function LibraryScreen(): ReactElement {
                           </p>
                           {current ? (
                             <div className="lib-road-item__actions">
-                              <Button size="sm" onClick={() => navigate(`/lesson/${lesson.slug}`)}>Resume Lesson</Button>
+                              <Button size="sm" icon={<Play className="size-4" aria-hidden="true" />} onClick={() => navigate(`/lesson/${lesson.slug}`)}>Resume Lesson</Button>
                             </div>
                           ) : null}
                           {done ? (
@@ -429,12 +429,12 @@ export default function LibraryScreen(): ReactElement {
                 {mode === 'edit' ? (
                   <>
                     <Button variant="ghost" size="sm" onClick={() => { setMode('view'); setDraft(activeNote.text); }}>Cancel</Button>
-                    <Button size="sm" onClick={saveNote}>Save note</Button>
+                    <Button size="sm" icon={<Pencil className="size-4" aria-hidden="true" />} onClick={saveNote}>Save note</Button>
                   </>
                 ) : (
                   <>
-                    <Button variant="outline" size="sm" onClick={() => navigate(`/lesson/${activeNote.lessonSlug}`)}>Open lesson</Button>
-                    <Button size="sm" onClick={() => { setMode('edit'); setDraft(activeNote.text); }}>Edit note</Button>
+                    <Button variant="outline" size="sm" icon={<ArrowRight className="size-4" aria-hidden="true" />} onClick={() => navigate(`/lesson/${activeNote.lessonSlug}`)}>Open lesson</Button>
+                    <Button size="sm" icon={<Pencil className="size-4" aria-hidden="true" />} onClick={() => { setMode('edit'); setDraft(activeNote.text); }}>Edit note</Button>
                   </>
                 )}
               </div>
@@ -445,3 +445,4 @@ export default function LibraryScreen(): ReactElement {
     </Page>
   );
 }
+

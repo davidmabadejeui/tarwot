@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { BarChart, Badge, Breadcrumbs, Button, Card, Donut, Page, ProgressBar, Text } from '../components';
 import type { BarDatum } from '../components';
-import { IconBook, IconClock, IconFire, IconTarget, IconTrend } from '../components/icons';
+import { IconArrowRight, IconBook, IconClock, IconDownload, IconFire, IconTarget, IconTrend } from '../components/icons';
 import { useCompleted, useCourseProgress, useTotals } from '../app/progress';
 import { useAchievements } from '../app/achievements';
 import { showToast } from '../app/toast';
@@ -57,10 +57,10 @@ export default function ReportScreen(): ReactElement {
       subtitle="A snapshot of the work behind the numbers — updated as you complete lessons."
       actions={
         <>
-          <Button className="tw-btn--ghost" onClick={() => showToast('Period switching arrives with the report filters.', 'info')}>
+          <Button className="tw-btn--ghost" icon={<IconClock />} onClick={() => showToast('Period switching arrives with the report filters.', 'info')}>
             This month
           </Button>
-          <Button icon={<IconTrend />} onClick={() => showToast('Your report has been queued as a PDF (demo).', 'info')}>
+          <Button icon={<IconDownload />} onClick={() => showToast('Your report has been queued as a PDF (demo).', 'info')}>
             Export
           </Button>
         </>
@@ -68,43 +68,43 @@ export default function ReportScreen(): ReactElement {
     >
       <div className="report-kpis">
         <Card className="kpi">
-          <span className="kpi__icon kpi__icon--accent">
-            <IconBook />
-          </span>
-          <div>
-            <span className="kpi__value">{totals.lessons}</span>
+          <div className="kpi__top">
             <span className="kpi__label">Lessons completed</span>
+            <span className="kpi__icon kpi__icon--accent">
+              <IconBook />
+            </span>
           </div>
+          <span className="kpi__value">{totals.lessons}</span>
           <span className="kpi__delta">+3 this week</span>
         </Card>
         <Card className="kpi">
-          <span className="kpi__icon kpi__icon--cyan">
-            <IconClock />
-          </span>
-          <div>
-            <span className="kpi__value">{(minutes / 60).toFixed(1)}h</span>
+          <div className="kpi__top">
             <span className="kpi__label">Time invested</span>
+            <span className="kpi__icon kpi__icon--cyan">
+              <IconClock />
+            </span>
           </div>
+          <span className="kpi__value">{(minutes / 60).toFixed(1)}h</span>
           <span className="kpi__delta">+1.4h this week</span>
         </Card>
         <Card className="kpi">
-          <span className="kpi__icon kpi__icon--orange">
-            <IconFire />
-          </span>
-          <div>
-            <span className="kpi__value">{stats.streak}</span>
+          <div className="kpi__top">
             <span className="kpi__label">Day streak</span>
+            <span className="kpi__icon kpi__icon--orange">
+              <IconFire />
+            </span>
           </div>
+          <span className="kpi__value">{stats.streak}</span>
           <span className="kpi__delta">Trophy milestones at 3 / 7 / 14 / 30 days</span>
         </Card>
         <Card className="kpi">
-          <span className="kpi__icon kpi__icon--cyan">
-            <IconTarget />
-          </span>
-          <div>
-            <span className="kpi__value">{Math.round(typography.percent)}%</span>
+          <div className="kpi__top">
             <span className="kpi__label">Current track</span>
+            <span className="kpi__icon kpi__icon--cyan">
+              <IconTarget />
+            </span>
           </div>
+          <span className="kpi__value">{Math.round(typography.percent)}%</span>
           <span className="kpi__delta">{typography.total - typography.done} lessons left</span>
         </Card>
       </div>
@@ -153,7 +153,7 @@ export default function ReportScreen(): ReactElement {
         <Card className="report-card report-card--recent">
           <div className="report-card__head">
             <h2>Recent completions</h2>
-            <Button className="tw-btn--ghost" size="sm" onClick={() => navigate('/library')}>
+            <Button className="tw-btn--ghost" size="sm" icon={<IconArrowRight />} onClick={() => navigate('/library')}>
               Open library
             </Button>
           </div>

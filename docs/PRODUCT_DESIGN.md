@@ -1,4 +1,4 @@
-# TARWOT — Product Design Documentation
+﻿# TARWOT â€” Product Design Documentation
 
 ## 1. Product overview
 TARWOT is a browser-first learning product for design and tech learners. It helps a learner choose a learning focus, follow structured courses, track progress, earn trophies, build a public portfolio, and review personal learning activity.
@@ -241,7 +241,7 @@ Applies to structured media courses (especially Introduction to Video Editing an
 - Hero media frame at top of article: poster/preview area with play affordance, VIDEO badge, lesson title, duration.
 - Transport controls (visual): play, scrub/progress bar, elapsed/total time.
 - Metadata pills: lesson type (Video lesson), course label, lesson position.
-- Below media: course description, �What you�ll learn� (lesson objective), Up next card.
+- Below media: course description, “What you’ll learn” (lesson objective), Up next card.
 
 ### Audio lesson view
 - Used when lesson focus is audio/sound (e.g. sound capture/mixing lessons) or type is audio.

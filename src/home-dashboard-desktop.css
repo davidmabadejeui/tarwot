@@ -54,11 +54,11 @@
 }
 
 /* --- Rows ------------------------------------------------ */
-.hdd-row { display: flex; gap: 17px; align-items: stretch; }
-.hdd-row + .hdd-row { margin-top: 21px; }
+.hdd-row { display: flex; gap: 16px; align-items: stretch; }
+.hdd-row + .hdd-row { margin-top: 16px; }
 
 /* --- Top row: Continue Learning / Courses / Portfolio ---- */
-.hdd-top-card { min-height: 158px; display: flex; flex-direction: column; }
+.hdd-top-card { min-height: 168px; height: 100%; display: flex; flex-direction: column; }
 /* 38px header (13 + 22px line + 3) matches the Figma divider at 260/441. */
 .hdd-top-card-head,
 .hdd-mid-head {
@@ -135,16 +135,18 @@
 }
 
 /* --- Middle row: Achievements / Study Velocity / Progress */
-.hdd-mid-card { min-height: 314px; display: flex; flex-direction: column; }
+.hdd-mid-card { min-height: 332px; height: 100%; display: flex; flex-direction: column; }
 
 .hdd-ach-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
-  padding: 13px 12px 0;
+  gap: 10px;
+  padding: 14px 12px 0;
+  align-content: start;
 }
 .hdd-ach-grid .tw-achievement {
   min-height: 92px;
+  height: 100%;
   padding: 10px 8px;
 }
 .hdd-ach-grid .tw-achievement__icon {
@@ -166,11 +168,12 @@
   line-height: 16px;
 }
 .hdd-next-unlock {
-  margin: 13px 12px 0;
+  margin: 12px 12px 0;
   border: 1px solid var(--tarwot-border-card-light, #e8e8e8);
-  border-radius: 6px;
-  min-height: 58px;
-  padding: 14px 13px 12px;
+  border-radius: 8px;
+  min-height: 68px;
+  padding: 12px 12px;
+  background: var(--tarwot-surface-light, #fafafa);
 }
 .hdd-next-unlock-row {
   display: flex;
@@ -218,9 +221,9 @@
   color: var(--tarwot-color-accent-500, #007ba7);
   white-space: nowrap;
 }
-.hdd-bars-area { padding: 10px 12px 0; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 150px; }
-.hdd-bars-area .tw-chart__bars { min-height: 56px; height: 72px; align-items: flex-end; }
-.hdd-bars-area .tw-chart__value { font-size: 12px; line-height: 16px; color: var(--tarwot-text-placeholder, #8a8c90); margin-bottom: 2px; }
+.hdd-bars-area { padding: 12px 12px 0; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-height: 168px; }
+.hdd-bars-area .tw-chart__bars { min-height: 72px; height: 96px; align-items: flex-end; }
+.hdd-bars-area .tw-chart__value { font-size: 12px; line-height: 16px; color: var(--tarwot-text-placeholder, #8a8c90); margin-bottom: 4px; }
 .hdd-bars-area .tw-chart__bar { min-height: 2px; border-radius: 4px 4px 0 0; background: var(--tarwot-color-chart-line, #dfe3e8); }
 .hdd-range { position: relative; display: inline-flex; align-items: center; }
 .hdd-range__select { appearance: none; border: 1px solid var(--tarwot-border-card-light, #e8e8e8); background: #fff; color: var(--tarwot-text-heading, #00040d); font: 500 12px/16px var(--tarwot-font-body, 'General Sans', sans-serif); padding: 6px 28px 6px 10px; border-radius: 8px; cursor: pointer; }
@@ -263,12 +266,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  margin: 16px 12px 12px;
+  min-height: 220px;
+  border: 1px dashed var(--tarwot-border-card-light, #e8e8e8);
+  border-radius: 8px;
+  background: var(--tarwot-surface-light, #fafafa);
   font: 400 14px/20px var(--tarwot-font-body, 'General Sans', sans-serif);
   color: var(--tarwot-text-placeholder, #8a8c90);
 }
 
 /* --- Recommended Learning -------------------------------- */
-.hdd-reco { margin-top: 21px; min-height: 271px; padding: 18px 0 0; }
+.hdd-reco { margin-top: 16px; min-height: 0; padding: 18px 0 0; }
 .hdd-reco-head {
   display: flex;
   align-items: flex-start;
@@ -295,19 +303,21 @@
 .hdd-reco-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 17px;
+  gap: 16px;
   padding: 0 13px 13px;
+  align-items: stretch;
 }
+.hdd-reco-grid > * { min-width: 0; }
 .hdd-reco-card {
   border: 1px solid var(--tarwot-border-card-light, #e8e8e8);
   border-radius: 6px;
   min-height: 188px;
+  height: 100%;
   padding: 12px 12px 0;
   display: flex;
   flex-direction: column;
   background: var(--tarwot-surface-card, #ffffff);
 }
-.hdd-reco-card:nth-child(2) { min-height: 164px; align-self: start; }
 .hdd-reco-top {
   display: flex;
   align-items: center;
@@ -394,18 +404,22 @@
 }
 @media (max-width: 1100px) {
   .hdd-main { padding-left: 16px; padding-right: 16px; }
-  .hdd-top-card,
-  .hdd-mid-card { min-height: 0; height: auto; }
+  .hdd-top-card { min-height: 152px; }
+  .hdd-mid-card { min-height: 320px; }
   .hdd-next-unlock-title { font-size: 14px; }
 }
 @media (max-width: 980px) {
-  /* keep the two main rows as 3-across on desktop; stack only below */
+  .hdd-row { gap: 12px; }
+  .hdd-row > .tw-card { flex: 1 1 calc(50% - 12px); min-width: 0; }
+  .hdd-mid-card { min-height: 0; height: auto; }
+  .hdd-reco-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hdd-progress-body { flex-direction: column; align-items: center; gap: 12px; }
+  .hdd-progress-side { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+}
+@media (max-width: 760px) {
   .hdd-row { flex-wrap: wrap; }
   .hdd-row > .tw-card { flex: 1 1 100%; }
   .hdd-reco-grid { grid-template-columns: 1fr; }
-  /* stacked cards are wide again, so keep progress side-by-side */
-  .hdd-progress-body { flex-direction: row; align-items: flex-start; }
-  .hdd-progress-side { display: flex; flex-direction: column; width: auto; }
 }
 @media (max-width: 900px) {
   .hdd-main { padding: 24px 16px 32px; }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import type { ReactElement } from 'react';
 import {
   AchievementTile,
@@ -26,6 +26,7 @@ import {
   IconEye,
   IconFire,
   IconLock,
+  IconPlay,
   IconShare,
   IconTarget,
   IconVerified,
@@ -103,7 +104,7 @@ export default function HomeScreen(): ReactElement {
                   <p className="hdd-course-desc">{activeCourse.description}</p>
                 </div>
                 <div className="hdd-continue-cta">
-                  <Button onClick={() => navigate(`/lesson/${nextLesson}`)}>Resume</Button>
+                  <Button icon={<IconPlay />} onClick={() => navigate(`/lesson/${nextLesson}`)}>Resume</Button>
                 </div>
               </div>
             </Card>
@@ -178,7 +179,7 @@ export default function HomeScreen(): ReactElement {
                     trophy.unlocked
                       ? formatUnlockDate(trophy.unlockedOn)
                       : hasProgress
-                        ? `${trophy.progress}/${trophy.threshold} · ${trophy.requirement}`
+                        ? `${trophy.progress}/${trophy.threshold} Â· ${trophy.requirement}`
                         : 'Not Started'
                   }
                   locked={!trophy.unlocked}
@@ -197,7 +198,7 @@ export default function HomeScreen(): ReactElement {
                 </div>
                 <ProgressBar
                   percent={(nextTrophy.progress / nextTrophy.threshold) * 100}
-                  label={`${nextTrophy.progress} of ${nextTrophy.threshold} — ${nextTrophy.requirement}`}
+                  label={`${nextTrophy.progress} of ${nextTrophy.threshold} â€” ${nextTrophy.requirement}`}
                 />
               </div>
             ) : null}
@@ -340,7 +341,7 @@ export default function HomeScreen(): ReactElement {
                   <p className="hdd-reco-desc">{course.description}</p>
                   <div className="hdd-reco-foot">
                     <Text variant="xs">{course.meta}</Text>
-                    <Button size="sm" onClick={() => navigate(`/course/${course.slug}`)}>
+                    <Button size="sm" icon={<IconArrowRight />} onClick={() => navigate(`/course/${course.slug}`)}>
                       Start
                     </Button>
                   </div>
@@ -353,3 +354,4 @@ export default function HomeScreen(): ReactElement {
     </div>
   );
 }
+
