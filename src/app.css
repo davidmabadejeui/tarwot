@@ -1061,12 +1061,3 @@
 
 
 
-
-
-.hdd-range{position:relative;display:inline-flex;align-items:center;gap:6px;color:var(--tarwot-text-placeholder,#8a8c90)}
-.hdd-range__select{appearance:none;border:1px solid var(--tarwot-border-card-light,#e8e8e8);background:#fff;color:var(--tarwot-text-heading,#00040d);font:500 12px/16px var(--tarwot-font-body,'General Sans',sans-serif);padding:6px 28px 6px 10px;border-radius:8px;cursor:pointer}
-.hdd-range__select:focus{outline:2px solid rgba(0,123,167,.18);border-color:var(--tarwot-color-accent-500,#007ba7)}
-.hdd-range svg{position:absolute;right:8px;pointer-events:none}
-.hdd-bars-area .tw-chart__bars{min-height:110px;align-items:flex-end}
-.hdd-bars-area .tw-chart__bar{min-height:4px;border-radius:4px 4px 0 0}
-.hdd-bars-area .tw-chart__value{font-size:10px;line-height:12px}

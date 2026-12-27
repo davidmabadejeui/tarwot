@@ -27,27 +27,26 @@
 .tw-topnav {
   min-height: 60px;
   background: var(--tarwot-surface-card, #ffffff);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
+  gap: 16px;
   padding: 10px 24px;
   border-bottom: 1px solid var(--tarwot-border-card-light, #e8e8e8);
 }
 .tw-topnav__brand {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 100%;
+  justify-content: flex-start;
+  min-width: 0;
 }
 .tw-topnav__links {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 26px;
-  width: 100%;
   flex-wrap: wrap;
+  justify-self: center;
 }
 .tw-topnav__link {
   display: inline-flex;
@@ -66,9 +65,10 @@
 .tw-topnav__actions {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
+  justify-self: end;
   gap: 10px;
-  width: 100%;
+  min-width: 0;
 }
 .tw-topnav__profile {
   display: flex;
